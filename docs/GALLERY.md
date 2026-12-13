@@ -1,0 +1,41 @@
+# 从同一对象读出变化
+
+[返回首页](../README.md) · [复核记录](../evaluation/README.md) · [绘图规则](../method-figure/SKILL.md)
+
+## 同一点，换一个视角
+
+![机车和两个视角对应到同一三维点](../method-figure/references/plates/nerf.png)
+
+[NeRF](https://arxiv.org/pdf/2003.08934#page=4) 的位置分支与观察方向分支在何处汇合？本例用金属高光引出这个问题。场景由自建几何、材质和相机生成。粗细两次计算采用简化的示意采样数。[查看重建程序](../demo/nerf/README.md)
+
+## 同一张照片，改变注意力范围
+
+![翠鸟胸前和翼上的两个位置，从不同窗口进入相同窗口](../method-figure/references/plates/swin.png)
+
+[Swin Transformer](https://arxiv.org/pdf/2103.14030#page=3) 在特征层级上引入移动窗口。下方把第 3 阶段展开，保持位置 A、B 不动，读者可以直接比较两者能否互相注意。翠鸟是本项目生成的示例图，叠片展示空间索引，分类和检测输出仅为示意。
+
+## 同类与同图有什么区别
+
+![同一海鹦的两次增强、解耦的编码器更新和两行队列](../method-figure/references/plates/moco.png)
+
+[MoCo](https://arxiv.org/pdf/1911.05722#page=3) 案例的照片由本项目生成。两只鸟来自不同图像，灰色和蓝色海鹦却来自同一张。沿队列中的黄鸟向下读，可以看见批次变化时被保留的键。实际队列保存特征向量。
+
+## 一组条件概率，两种汇总顺序
+
+![熊猫案例从两条文字证据计算整句和逐词得分](../method-figure/references/plates/rag.png)
+
+[RAG](https://arxiv.org/pdf/2005.11401#page=3) 的熊猫版把两个文档的文字证据放在插图旁边。遮住动物后，仍可凭“是否属于熊类”和“是否食竹”区分答案。索引抽屉和动物是本项目生成的示意素材。
+
+![行星案例从同一张表向右按行聚合，向下按列聚合](../method-figure/references/plates/rag2.png)
+
+同一篇方法的另一种画法。行星纹理由程序生成。模型只读文本，行星图帮助定位两个候选词。两幅图均使用自拟段落和示例概率，不代表真实检索结果或模型性能。
+
+## 从可编辑的局部图开始
+
+![带右移输入的自注意力与第三行概率](../demo/decoder-mask/decoder-mask.svg)
+
+[Attention Is All You Need，第 3 节](https://arxiv.org/pdf/1706.03762#page=3) 解释了右移输入和未来位置遮罩。[打开 SVG](../demo/decoder-mask/decoder-mask.svg) 可检查每个词、掩码、概率和箭头。图中使用一组手算分数，不需要照片或模型。
+
+## 来源与使用
+
+这些图是 Method Figure contributors 为解释论文方法制作的独立示意，包含程序渲染或生成式工具制作的案例。未附原论文插图、训练集、外部字体或用户提供的未发表参考图。使用本项目示例时保留 [MIT 许可](../LICENSE)。讨论论文贡献时请引用对应的原论文。

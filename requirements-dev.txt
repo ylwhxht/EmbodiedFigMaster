@@ -1,0 +1,3 @@
+# Validation and the reproducible demo. The installer only needs Python.
+Pillow>=10.4,<14
+PyYAML>=6.0.2,<7

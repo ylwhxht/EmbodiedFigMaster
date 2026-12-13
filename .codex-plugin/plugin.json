@@ -1,0 +1,27 @@
+{
+  "name": "method-figure",
+  "version": "3.1.0",
+  "description": "Draw editable research diagrams from papers, with new illustrations, worked examples and print-size checks.",
+  "author": {
+    "name": "Method Figure contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "scientific-illustration",
+    "svg",
+    "method-figure"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Method Figure",
+    "shortDescription": "Editable scientific method diagrams",
+    "developerName": "Method Figure contributors",
+    "category": "Productivity",
+    "brandColor": "#056D65",
+    "capabilities": [
+      "skills"
+    ],
+    "defaultPrompt": "Use $method-figure to explain this paper in an editable method diagram. Use a concrete example and check the result at print size."
+  }
+}

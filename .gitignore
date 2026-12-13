@@ -1,0 +1,15 @@
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
