@@ -1,7 +1,7 @@
 {
   "name": "method-figure",
-  "version": "3.1.0",
-  "description": "Draw editable research diagrams from papers, with new illustrations, worked examples and print-size checks.",
+  "version": "3.2.0",
+  "description": "Draw editable method figures with ten principles distilled from fourteen rounds of paper figure revisions.",
   "author": {
     "name": "Method Figure contributors"
   },

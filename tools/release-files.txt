@@ -6,6 +6,12 @@
 CHANGELOG.md
 CONTRIBUTING.md
 demo/decoder-mask/decoder-mask.svg
+demo/mae/figmaster.png
+demo/mae/figmaster.svg
+demo/mae/input.png
+demo/mae/naive.png
+demo/mae/README.md
+demo/mae/trace.json
 demo/nerf/build.py
 demo/nerf/engine.cjs
 demo/nerf/README.md
@@ -27,6 +33,7 @@ method-figure/references/plates/nerf.png
 method-figure/references/plates/rag.png
 method-figure/references/plates/rag2.png
 method-figure/references/plates/swin.png
+method-figure/references/principles.md
 method-figure/references/review.md
 method-figure/references/revision.md
 method-figure/references/svg-check.md
@@ -41,6 +48,7 @@ README.md
 requirements-dev.txt
 tests/browser.cjs
 tests/test_install.py
+tests/test_mae.py
 tests/test_pen.py
 tests/test_release.py
 tests/test_sources.py

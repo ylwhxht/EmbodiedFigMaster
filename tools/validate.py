@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "method-figure"
-NAME = "Method-Figure-Skill"
+NAME = "FigMaster-Skill"
 MAINTAINER = "Method Figure contributors"
 
 

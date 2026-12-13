@@ -2,6 +2,12 @@
 
 [返回首页](../README.md) · [复核记录](../evaluation/README.md) · [绘图规则](../method-figure/SKILL.md)
 
+## 75% 遮挡，编码器看到了哪几块？
+
+![MAE 的可见输入与遮挡目标](../demo/mae/figmaster.png)
+
+[MAE 第 3 节](https://arxiv.org/pdf/2111.06377#page=3)用随机遮挡构造自监督任务。狐狸耳朵所在的 4 号块进入编码器，右侧眼睛所在的 8 号块参与损失。两处对照共用一张底图。[看直接生图与 Skill 绘图的区别](../demo/mae/README.md)
+
 ## 同一点，换一个视角
 
 ![机车和两个视角对应到同一三维点](../method-figure/references/plates/nerf.png)

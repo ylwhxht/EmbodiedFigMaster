@@ -26,7 +26,7 @@ class PackageTests(unittest.TestCase):
                     digest, name = line.split("  ")
                     path = dest / name
                     self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-                    prefix = "" if name.startswith("method-figure-") else "Method-Figure-Skill/"
+                    prefix = "" if name.startswith("method-figure-") else "FigMaster-Skill/"
                     with zipfile.ZipFile(path) as archive:
                         files = archive.namelist()
                         self.assertEqual(

@@ -2,6 +2,8 @@
 
 [返回首页](../README.md) · [开发与打包](../CONTRIBUTING.md)
 
+FigMaster-Skill 是仓库名，技能入口仍是 `method-figure`。要使用本次更新，请下载[当前源码](https://github.com/ylwhxht/FigMaster-Skill/archive/refs/heads/main.zip)。[v3.1.0](https://github.com/ylwhxht/FigMaster-Skill/releases/tag/v3.1.0) 保留改名前的版本和包名。此前用 Git 克隆的用户可在对应仓库内运行 `git remote set-url origin https://github.com/ylwhxht/FigMaster-Skill.git`。
+
 ## 选择一个安装位置
 
 [Codex 技能文档](https://developers.openai.com/codex/skills/) 与 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)列出了不同作用域的技能目录。

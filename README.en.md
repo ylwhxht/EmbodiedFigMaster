@@ -1,55 +1,61 @@
-# Method Figure
+# FigMaster-Skill
 
-Turn an academic paper, a method description or a rough sketch into an editable scientific illustration. Follow a concrete example through the change in the architecture and its downstream effect.
+**Fourteen rounds of revisions on one set of research figures. Ten rules we kept.**
 
-[简体中文](README.md) · [Gallery](docs/GALLERY.md) · [Evaluation](evaluation/README.md) · [MIT](LICENSE)
+[中文原文](README.md) · [The original instructions](method-figure/references/principles.md) · [Examples](docs/GALLERY.md) · [MIT](LICENSE)
 
-![A kingfisher image illustrates patch merging, two shifted window layouts and the wraparound mask in Swin Transformer.](method-figure/references/plates/swin.png)
+A robot was looking for a sofa with a red cushion facing the window. It could see the sofa and the cushion. Could it stop?
 
-The two marked positions stay fixed as the window boundary moves. The zoom connects the change in attention to the stage where it happens. The image is an illustrative input. No model predictions are shown.
+Our first diagram showed a beautiful room. Another version laid out the update equations in three columns. Neither showed what the robot still needed to find out.
+
+We kept the full scene graph and opened up one sofa node. We put two observations of that same node side by side. Only one line changed. The second view showed the sofa and window together, so the robot could finally check the orientation. That single change explained the detour.
+
+## Ten instructions you can use without installing anything
+
+1. Read the title, abstract, introduction and method. Check the purpose, inputs, outputs and dependencies of each contribution.
+2. Let those dependencies determine the layout. Choose the number of layers and columns yourself.
+3. Borrow density, typography, colors, nesting, linework and the way an illustration meets its label from the reference.
+4. Avoid one generic picture per large box. A page full of arrows, equations and check marks can obscure the mechanism just as easily.
+5. Show the actual change where it happens. A camera angle, an action, a close-up or a score reversal can explain a difficult step.
+6. Give each important region a concrete input, operation, condition and observable result where appropriate.
+7. Show where a new operation enters the existing architecture, what problem it addresses and what changes downstream.
+8. Check type size, intersections, overlap and agreement with the paper at the intended print width.
+9. Keep the parts of the previous revision that already work. Fix the specific misunderstanding.
+10. Deliver editable text, equations, containers, arrows, nodes and charts. Keep complex objects and characters on separate transparent layers.
+
+## Same photograph, same paper
+
+We used the same fox photograph to explain [MAE pre-training](https://arxiv.org/pdf/2111.06377#page=3). The first image is a direct image-generation result. The second comes from a paper-aware drawing and revision workflow. The tools and number of revisions differ.
+
+### Direct generation
+
+![An MAE illustration from one image generation call](demo/mae/naive.png)
+
+The patch grid in panel (b) is labelled 16 × 16. Count across it and you will find eight columns.
+
+### FigMaster-Skill
+
+![An editable MAE illustration that tracks the visible and masked patches](demo/mae/figmaster.png)
+
+Follow the ear in patch 4 and the eye in patch 8. The encoder sees the ear, so that patch contributes no reconstruction loss. A mask token occupies the eye’s position in the decoder. Its prediction is compared with the original pixels. The small 4 × 4 grid makes it possible to check all 16 positions by hand.
+
+[Editable SVG](demo/mae/figmaster.svg) · [Inputs and comparison protocol](demo/mae/README.md)
 
 ## Install
 
-From the repository root, use Python 3.10 or later. Preview the destination before applying the copy. The installer uses the standard library.
+[Download the current source](https://github.com/ylwhxht/FigMaster-Skill/archive/refs/heads/main.zip). Copy `method-figure/` into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The installed skill retains its original name. Alternatively, from the repository root, preview and apply an installation with Python 3.10 or later.
 
 ```sh
 python tools/install.py --dest "~/.agents/skills"
 python tools/install.py --dest "~/.agents/skills" --apply
 ```
 
-For Claude Code use `~/.claude/skills` as the parent directory. Alternatively, copy the standalone `method-figure/` directory into the skill root supported by your client. Keep only one active copy. To update an existing different installation, add `--upgrade` to the preview and apply commands. The installer stores the previous folder in a ZIP beside the installation before replacing it. To restore it, move the current folder aside and extract that ZIP into its parent.
+For an existing different installation, add `--upgrade` to both commands. Applying an upgrade backs up the previous directory as a ZIP beside the installation.
 
-Start a new session and attach the paper or method text.
+> Use $method-figure to draw this paper’s method. Follow one example through the step that changes the decision. Check it at 178 mm, then give me an editable SVG and PNG.
 
-> Use $method-figure to draw an editable overview of this paper. Choose a single example that makes the new mechanism visible. Check it at a print width of 178 mm. Return SVG, PNG and a short caption.
+For a revision, name the version to keep, the question readers still cannot answer, and what the corrected figure should let them verify. Request native PowerPoint objects only when needed. The included local editor works with SVG. No PPTX converter is bundled.
 
-The skill instructions and local editor interface are in Chinese. Specify the language of your labels in the request. The five included examples have English labels. Additional languages depend on the fonts available to your renderer.
+[Installation details](docs/INSTALL.md) · [Validation](evaluation/README.md) · [Rebuilding the NeRF example](demo/nerf/README.md) · [Contributing](CONTRIBUTING.md)
 
-## Try the tools
-
-With Node.js 22.15+ you can open a working example in a local editor. Run the following command, then open `build/edit.html` and save a copy of the SVG after editing.
-
-```sh
-node method-figure/scripts/editor.cjs build/edit.html demo/decoder-mask/decoder-mask.svg
-```
-
-Rebuild a complete illustration from geometry with Python, Pillow and Node.js. No pretrained model, npm module or image service is needed for this demo.
-
-```sh
-python -m pip install Pillow
-python demo/nerf/build.py
-python demo/nerf/verify.py build/nerf
-```
-
-[The NeRF example](demo/nerf/README.md) renders four cameras and checks projections, sample sets and weighted colors. Choose a fresh destination using `--out` for a second run. Browser previews use Playwright and Chromium. Font files are not bundled. Equations are editable SVG text and shapes. Detailed images are replaceable raster layers.
-
-## Project layout
-
-- [Skill and runtime resources](method-figure/SKILL.md)
-- [Editable causal masking example](demo/decoder-mask/decoder-mask.svg)
-- [Setup, browser dependencies and print sizes](docs/INSTALL.md)
-- [Tests and release builds](CONTRIBUTING.md)
-
-The project layout draws inspiration from [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills). This standalone skill has no dependency on that collection. All teaching examples are synthetic. They do not report experimental performance.
-
-Copyright © 2026 Method Figure contributors · [MIT License](LICENSE)
+The drawing instructions come from the team's own figure revisions. The repository layout takes inspiration from [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills).

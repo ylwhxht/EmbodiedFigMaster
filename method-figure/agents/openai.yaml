@@ -1,5 +1,5 @@
 interface:
-  display_name: "Method Figure · 论文方法图"
+  display_name: "FigMaster-Skill · 论文方法图"
   short_description: "从论文提炼关键机制，自主绘制示例，交付可编辑矢量图和印刷预览"
   brand_color: "#056D65"
   default_prompt: "使用 $method-figure 阅读这篇论文，用一个连贯案例画清创新点，核对印刷尺寸并交付可编辑的 SVG 和 PNG。"
