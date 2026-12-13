@@ -1,0 +1,200 @@
+<svg width="178mm" height="100.66889mm" viewBox="0 0 1800 1018" xmlns="http://www.w3.org/2000/svg" aria-labelledby="title description">
+<title id="title">Dense retrieval and two ways to marginalize over passages</title>
+<desc id="description">Illustration for the same two tokens blue and star. A shared BART generator uses each question–passage pair. Sequence marginalization combines two products, while token marginalization multiplies two weighted sums. Values are hypothetical.</desc>
+<rect x="0" y="0" width="1800" height="1018" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g id="question-and-retriever">
+<text x="25" y="49" font-size="33" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600">Question </tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan> “What is on the flag?”</text>
+<path d="M170 64L170 92M177.15 79.00L170 92L162.85 79.00" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="query-encoder">
+<rect x="25" y="99" width="289" height="70" rx="10" fill="#F6F2FB" stroke="#633E91" stroke-width="2.3"/>
+<path d="M68 129a13 13 0 1 0 0 11M59 128l10 2 1-10" fill="none" stroke="#633E91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="192" y="144" font-size="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Query encoder</text>
+</g>
+<g id="document-encoder-and-index">
+<rect x="25" y="195" width="289" height="95" rx="10" fill="#F3F6F9" stroke="#98ADBE" stroke-width="2"/>
+<path d="M48 238v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#465D70" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="43" y="237" width="26" height="21" rx="3" fill="#465D70" stroke="none" stroke-width="2"/>
+<circle cx="56" cy="245" r="3" fill="white"/>
+<path d="M56 246L56 251" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="190" y="232" font-size="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Doc. encoder</text>
+<text x="190" y="270" font-size="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">&amp; vector index</text>
+</g>
+<path d="M315 134L420 134M407.00 126.85L420 134L407.00 141.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="query-to-search"/>
+<text x="368" y="116" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">q</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>)</text>
+<path d="M315 244L420 244M407.00 236.85L420 244L407.00 251.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="368" y="224" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">d</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan>)</text>
+<g id="top-K-inner-product-search">
+<rect x="428" y="98" width="288" height="192" rx="12" fill="white" stroke="#314E65" stroke-width="2.6"/>
+<text x="572" y="143" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Top-<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">K</tspan> by score</text>
+<text x="572" y="199" font-size="34" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">s</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.2" font-size="25.5">z</tspan><tspan dy="-8.2">​</tspan> = <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">d</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan>)<tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="-13.3" font-size="25.5">T</tspan><tspan dy="13.3">​</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">q</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>)</text>
+<text x="572" y="257" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.4" font-size="25.0">z</tspan><tspan dy="-7.4">​</tspan> = softmax<tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.4" font-size="25.0">z</tspan><tspan dy="-7.4">​</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">s</tspan>)</text>
+</g>
+<path d="M716 194H746M746 136V249" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="746" cy="194" r="4.5" fill="#314E65"/>
+<path d="M746 136L779 136M766.00 128.85L779 136L766.00 143.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M746 249L779 249M766.00 241.85L779 249L766.00 256.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="passage-weights-and-pairs">
+<text x="829" y="57" font-size="33" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.9" font-size="25.0">z</tspan><tspan dy="-7.9">​</tspan></text>
+<text x="1111" y="55" font-size="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Pair <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan> with each passage  (<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">K</tspan> = 2)</text>
+<g id="retrieved-passage-1">
+<text x="827" y="147" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.6</text>
+<rect x="878" y="97" width="430" height="78" rx="8" fill="#E6F2FF" stroke="#125DA5" stroke-width="2"/>
+<text x="913" y="146" font-size="36" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan></text>
+<path d="M947 98L947 174" fill="none" stroke="#125DA5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="984" y="146" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#125DA5"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="7.7" font-size="25.0">1</tspan><tspan dy="-7.7">​</tspan></text>
+<text x="1020" y="147" font-size="29" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B">The mark is <tspan font-weight="600" fill="#125DA5">blue</tspan>.</text>
+<path d="M1309 136L1367 136M1354.00 128.85L1367 136L1354.00 143.15" fill="none" stroke="#125DA5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="retrieved-passage-2">
+<text x="827" y="260" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.4</text>
+<rect x="878" y="210" width="430" height="78" rx="8" fill="#FFF0DF" stroke="#A94D14" stroke-width="2"/>
+<text x="913" y="259" font-size="36" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan></text>
+<path d="M947 211L947 287" fill="none" stroke="#A94D14" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="984" y="259" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#A94D14"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="7.7" font-size="25.0">2</tspan><tspan dy="-7.7">​</tspan></text>
+<text x="1020" y="260" font-size="29" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B">The mark is a <tspan font-weight="600" fill="#A94D14">star</tspan>.</text>
+<path d="M1309 249L1367 249M1354.00 241.85L1367 249L1354.00 256.15" fill="none" stroke="#A94D14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g id="shared-BART">
+<rect x="1375" y="96" width="401" height="195" rx="12" fill="#F6F2FB" stroke="#633E91" stroke-width="2.3"/>
+<path d="M1427 130a13 13 0 1 0 0 11M1418 129l10 2 1-10" fill="none" stroke="#633E91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1592" y="146" font-size="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Shared BART</text>
+<text x="1575" y="199" font-size="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#465D70">Previous tokens <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.2" font-size="25.0">&lt;i</tspan><tspan dy="-7.2">​</tspan></text>
+<text x="1575" y="259" font-size="33" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.9" font-size="25.0">zi</tspan><tspan dy="-7.9">​</tspan> = <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">p</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.9" font-size="25.0">i</tspan><tspan dy="-7.9">​</tspan> | <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>, <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan>, <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.9" font-size="25.0">&lt;i</tspan><tspan dy="-7.9">​</tspan>)</text>
+<text x="1575" y="55" font-size="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Token probabilities</text>
+</g>
+<g id="example-answer">
+<path d="M32 421V343" fill="none" stroke="#314E65" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="341" r="4" fill="#314E65"/>
+<path d="M33 349q20 -11 45 -2t43 0v49q-20 9-43 0t-45 2Z" fill="#FBFCFF" stroke="#314E65" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M77.00 352.00L81.70 365.53L96.02 365.82L84.61 374.47L88.76 388.18L77.00 380.00L65.24 388.18L69.39 374.47L57.98 365.82L72.30 365.53Z" fill="#125DA5" stroke="#125DA5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="151" y="373" font-size="34" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B">Candidate <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan> = <tspan font-weight="600" fill="#125DA5">blue</tspan> <tspan font-weight="600" fill="#A94D14">star</tspan></text>
+<text x="1774" y="397" font-size="27" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#465D70">Illustrative probabilities</text>
+</g>
+<g id="same-inputs-either-rule">
+<path d="M572 292L572 353" fill="none" stroke="#314E65" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M572 353L761 353M748.00 345.85L761 353L748.00 360.15" fill="none" stroke="#314E65" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" id="weights-to-both-models"/>
+<path d="M1575 292L1575 353" fill="none" stroke="#314E65" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1575 353L1051 353M1064.00 360.15L1051 353L1064.00 345.85" fill="none" stroke="#314E65" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" id="generator-to-both-models"/>
+<text x="906" y="365" font-size="31" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Same <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.4" font-size="25.0">z</tspan><tspan dy="-7.4">​</tspan> and <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.4" font-size="25.0">zi</tspan><tspan dy="-7.4">​</tspan></text>
+<path d="M906 383V404H226V415M906 404H1134V415" fill="none" stroke="#314E65" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="906" cy="404" r="4.5" fill="#314E65"/>
+<path d="M226 414L226 437M233.15 424.00L226 437L218.85 424.00" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1134 414L1134 437M1141.15 424.00L1134 437L1126.85 424.00" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="906" y="477" font-size="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#465D70">or</text>
+<path d="M906 504L906 899" fill="none" stroke="#C5D2DD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="sequence-marginalization">
+<text x="25" y="479" font-size="34" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Sequence marginalization</text>
+<text x="859" y="477" font-size="36" text-anchor="end" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">p</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan> | <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>) = ∑<tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">z</tspan><tspan dy="-8.6">​</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">z</tspan><tspan dy="-8.6">​</tspan> ∏<tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">i</tspan><tspan dy="-8.6">​</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">zi</tspan><tspan dy="-8.6">​</tspan></text>
+<text x="26" y="525" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#465D70">Multiply across each row, then mix passages.</text>
+<text x="57" y="583" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan></text>
+<text x="172" y="581" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600" fill="#125DA5">blue</tspan>  <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z1</tspan><tspan dy="-6.7">​</tspan></text>
+<text x="333" y="581" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600" fill="#A94D14">star</tspan>  <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z2</tspan><tspan dy="-6.7">​</tspan></text>
+<text x="502" y="582" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Product</text>
+<text x="647" y="583" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="7.7" font-size="25.0">z</tspan><tspan dy="-7.7">​</tspan></text>
+<text x="790" y="582" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Term</text>
+<g id="sequence-row-1">
+<text x="57" y="645" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#125DA5"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="8.4" font-size="26.2">1</tspan><tspan dy="-8.4">​</tspan></text>
+<rect x="104" y="602" width="293" height="69" rx="11" fill="#E6F2FF" stroke="#125DA5" stroke-width="2.4"/>
+<text x="172" y="647" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.8</text>
+<text x="250" y="647" font-size="36" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#125DA5">×</text>
+<text x="333" y="647" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.1</text>
+<path d="M408 635L445 635M432.00 627.85L445 635L432.00 642.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="503" y="647" font-size="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">0.08</text>
+<text x="577" y="646" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="647" y="647" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.6</text>
+<text x="711" y="645" font-size="34" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="792" y="647" font-size="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.048</text>
+</g>
+<g id="sequence-row-2">
+<text x="57" y="729" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#A94D14"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="8.4" font-size="26.2">2</tspan><tspan dy="-8.4">​</tspan></text>
+<rect x="104" y="686" width="293" height="69" rx="11" fill="#FFF0DF" stroke="#A94D14" stroke-width="2.4"/>
+<text x="172" y="731" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.3</text>
+<text x="250" y="731" font-size="36" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#A94D14">×</text>
+<text x="333" y="731" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.6</text>
+<path d="M408 719L445 719M432.00 711.85L445 719L432.00 726.15" fill="none" stroke="#314E65" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="503" y="731" font-size="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">0.18</text>
+<text x="577" y="730" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="647" y="731" font-size="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.4</text>
+<text x="711" y="729" font-size="34" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="792" y="731" font-size="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.072</text>
+</g>
+<text x="792" y="687" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#314E65">+</text>
+<path d="M708 769L859 769" fill="none" stroke="#314E65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="898" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B">Each product uses <tspan font-weight="600">one passage</tspan> for the whole answer.</text>
+<rect x="26" y="807" width="22" height="14" rx="0" fill="#125DA5" stroke="none" stroke-width="2"/>
+<rect x="49" y="807" width="22" height="14" rx="0" fill="#A94D14" stroke="none" stroke-width="2"/>
+<text x="85" y="824" font-size="27" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="500" fill="#465D70">Relative passage contributions</text>
+<text x="645" y="824" font-size="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#465D70">Sum</text>
+<text x="792" y="822" font-size="45" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#16283B">0.12</text>
+<rect x="711" y="839" width="64.80000000000001" height="11" rx="0" fill="#125DA5" stroke="none" stroke-width="2"/>
+<rect x="775.8" y="839" width="97.2" height="11" rx="0" fill="#A94D14" stroke="none" stroke-width="2"/>
+<path d="M775.8 838L775.8 851" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="token-marginalization">
+<text x="951" y="479" font-size="34" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">Token marginalization</text>
+<text x="1773" y="477" font-size="36" text-anchor="end" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">p</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan> | <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>) = ∏<tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">i</tspan><tspan dy="-8.6">​</tspan> ∑<tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">z</tspan><tspan dy="-8.6">​</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">z</tspan><tspan dy="-8.6">​</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="8.6" font-size="27.0">zi</tspan><tspan dy="-8.6">​</tspan></text>
+<text x="952" y="525" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#465D70">Mix passages in each column, then multiply.</text>
+<text x="966" y="582" font-size="31" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#16283B"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan></text>
+<text x="966" y="645" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#125DA5"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="8.4" font-size="26.2">1</tspan><tspan dy="-8.4">​</tspan></text>
+<text x="966" y="729" font-size="35" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#A94D14"><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" dy="8.4" font-size="26.2">2</tspan><tspan dy="-8.4">​</tspan></text>
+<g id="token-column-1">
+<text x="1160" y="581" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600" fill="#125DA5">blue</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z</tspan><tspan dy="-6.7">​</tspan> × <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z1</tspan><tspan dy="-6.7">​</tspan></text>
+<rect x="1004" y="602" width="312" height="155" rx="11" fill="#F3F6F9" stroke="#96ADBD" stroke-width="2.3"/>
+<text x="1054" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.6</text>
+<text x="1106" y="646" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="1155" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.8</text>
+<text x="1205" y="645" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="1262" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.48</text>
+<text x="1054" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.4</text>
+<text x="1106" y="730" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="1155" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.3</text>
+<text x="1205" y="729" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="1262" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.12</text>
+<text x="1262" y="689" font-size="33" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#314E65">+</text>
+<path d="M1035 768L1285 768" fill="none" stroke="#314E65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1160" y="820" font-size="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">0.60</text>
+<rect x="1079" y="839" width="129.6" height="11" rx="0" fill="#125DA5" stroke="none" stroke-width="2"/>
+<rect x="1208.6" y="839" width="32.4" height="11" rx="0" fill="#A94D14" stroke="none" stroke-width="2"/>
+<path d="M1208.6 838L1208.6 851" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="token-column-2">
+<text x="1508" y="581" font-size="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600" fill="#A94D14">star</tspan> <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">w</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z</tspan><tspan dy="-6.7">​</tspan> × <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">g</tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif" dy="6.7" font-size="25.0">z2</tspan><tspan dy="-6.7">​</tspan></text>
+<rect x="1352" y="602" width="312" height="155" rx="11" fill="#F3F6F9" stroke="#96ADBD" stroke-width="2.3"/>
+<text x="1402" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.6</text>
+<text x="1454" y="646" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="1503" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.1</text>
+<text x="1553" y="645" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="1610" y="647" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#125DA5">0.06</text>
+<text x="1402" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.4</text>
+<text x="1454" y="730" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="1503" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.6</text>
+<text x="1553" y="729" font-size="32" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="1610" y="731" font-size="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#A94D14">0.24</text>
+<text x="1610" y="689" font-size="33" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#314E65">+</text>
+<path d="M1383 768L1633 768" fill="none" stroke="#314E65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1508" y="820" font-size="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" fill="#16283B">0.30</text>
+<rect x="1427" y="839" width="32.4" height="11" rx="0" fill="#125DA5" stroke="none" stroke-width="2"/>
+<rect x="1459.4" y="839" width="129.6" height="11" rx="0" fill="#A94D14" stroke="none" stroke-width="2"/>
+<path d="M1459.4 838L1459.4 851" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="951" y="898" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B">The main contribution shifts from <tspan font-style="italic" font-family="Cambria, Times New Roman, serif" fill="#125DA5">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" fill="#125DA5" dy="6.7" font-size="25.0">1</tspan><tspan dy="-6.7">​</tspan> to <tspan font-style="italic" font-family="Cambria, Times New Roman, serif" fill="#A94D14">z</tspan><tspan font-family="Cambria Math, Cambria, Times New Roman, serif" fill="#A94D14" dy="6.7" font-size="25.0">2</tspan><tspan dy="-6.7">​</tspan> across tokens.</text>
+<text x="1329" y="821" font-size="40" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">×</text>
+<text x="1629" y="821" font-size="36" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" fill="#465D70">=</text>
+<text x="1723" y="822" font-size="43" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#16283B">0.18</text>
+</g>
+<g id="training">
+<path d="M24 931L1776 931" fill="none" stroke="#BDCCD7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="988" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-weight="600">Training</tspan> on target <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan> </text>
+<text x="284" y="987" font-size="32" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#16283B"><tspan font-family="Cambria Math, Cambria, Times New Roman, serif">−log </tspan><tspan font-style="italic" font-family="Cambria, Times New Roman, serif">p</tspan>(<tspan font-style="italic" font-family="Cambria, Times New Roman, serif">y</tspan> | <tspan font-style="italic" font-family="Cambria, Times New Roman, serif">x</tspan>)</text>
+<path d="M516 970a13 13 0 1 0 0 11M507 969l10 2 1-10" fill="none" stroke="#633E91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="536" y="986" font-size="28" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="500" fill="#16283B">Jointly fine-tune the query encoder and BART</text>
+<path d="M1184 972v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#465D70" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1179" y="971" width="26" height="21" rx="3" fill="#465D70" stroke="none" stroke-width="2"/>
+<circle cx="1192" cy="979" r="3" fill="white"/>
+<path d="M1192 980L1192 985" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1223" y="986" font-size="27" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="500" fill="#16283B">Freeze the document encoder and index</text>
+</g>
+</svg>

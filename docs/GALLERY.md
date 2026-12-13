@@ -2,7 +2,9 @@
 
 [返回首页](../README.md) · [复核记录](../evaluation/README.md) · [绘图规则](../method-figure/SKILL.md)
 
-## 75% 遮挡，编码器看到了哪几块？
+[五组论文方法图 · 仅提供方法文字](../demo/text-only/README.md)
+
+## 带图片输入的流程示例 · 75% 遮挡，编码器看到了哪几块？
 
 ![MAE 的可见输入与遮挡目标](../demo/mae/figmaster.png)
 

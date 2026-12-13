@@ -2,7 +2,7 @@
 
 **一组论文图，来回改了 14 轮。我们把最管用的改图指令公开了。**
 
-[直接复制十条要求](#我们怎么教-ai-画图) · [看同题对照](#同一只狐狸遮掉-75) · [安装](#安装) · [English](README.en.md)
+[直接复制十条要求](#我们怎么教-ai-画图) · [五组论文方法图](#五组论文方法图) · [安装](#安装) · [English](README.en.md)
 
 > 要求就是清晰的逻辑线+中间关键部分的具象示意，不能只有几个大框里面分别一个示意
 
@@ -31,30 +31,21 @@
 9. 迭代时保留已经认可的逻辑结构和视觉设计，只针对明确的问题进行优化。
 10. 最终提供可编辑版本，文字、公式、框体、箭头、节点和图表均可独立修改，复杂场景和机器人采用透明背景素材。
 
-## 同一只狐狸，遮掉 75%
+## 五组论文方法图
 
-这次用 [MAE 论文](https://arxiv.org/pdf/2111.06377#page=3) 和[同一张狐狸图](demo/mae/input.png)试一试。看图时可以挑一块带着狐狸眼睛的图块，沿着它问三个问题。编码器见过它吗？解码器怎么知道它的位置？算损失时它算不算？
+每组两名绘图者在独立新会话中收到完全相同的方法文字。两边均未提供图片、论文链接或指定画风。使用 Skill 的一方额外加载了去掉样图和案例索引的 FigMaster-Skill 3.2.0。
 
-### 无 Skill · 直接生图
+点论文名看方法文字，点图片看原图。
 
-![直接生图的 MAE 总览](demo/mae/naive.png)
+| 方法文字 | 无 Skill | 使用 FigMaster-Skill |
+|---|---|---|
+| [NeRF](demo/text-only/nerf/method.txt) | [![NeRF · 无 Skill](demo/text-only/nerf/without-skill.png)](demo/text-only/nerf/without-skill.png) | [![NeRF · 使用 FigMaster-Skill](demo/text-only/nerf/with-skill.png)](demo/text-only/nerf/with-skill.png) |
+| [Swin Transformer](demo/text-only/swin/method.txt) | [![Swin Transformer · 无 Skill](demo/text-only/swin/without-skill.png)](demo/text-only/swin/without-skill.png) | [![Swin Transformer · 使用 FigMaster-Skill](demo/text-only/swin/with-skill.png)](demo/text-only/swin/with-skill.png) |
+| [MoCo](demo/text-only/moco/method.txt) | [![MoCo · 无 Skill](demo/text-only/moco/without-skill.png)](demo/text-only/moco/without-skill.png) | [![MoCo · 使用 FigMaster-Skill](demo/text-only/moco/with-skill.png)](demo/text-only/moco/with-skill.png) |
+| [RAG](demo/text-only/rag/method.txt) | [![RAG · 无 Skill](demo/text-only/rag/without-skill.png)](demo/text-only/rag/without-skill.png) | [![RAG · 使用 FigMaster-Skill](demo/text-only/rag/with-skill.png)](demo/text-only/rag/with-skill.png) |
+| [MAE](demo/text-only/mae/method.txt) | [![MAE · 无 Skill](demo/text-only/mae/without-skill.png)](demo/text-only/mae/without-skill.png) | [![MAE · 使用 FigMaster-Skill](demo/text-only/mae/with-skill.png)](demo/text-only/mae/with-skill.png) |
 
-第一眼看，流程齐了。数一下左起第二幅图，标注写着 `16 × 16`，图上每行却只有 8 块。再看最下面，有些标成 ground truth 的原图块也被涂灰了。拿它跟预测值怎么比？
-
-### 用 FigMaster-Skill · 读原文、作图、核对
-
-![使用 FigMaster-Skill 的 MAE 方法图](demo/mae/figmaster.png)
-
-看狐狸的**耳朵和眼睛**。左上角从 1 开始编号，耳朵在第 4 块，右侧那只眼睛在第 8 块。
-
-- **第 4 块**随其他三块一起进编码器。恢复顺序后，它回到第一行最右边。计算损失时，跳过它。
-- **第 8 块**没进编码器。解码时，先在它的位置放一个遮挡标记。最后，用该位置的预测值和原来的狐狸脸图块算误差。
-
-同样是 75% 遮挡，这里特意只画 16 块。你可以沿着图数完，4 块送进编码器，剩下 12 块参与损失计算。
-
-[打开可编辑 SVG](demo/mae/figmaster.svg) · [查看两边的输入和绘图过程](demo/mae/README.md) · [更多论文示例](docs/GALLERY.md)
-
-两张图分别来自一次直接生图和带核对的矢量绘图流程。工具和修改次数不同。狐狸照片及重建示意仅用于讲解，未运行模型。
+[十张图的可编辑 SVG](demo/text-only/README.md) · [带图片输入的流程示例 · MAE 狐狸图](demo/mae/README.md) · [更多论文图](docs/GALLERY.md)
 
 ## 下一轮，别只说“再详细点”
 

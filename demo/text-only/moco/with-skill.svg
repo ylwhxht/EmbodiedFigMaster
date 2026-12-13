@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="178mm" height="104.62444mm" viewBox="0 0 1800 1058">
+<title>Contrastive learning with a momentum encoder and a FIFO queue</title><desc>Two independent views of one illustration form a positive pair. The current loss reads the old queue. After the loss, the two fresh keys enter while the two oldest leave. All values are illustrative.</desc>
+<defs>
+<marker id="arr172838" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#172838" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr495e70" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#495e70" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr205794" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#205794" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr00776D" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#00776D" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arrAE4C16" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#AE4C16" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr677A8B" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#677A8B" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr9A366A" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#9A366A" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<marker id="arr52697B" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="14" refY="8" orient="auto"><path fill="#52697B" d="M0 1 L15 8 L0 15 L3 8 Z"/></marker>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#BCD6CC"/>
+<stop offset="0.5" stop-color="#FFF3C7"/>
+<stop offset="1.0" stop-color="#E4AD72"/>
+</linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#93BFB1"/>
+<stop offset="1.0" stop-color="#216C71"/>
+</linearGradient>
+<linearGradient id="chest" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0.0" stop-color="#FFCF6E"/>
+<stop offset="0.5" stop-color="#EF8725"/>
+<stop offset="1.0" stop-color="#B44014"/>
+</linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0.0" stop-color="#48C7B3"/>
+<stop offset="0.5" stop-color="#008298"/>
+<stop offset="1.0" stop-color="#034465"/>
+</linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0.0" stop-color="#239AAB"/>
+<stop offset="0.5" stop-color="#006082"/>
+<stop offset="1.0" stop-color="#003252"/>
+</linearGradient>
+<linearGradient id="branch" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#996742"/>
+<stop offset="1.0" stop-color="#51372C"/>
+</linearGradient>
+<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#93B7CC"/>
+<stop offset="0.5" stop-color="#D2E5D6"/>
+<stop offset="1.0" stop-color="#C2C69A"/>
+</linearGradient>
+<g id="kingfisher" >
+<path d="M76 133 L34 178 L71 168 L107 133Z" fill="#034465" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 133 L37 171 L50 168 L90 141Z" fill="#15819C" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M113 151 L117 173 L134 176 M102 151 L105 175 L120 178" fill="none" stroke="#9C481D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M131 74 C165 97 147 142 132 153 C109 168 81 159 64 147 Q78 86 99 75 Z" fill="url(#chest)" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M92 82 Q142 86 137 116 Q118 91 97 110Z" fill="#C34A12" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M122 73 Q156 81 147 117 Q145 99 128 91 L115 91Z" fill="#FFF9D9" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M94 77 C64 83 69 110 49 146 Q80 147 106 126 Q135 92 94 77Z" fill="#50CFC1" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M87 92 Q108 87 116 112 Q117 141 57 157 L68 143 L55 150 Q75 124 87 92Z" fill="url(#wing)" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M83 98 C94 86 115 88 117 114 L110 108 L106 115 L102 109 L95 117 L93 112 L81 122Z" fill="#067A99" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M80 119 q-3 13 -18 23" fill="none" stroke="#51B5C2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M87 116 q-3 13 -18 23" fill="none" stroke="#51B5C2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M94 113 q-3 13 -18 23" fill="none" stroke="#51B5C2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M101 110 q-3 13 -18 23" fill="none" stroke="#51B5C2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108 107 q-3 13 -18 23" fill="none" stroke="#51B5C2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="91" cy="99" r="1.65" fill="#87DED2"/>
+<circle cx="99" cy="98" r="1.65" fill="#87DED2"/>
+<circle cx="106" cy="101" r="1.65" fill="#87DED2"/>
+<circle cx="96" cy="105" r="1.65" fill="#87DED2"/>
+<circle cx="90" cy="107" r="1.65" fill="#87DED2"/>
+<circle cx="85" cy="110" r="1.65" fill="#87DED2"/>
+<circle cx="102" cy="104" r="1.65" fill="#87DED2"/>
+<path d="M84 85 L73 80 Q80 76 83 64 L74 64 Q80 60 85 55 Q103 28 133 43 Q147 49 151 66 Q147 91 126 93 Q102 86 84 85Z" fill="url(#cap)" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M78 76 Q106 64 131 69 Q112 90 89 92 L94 84Z" fill="#042F4F" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M109 79 L91 85 L99 92 L117 86Z" fill="#FFF8D7" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M124 66 Q108 63 93 71 Q103 74 99 76 L112 82 L137 73Z" fill="#E4711F" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 71 L118 84 Q129 102 147 85 L145 70Z" fill="#FFFCDE" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M114 65 Q129 56 146 61 L154 66 L142 75 L122 73 L131 70Z" fill="#042B40" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M88 59.54 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M96 57.74 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M104 56.06 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M112 54.5 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M120 54.56 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 54.74 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M93 54.04 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M101 52.24 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M109 50.56 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M117 49.0 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M125 49.06 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M98 48.54 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 46.74 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M114 45.06 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M122 43.5 l3 -1.8" fill="none" stroke="#85E7D0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="133" cy="64" r="7.9" fill="#073B51"/>
+<circle cx="133" cy="64" r="5.9" fill="#0B1624"/>
+<circle cx="135" cy="61.7" r="2.1" fill="white"/>
+<path d="M141 63 L196 69 L142 74Z" fill="#172533" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M145 70 L191 69 L144 73Z" fill="#994317" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M145 65 L178 68" fill="none" stroke="#617573" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="waterside" >
+<rect x="0" y="0" width="220" height="220" rx="0" fill="url(#sky)" stroke="none" stroke-width="2"/>
+<circle cx="169" cy="48" r="31" fill="#FFF8D9"/>
+<path d="M-5 111 Q43 83 65 103 T145 108 T227 89 V142 H-5Z" fill="#9FBA99" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-2 118 Q40 109 65 118 T153 116 T222 112 V157 H-2Z" fill="#769E8A" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="0" y="127" width="220" height="93" rx="0" fill="url(#sea)" stroke="none" stroke-width="2"/>
+<path d="M0 131 h10" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91 154 h23" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M182 177 h36" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 200 h11" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M154 146 h24" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M35 169 h37" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 192 h12" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M7 138 h25" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M98 161 h38" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189 184 h13" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 207 h26" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M161 153 h39" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M42 176 h14" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 199 h27" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M14 145 h40" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M105 168 h15" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M196 191 h28" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 137 h41" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M168 160 h16" fill="none" stroke="#C9DDC1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M15 226 Q25 116 15 44 Q35 112 24 226Z" fill="#607F57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M15 220 Q15 111 53 98 Q24 119 26 221Z" fill="#9B9E57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 226 Q37 116 27 83 Q47 112 36 226Z" fill="#607F57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 220 Q27 111 65 137 Q36 119 38 221Z" fill="#9B9E57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 226 Q10 116 0 26 Q20 112 9 226Z" fill="#607F57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 220 Q0 111 38 80 Q9 119 11 221Z" fill="#9B9E57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 226 Q198 116 208 112 Q188 112 199 226Z" fill="#607F57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 220 Q208 111 170 166 Q199 119 197 221Z" fill="#9B9E57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221 226 Q211 116 221 84 Q201 112 212 226Z" fill="#607F57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221 220 Q221 111 183 138 Q212 119 210 221Z" fill="#9B9E57" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-10 203 Q51 169 125 173 L174 170 Q204 148 221 153 L228 164 L182 182 Q52 186 -10 232Z" fill="url(#branch)" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 207 Q59 174 140 177 L173 174" fill="none" stroke="#C4965D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M167 177 L178 157 L176 137 M176 160 L188 151" fill="none" stroke="#6A4A37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M178 159 Q160 154 157 136 Q174 140 178 159Z" fill="#38775E" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M182 156 Q199 131 214 137 Q203 152 182 156Z" fill="#478369" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<use xlink:href="#kingfisher"/>
+</g>
+<g id="second-image" >
+<rect x="0" y="0" width="220" height="220" rx="0" fill="url(#sky2)" stroke="none" stroke-width="2"/>
+<circle cx="54" cy="31" r="42" fill="#E0E7CE"/>
+<path d="M34 222 Q34 167 3 130 Q54 171 46 222Z" fill="#638168" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M200 222 Q200 82 169 45 Q220 86 212 222Z" fill="#638168" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 222 Q9 58 -22 21 Q29 62 21 222Z" fill="#638168" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M182 222 Q182 192 151 155 Q202 196 194 222Z" fill="#638168" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M59 222 Q59 214 28 177 Q79 218 71 222Z" fill="#638168" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 176 Q80 161 230 189 V216 Q120 172 0 200Z" fill="url(#branch)" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<use xlink:href="#kingfisher" transform="translate(230 -6) scale(-1.05 1.05) rotate(-8 110 170)"/>
+<path d="M94 37 Q77 40 78 53 L89 49 L91 47 L116 35Z" fill="#D77720" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M127 75 Q170 95 159 137 Q148 101 125 95Z" fill="#145467" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M134 73 Q167 90 158 130 Q151 94 134 90Z" fill="#2CA4AA" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M145 91 Q157 100 156 116" fill="none" stroke="#71D4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</defs>
+<rect x="0" y="0" width="1800" height="1058" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<g id="two-independent-views" >
+<g id="input" >
+<clipPath id="crop-input"><rect x="22" y="190" width="249" height="249" rx="9"/></clipPath>
+<g clip-path="url(#crop-input)"><use xlink:href="#waterside" transform="translate(22 190) scale(1.1318181818181818 1.1318181818181818)"/>
+</g>
+<rect x="22" y="190" width="249" height="249" rx="9" fill="none" stroke="#728B89" stroke-width="1.6"/>
+</g>
+<text x="146" y="165" fill="#172838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" >Unlabeled image</text>
+<g id="view-query" >
+<clipPath id="crop-view-query"><rect x="363" y="71" width="183" height="174" rx="9"/></clipPath>
+<g clip-path="url(#crop-view-query)"><use xlink:href="#waterside" transform="translate(294 48) scale(1.2227727272727271 1.2227727272727271)"/>
+</g>
+<rect x="363" y="71" width="183" height="174" rx="9" fill="none" stroke="#728B89" stroke-width="1.6"/>
+</g>
+<g id="view-key" >
+<clipPath id="crop-view-key"><rect x="363" y="392" width="183" height="174" rx="9"/></clipPath>
+<g clip-path="url(#crop-view-key)"><use xlink:href="#waterside" transform="translate(556.64 376) scale(-0.8983636363636364 0.8983636363636364)"/>
+<rect x="363" y="392" width="183" height="174" fill="#779FDA" opacity=".16"/>
+</g>
+<rect x="363" y="392" width="183" height="174" rx="9" fill="none" stroke="#728B89" stroke-width="1.6"/>
+</g>
+<text x="455" y="48" fill="#205794" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" >Query view</text>
+<text x="455" y="608" fill="#00776D" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" >Key view</text>
+<path d="M273 315 H313" fill="none" stroke="#172838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="313" cy="315" r="5" fill="#172838"/>
+<path d="M313 315 V170 Q313 158 325 158 H353" fill="none" stroke="#172838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr172838)"/>
+<path d="M313 315 V467 Q313 479 325 479 H353" fill="none" stroke="#172838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr172838)"/>
+<text x="466" y="289" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="500" >Independent</text>
+<text x="466" y="326" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="500" >random</text>
+<text x="466" y="363" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="500" >augmentations</text>
+<path d="M554 158 H623" fill="none" stroke="#172838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr172838)"/>
+<path d="M554 479 H623" fill="none" stroke="#172838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr172838)"/>
+</g>
+<g id="query-encoder" >
+<path d="M635 73 L856 107 V209 L635 243Z" fill="#E6EFFB" stroke="#205794" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="744" y="147" fill="#205794" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Query encoder</text>
+<text x="744" y="192" fill="#205794" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="39" font-weight="400" >𝑓<tspan font-size="28" dy="9">q</tspan><tspan dy="-9">​</tspan></text>
+<path d="M857 158 H953" fill="none" stroke="#205794" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr205794)"/>
+<g id="query-vector" >
+<rect x="965.0" y="132.0" width="132" height="52" rx="4" fill="white" stroke="#205794" stroke-width="2.3"/>
+<rect x="967.00" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.9697"/>
+<rect x="988.33" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.2874"/>
+<rect x="1009.67" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.1737"/>
+<rect x="1031.00" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.6286"/>
+<rect x="1052.33" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.5149"/>
+<rect x="1073.67" y="134.0" width="20.23" height="48" fill="#205794" opacity="0.9697"/>
+</g>
+<text x="1031" y="110" fill="#205794" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="40" font-weight="400" >q</text>
+<path d="M1105 158 H1163" fill="none" stroke="#205794" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr205794)"/>
+</g>
+<g id="key-encoder" >
+<path d="M635 394 L856 428 V530 L635 564Z" fill="#DFF4ED" stroke="#00776D" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="744" y="468" fill="#00776D" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Key encoder</text>
+<text x="744" y="513" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="39" font-weight="400" >𝑓<tspan font-size="28" dy="9">k</tspan><tspan dy="-9">​</tspan></text>
+<path d="M857 479 H953" fill="none" stroke="#00776D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr00776D)"/>
+<g id="positive-vector" >
+<rect x="965.0" y="453.0" width="132" height="52" rx="4" fill="white" stroke="#00776D" stroke-width="2.3"/>
+<rect x="967.00" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.9089"/>
+<rect x="988.33" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.1813"/>
+<rect x="1009.67" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.4238"/>
+<rect x="1031.00" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.7876"/>
+<rect x="1052.33" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.4238"/>
+<rect x="1073.67" y="455.0" width="20.23" height="48" fill="#00776D" opacity="0.9089"/>
+</g>
+<text x="1031" y="431" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="40" font-weight="400" >k<tspan font-size="29" dy="-14">+</tspan><tspan dy="14">​</tspan></text>
+<path d="M1105 479 H1163" fill="none" stroke="#00776D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr00776D)"/>
+</g>
+<g id="updates" >
+<path d="M1480 86 V63 Q1480 50 1467 50 H754 Q741 50 741 63 V82" fill="none" stroke="#9A366A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#arr9A366A)"/>
+<text x="1106" y="34" fill="#9A366A" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Gradient update to the query encoder only</text>
+<path d="M680 242 V393" fill="none" stroke="#00776D" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6" marker-end="url(#arr00776D)"/>
+<text x="710" y="271" fill="#00776D" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" >Momentum update</text>
+<text x="710" y="322" fill="#172838" text-anchor="start" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="35" font-weight="400" >θ<tspan font-size="25" dy="8">k</tspan><tspan dy="-8">​</tspan> ← mθ<tspan font-size="25" dy="8">k</tspan><tspan dy="-8">​</tspan> + (1 − m)θ<tspan font-size="25" dy="8">q</tspan><tspan dy="-8">​</tspan></text>
+<text x="710" y="371" fill="#495e70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="400" >Initialize</text>
+<text x="826" y="371" fill="#495e70" text-anchor="start" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="31" font-weight="400" >θ<tspan font-size="22" dy="7">k</tspan><tspan dy="-7">​</tspan> ← θ<tspan font-size="22" dy="7">q</tspan><tspan dy="-7">​</tspan></text>
+<path d="M901 460 V498 M912 460 V498" fill="none" stroke="#9A366A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="940" y="554" fill="#9A366A" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="600" >Stop gradient</text>
+<text x="1031" y="229" fill="#495e70" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="30" font-weight="400" >‖q‖ = ‖k<tspan font-size="22" dy="-11">+</tspan><tspan dy="11">​</tspan>‖ = 1</text>
+</g>
+<g id="loss-using-old-negatives" >
+<rect x="1173" y="88" width="604" height="472" rx="16" fill="#F8FAFC" stroke="#8EA3B4" stroke-width="2.1"/>
+<text x="1475" y="144" fill="#172838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="37" font-weight="650" >Contrastive loss</text>
+<text x="1475" y="209" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="38" font-weight="400" >s<tspan font-size="27" dy="-14">+</tspan><tspan dy="14">​</tspan> = (q · k<tspan font-size="27" dy="-14">+</tspan><tspan dy="14">​</tspan>) / τ</text>
+<text x="1475" y="254" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="400" >Positive pair from the same image</text>
+<path d="M1200 282 H1750" fill="none" stroke="#BAC9D3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1272" y="364" fill="#172838" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="36" font-weight="400" >L = −log</text>
+<text x="1557" y="336" fill="#172838" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="34" font-weight="400" >exp(s<tspan font-size="24" dy="-12">+</tspan><tspan dy="12">​</tspan>)</text>
+<path d="M1355 353 H1750" fill="none" stroke="#172838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1557" y="399" fill="#172838" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="34" font-weight="400" >exp(s<tspan font-size="24" dy="-12">+</tspan><tspan dy="12">​</tspan>) + ∑<tspan font-size="24" dy="7">i</tspan><tspan dy="-7">​</tspan> exp(s<tspan font-size="24" dy="7">i</tspan><tspan dy="-7">​</tspan>)</text>
+<path d="M1200 425 H1750" fill="none" stroke="#BAC9D3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1475" y="476" fill="#172838" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="37" font-weight="400" >s<tspan font-size="27" dy="8">i</tspan><tspan dy="-8">​</tspan> = (q · k<tspan font-size="27" dy="8">i</tspan><tspan dy="-8">​</tspan>) / τ</text>
+<text x="1475" y="529" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="400" >All K negatives from earlier batches</text>
+</g>
+<g id="example-dot-products" >
+<path d="M25 645 H721" fill="none" stroke="#ABBEC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="25" y="720" fill="#172838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="600" >Same species, different instance</text>
+<g id="another-kingfisher" >
+<clipPath id="crop-another-kingfisher"><rect x="25" y="750" width="178" height="178" rx="9"/></clipPath>
+<g clip-path="url(#crop-another-kingfisher)"><use xlink:href="#second-image" transform="translate(25 750) scale(0.8090909090909091 0.8090909090909091)"/>
+</g>
+<rect x="25" y="750" width="178" height="178" rx="9" fill="none" stroke="#728B89" stroke-width="1.6"/>
+</g>
+<text x="225" y="775" fill="#495e70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="400" >Illustrative dot products</text>
+<text x="282" y="835" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >q · k<tspan font-size="23" dy="-12">+</tspan><tspan dy="12">​</tspan></text>
+<rect x="345" y="813" width="265" height="26" rx="3" fill="#E8EEF2" stroke="none" stroke-width="2"/>
+<rect x="345" y="813" width="258.2394919962948" height="26" rx="3" fill="#00776D" stroke="none" stroke-width="2"/>
+<text x="660" y="836" fill="#00776D" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="600" >0.97</text>
+<text x="282" y="899" fill="#AE4C16" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >q · k<tspan font-size="23" dy="7">1</tspan><tspan dy="-7">​</tspan></text>
+<rect x="345" y="877" width="265" height="26" rx="3" fill="#E8EEF2" stroke="none" stroke-width="2"/>
+<rect x="345" y="877" width="233.3434217644064" height="26" rx="3" fill="#AE4C16" stroke="none" stroke-width="2"/>
+<text x="660" y="900" fill="#AE4C16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="600" >0.88</text>
+<text x="114" y="970" fill="#AE4C16" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">1</tspan><tspan dy="-7">​</tspan></text>
+<text x="224" y="967" fill="#AE4C16" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >The other bird is a negative.</text>
+</g>
+<g id="fifo" >
+<text x="1050" y="611" fill="#172838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="600" >FIFO queue</text>
+<text x="1050" y="649" fill="#495e70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="400" >Example with K = 6, N = 2</text>
+<path d="M1480 675 V569" fill="none" stroke="#172838" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr172838)"/>
+<text x="1503" y="614" fill="#172838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="600" >Read all K</text>
+<text x="1503" y="650" fill="#495e70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="400" >before writing</text>
+<path d="M1026 692 V676 H1706 V692" fill="none" stroke="#52697B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1132" cy="479" r="5.1" fill="#00776D"/>
+<path d="M1132 479 V562 Q1132 576 1118 576 H858 Q844 576 844 590 V624" fill="none" stroke="#00776D" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr00776D)"/>
+<path d="M794 692 V676 H1010 V692" fill="none" stroke="#00776D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="902" y="660" fill="#00776D" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="600" >N current keys</text>
+<text x="147" y="483" fill="#172838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Same instance</text>
+<g id="before-1" >
+<text x="844" y="727" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="-12">+</tspan><tspan dy="12">​</tspan></text>
+<rect x="795.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#00776D" stroke-width="2.3"/>
+<rect x="797.00" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.9089"/>
+<rect x="812.67" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.1813"/>
+<rect x="828.33" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.4238"/>
+<rect x="844.00" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.7876"/>
+<rect x="859.67" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.4238"/>
+<rect x="875.33" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.9089"/>
+</g>
+<path d="M844 790 V850" fill="none" stroke="#00776D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr00776D)"/>
+<g id="after-1" >
+<rect x="795.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#00776D" stroke-width="2.3"/>
+<rect x="797.00" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.9089"/>
+<rect x="812.67" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.1813"/>
+<rect x="828.33" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.4238"/>
+<rect x="844.00" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.7876"/>
+<rect x="859.67" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.4238"/>
+<rect x="875.33" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.9089"/>
+</g>
+<g id="before-2" >
+<text x="960" y="727" fill="#00776D" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k′</text>
+<rect x="911.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#00776D" stroke-width="2.3"/>
+<rect x="913.00" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.2017"/>
+<rect x="928.67" y="744.0" width="14.57" height="38" fill="#00776D" opacity="1.0000"/>
+<rect x="944.33" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.9104"/>
+<rect x="960.00" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.4852"/>
+<rect x="975.67" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.6269"/>
+<rect x="991.33" y="744.0" width="14.57" height="38" fill="#00776D" opacity="0.2017"/>
+</g>
+<path d="M960 790 V850" fill="none" stroke="#00776D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr00776D)"/>
+<g id="after-2" >
+<rect x="911.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#00776D" stroke-width="2.3"/>
+<rect x="913.00" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.2017"/>
+<rect x="928.67" y="866.0" width="14.57" height="38" fill="#00776D" opacity="1.0000"/>
+<rect x="944.33" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.9104"/>
+<rect x="960.00" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.4852"/>
+<rect x="975.67" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.6269"/>
+<rect x="991.33" y="866.0" width="14.57" height="38" fill="#00776D" opacity="0.2017"/>
+</g>
+<g id="before-3" >
+<text x="1076" y="727" fill="#AE4C16" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">1</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1027.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#AE4C16" stroke-width="2.3"/>
+<rect x="1029.00" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="0.6567"/>
+<rect x="1044.67" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="0.1793"/>
+<rect x="1060.33" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="0.5373"/>
+<rect x="1076.00" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="0.5373"/>
+<rect x="1091.67" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="1.0000"/>
+<rect x="1107.33" y="744.0" width="14.57" height="38" fill="#AE4C16" opacity="0.7760"/>
+</g>
+<path d="M1076 790 V850" fill="none" stroke="#AE4C16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrAE4C16)"/>
+<g id="after-3" >
+<rect x="1027.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#AE4C16" stroke-width="2.3"/>
+<rect x="1029.00" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="0.6567"/>
+<rect x="1044.67" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="0.1793"/>
+<rect x="1060.33" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="0.5373"/>
+<rect x="1076.00" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="0.5373"/>
+<rect x="1091.67" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="1.0000"/>
+<rect x="1107.33" y="866.0" width="14.57" height="38" fill="#AE4C16" opacity="0.7760"/>
+</g>
+<g id="before-4" >
+<text x="1192" y="727" fill="#52697B" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">2</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1143.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1145.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.5149"/>
+<rect x="1160.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.2874"/>
+<rect x="1176.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.8560"/>
+<rect x="1192.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.6286"/>
+<rect x="1207.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.9697"/>
+<rect x="1223.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.5149"/>
+</g>
+<path d="M1192 790 V850" fill="none" stroke="#52697B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr52697B)"/>
+<g id="after-4" >
+<rect x="1143.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1145.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.5149"/>
+<rect x="1160.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.2874"/>
+<rect x="1176.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.8560"/>
+<rect x="1192.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.6286"/>
+<rect x="1207.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.9697"/>
+<rect x="1223.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.5149"/>
+</g>
+<g id="before-5" >
+<text x="1308" y="727" fill="#52697B" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">3</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1259.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1261.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.3316"/>
+<rect x="1276.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="1.0000"/>
+<rect x="1292.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.1958"/>
+<rect x="1308.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.1958"/>
+<rect x="1323.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.8748"/>
+<rect x="1339.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.6032"/>
+</g>
+<path d="M1308 790 V850" fill="none" stroke="#52697B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr52697B)"/>
+<g id="after-5" >
+<rect x="1259.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1261.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.3316"/>
+<rect x="1276.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="1.0000"/>
+<rect x="1292.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.1958"/>
+<rect x="1308.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.1958"/>
+<rect x="1323.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.8748"/>
+<rect x="1339.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.6032"/>
+</g>
+<g id="before-6" >
+<text x="1424" y="727" fill="#52697B" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">4</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1375.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1377.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.9231"/>
+<rect x="1392.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.1833"/>
+<rect x="1408.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.9231"/>
+<rect x="1424.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.4299"/>
+<rect x="1439.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.7998"/>
+<rect x="1455.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.3066"/>
+</g>
+<path d="M1424 790 V850" fill="none" stroke="#52697B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr52697B)"/>
+<g id="after-6" >
+<rect x="1375.0" y="864.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1377.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.9231"/>
+<rect x="1392.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.1833"/>
+<rect x="1408.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.9231"/>
+<rect x="1424.00" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.4299"/>
+<rect x="1439.67" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.7998"/>
+<rect x="1455.33" y="866.0" width="14.57" height="38" fill="#52697B" opacity="0.3066"/>
+</g>
+<g id="before-7" >
+<text x="1540" y="727" fill="#52697B" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">5</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1491.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1493.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.1821"/>
+<rect x="1508.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.7924"/>
+<rect x="1524.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="1.0000"/>
+<rect x="1540.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.5483"/>
+<rect x="1555.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.4262"/>
+<rect x="1571.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.6703"/>
+</g>
+<path d="M1540 790 V813" fill="none" stroke="#677A8B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<g id="before-8" >
+<text x="1656" y="727" fill="#52697B" text-anchor="middle" font-family="Cambria Math, Cambria, Times New Roman, serif" font-size="32" font-weight="400" >k<tspan font-size="23" dy="7">6</tspan><tspan dy="-7">​</tspan></text>
+<rect x="1607.0" y="742.0" width="98" height="42" rx="4" fill="white" stroke="#52697B" stroke-width="2.3"/>
+<rect x="1609.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.3041"/>
+<rect x="1624.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.5483"/>
+<rect x="1640.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.9145"/>
+<rect x="1656.00" y="744.0" width="14.57" height="38" fill="#52697B" opacity="1.0000"/>
+<rect x="1671.67" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.4262"/>
+<rect x="1687.33" y="744.0" width="14.57" height="38" fill="#52697B" opacity="0.4262"/>
+</g>
+<path d="M1656 790 V813" fill="none" stroke="#677A8B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1540 813 H1656" fill="none" stroke="#677A8B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1598.0 813 V853" fill="none" stroke="#677A8B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr677A8B)"/>
+<text x="1611" y="890" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Evict N oldest</text>
+<path d="M791 916 V930 H1012 V916" fill="none" stroke="#00776D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1026 916 V930 H1478 V916" fill="none" stroke="#52697B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="902" y="966" fill="#00776D" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Enqueue N</text>
+<text x="1252" y="966" fill="#495e70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Retain K − N</text>
+<path d="M794 980 V996 H1474 V980" fill="none" stroke="#172838" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1134" y="1036" fill="#172838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" >Next queue of K keys, independent of batch size N</text>
+</g>
+</svg>

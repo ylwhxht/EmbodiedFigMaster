@@ -2,7 +2,7 @@
 
 **Fourteen rounds of revisions on one set of research figures. Ten rules we kept.**
 
-[中文原文](README.md) · [The original instructions](method-figure/references/principles.md) · [Examples](docs/GALLERY.md) · [MIT](LICENSE)
+[中文原文](README.md) · [The original instructions](method-figure/references/principles.md) · [Five pairs](#five-pairs-of-method-figures) · [MIT](LICENSE)
 
 A robot was looking for a sofa with a red cushion facing the window. It could see the sofa and the cushion. Could it stop?
 
@@ -23,23 +23,21 @@ We kept the full scene graph and opened up one sofa node. We put two observation
 9. Keep the parts of the previous revision that already work. Fix the specific misunderstanding.
 10. Deliver editable text, equations, containers, arrows, nodes and charts. Keep complex objects and characters on separate transparent layers.
 
-## Same photograph, same paper
+## Five pairs of method figures
 
-We used the same fox photograph to explain [MAE pre-training](https://arxiv.org/pdf/2111.06377#page=3). The first image is a direct image-generation result. The second comes from a paper-aware drawing and revision workflow. The tools and number of revisions differ.
+Each pair started with identical method text in two fresh sessions. Both artists worked without images, paper links or a prescribed style. The right side also had FigMaster-Skill 3.2.0 with its sample images and example index removed.
 
-### Direct generation
+Click the paper name for the input text or a figure for the full image.
 
-![An MAE illustration from one image generation call](demo/mae/naive.png)
+| Method text | Without skill | With FigMaster-Skill |
+|---|---|---|
+| [NeRF](demo/text-only/nerf/method.txt) | [![NeRF · Without skill](demo/text-only/nerf/without-skill.png)](demo/text-only/nerf/without-skill.png) | [![NeRF · With FigMaster-Skill](demo/text-only/nerf/with-skill.png)](demo/text-only/nerf/with-skill.png) |
+| [Swin Transformer](demo/text-only/swin/method.txt) | [![Swin Transformer · Without skill](demo/text-only/swin/without-skill.png)](demo/text-only/swin/without-skill.png) | [![Swin Transformer · With FigMaster-Skill](demo/text-only/swin/with-skill.png)](demo/text-only/swin/with-skill.png) |
+| [MoCo](demo/text-only/moco/method.txt) | [![MoCo · Without skill](demo/text-only/moco/without-skill.png)](demo/text-only/moco/without-skill.png) | [![MoCo · With FigMaster-Skill](demo/text-only/moco/with-skill.png)](demo/text-only/moco/with-skill.png) |
+| [RAG](demo/text-only/rag/method.txt) | [![RAG · Without skill](demo/text-only/rag/without-skill.png)](demo/text-only/rag/without-skill.png) | [![RAG · With FigMaster-Skill](demo/text-only/rag/with-skill.png)](demo/text-only/rag/with-skill.png) |
+| [MAE](demo/text-only/mae/method.txt) | [![MAE · Without skill](demo/text-only/mae/without-skill.png)](demo/text-only/mae/without-skill.png) | [![MAE · With FigMaster-Skill](demo/text-only/mae/with-skill.png)](demo/text-only/mae/with-skill.png) |
 
-The patch grid in panel (b) is labelled 16 × 16. Count across it and you will find eight columns.
-
-### FigMaster-Skill
-
-![An editable MAE illustration that tracks the visible and masked patches](demo/mae/figmaster.png)
-
-Follow the ear in patch 4 and the eye in patch 8. The encoder sees the ear, so that patch contributes no reconstruction loss. A mask token occupies the eye’s position in the decoder. Its prediction is compared with the original pixels. The small 4 × 4 grid makes it possible to check all 16 positions by hand.
-
-[Editable SVG](demo/mae/figmaster.svg) · [Inputs and comparison protocol](demo/mae/README.md)
+[Ten editable SVGs](demo/text-only/README.md) · [Workflow with a supplied image · MAE fox](demo/mae/README.md) · [More examples](docs/GALLERY.md)
 
 ## Install
 

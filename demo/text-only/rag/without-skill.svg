@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="113.1897mm" viewBox="0 0 1560 992" role="img" aria-labelledby="name desc">
+<title id="name">Retrieval-augmented generation with sequence- or token-level marginalization</title>
+<desc id="desc">The query encoder and frozen passage index supply dense retrieval. Shared BART receives the question paired with each selected passage. For one candidate answer, passage weights and token probabilities enter either a weighted sum of sequence likelihoods or a product of token-level mixtures. Three retrieved passages and three tokens illustrate the operations.</desc>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#425367"/></marker></defs>
+<rect x="0" y="0" width="1560" height="992" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2.4"/>
+<g id="dense-retrieval">
+<text x="18" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#2D4E9B">(a)</text>
+<text x="70" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#14273D">Dense retrieval</text>
+<path d="M310 30 H717" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="question-to-query">
+<text x="78" y="128" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#14273D">Question</text>
+<text x="78" y="165" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="36" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan></text>
+<path d="M145 138 H186" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="190" y="92" width="164" height="91" rx="12" fill="#E8EFFE" stroke="#2D4E9B" stroke-width="2.6"/>
+<text x="272" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#2D4E9B">Query</text>
+<text x="272" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#2D4E9B">encoder</text>
+<path d="M354 138 H480" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="417" y="121" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">q</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>)</text>
+</g>
+<g id="fixed-document-embeddings">
+<rect x="19" y="215" width="164" height="91" rx="12" fill="#F0F3F6" stroke="#465971" stroke-width="2.6"/>
+<text x="101" y="253" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#465971">Document</text>
+<text x="101" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#465971">encoder</text>
+<path d="M28 218 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#647487" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="216" width="22" height="17" rx="3" fill="#647487" stroke="none" stroke-width="2.4"/>
+<circle cx="35" cy="223" r="2.4" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M35 223 v4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M183 261 H236" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M240 226 C240 205 358 205 358 226 V289 C358 310 240 310 240 289Z" fill="#F0F3F6" stroke="#647487" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 226 C240 246 358 246 358 226" fill="none" stroke="#647487" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="299" y="277" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#465971">Index</text>
+<path d="M238 219 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#647487" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="234" y="217" width="22" height="17" rx="3" fill="#647487" stroke="none" stroke-width="2.4"/>
+<circle cx="245" cy="224" r="2.4" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M245 224 v4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359 261 H480" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="418" y="245" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">d</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan>)</text>
+</g>
+<g id="maximum-inner-product-search">
+<rect x="484" y="92" width="234" height="214" rx="14" fill="#F7F9FC" stroke="#95A9C0" stroke-width="2.4"/>
+<text x="601" y="131" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#14273D">Maximum inner</text>
+<text x="601" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#14273D">product search</text>
+<path d="M504 185 H698" fill="none" stroke="#C7D2DE" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="601" y="226" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">s</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> = <tspan font-family="Times New Roman, Times, serif" font-style="italic">d</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan>)<tspan dy="-11" font-size="20">T</tspan><tspan dy="11">&#8203;</tspan><tspan font-family="Times New Roman, Times, serif" font-style="italic">q</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>)</text>
+<text x="601" y="278" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#14273D">Keep top <tspan font-family="Times New Roman, Times, serif" font-style="italic">K</tspan></text>
+<path d="M718 132 H799" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M718 206 H799" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M718 280 H799" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M601 306 V343" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</g>
+<g id="passage-weights">
+<rect x="19" y="347" width="699" height="66" rx="9" fill="#F1F5FA" stroke="none" stroke-width="2.4"/>
+<text x="49" y="389" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#14273D">Passage weights</text>
+<text x="487" y="388" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> = softmax<tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan> ∈ top <tspan font-family="Times New Roman, Times, serif" font-style="italic">K</tspan></tspan><tspan dy="-7">&#8203;</tspan> (<tspan font-family="Times New Roman, Times, serif" font-style="italic">s</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan>)</text>
+</g>
+</g>
+<g id="passage-conditioned-generation">
+<text x="776" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#2D4E9B">(b)</text>
+<text x="828" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#14273D">Passage-conditioned generation</text>
+<path d="M1327 30 H1541" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="889" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#465971">Pair with <tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan></text>
+<g id="shared-bart">
+<rect x="1045" y="105" width="177" height="202" rx="12" fill="#E8EFFE" stroke="#2D4E9B" stroke-width="2.6"/>
+<text x="1134" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#465971">Prefix <tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">&lt;<tspan font-family="Times New Roman, Times, serif" font-style="italic">i</tspan></tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M1134 100 V139" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1134" y="174" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2D4E9B">Shared</text>
+<text x="1134" y="217" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#2D4E9B">BART</text>
+<text x="1134" y="255" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2D4E9B">generator</text>
+</g>
+<text x="1323" y="84" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="1412" y="84" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="1501" y="84" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan></text>
+<g id="passage-1">
+<rect x="804" y="105" width="168" height="54" rx="7" fill="#F4F7FB" stroke="#C7D2DE" stroke-width="2.0"/>
+<text x="834" y="141" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan></text>
+<rect x="862" y="105" width="110" height="54" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="890" y="139" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M920 122 h33" fill="none" stroke="#085F59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 132 h39" fill="none" stroke="#085F59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 142 h26" fill="none" stroke="#085F59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 132 H1041" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1222 132 H1281" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1285.0" y="105.0" width="76" height="54" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="1323" y="140" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">11</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1374.0" y="105.0" width="76" height="54" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="1412" y="140" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">12</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1463.0" y="105.0" width="76" height="54" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="1501" y="140" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">13</tspan><tspan dy="-7">&#8203;</tspan></text>
+</g>
+<g id="passage-2">
+<rect x="804" y="179" width="168" height="54" rx="7" fill="#F4F7FB" stroke="#C7D2DE" stroke-width="2.0"/>
+<text x="834" y="215" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan></text>
+<rect x="862" y="179" width="110" height="54" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="890" y="213" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M920 196 h33" fill="none" stroke="#94481C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 206 h39" fill="none" stroke="#94481C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 216 h26" fill="none" stroke="#94481C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 206 H1041" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1222 206 H1281" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1285.0" y="179.0" width="76" height="54" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1323" y="214" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">21</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1374.0" y="179.0" width="76" height="54" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1412" y="214" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">22</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1463.0" y="179.0" width="76" height="54" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1501" y="214" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">23</tspan><tspan dy="-7">&#8203;</tspan></text>
+</g>
+<g id="passage-3">
+<rect x="804" y="253" width="168" height="54" rx="7" fill="#F4F7FB" stroke="#C7D2DE" stroke-width="2.0"/>
+<text x="834" y="289" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan></text>
+<rect x="862" y="253" width="110" height="54" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="890" y="287" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M920 270 h33" fill="none" stroke="#574797" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 280 h39" fill="none" stroke="#574797" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 290 h26" fill="none" stroke="#574797" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 280 H1041" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1222 280 H1281" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1285.0" y="253.0" width="76" height="54" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1323" y="288" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">31</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1374.0" y="253.0" width="76" height="54" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1412" y="288" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">32</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1463.0" y="253.0" width="76" height="54" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1501" y="288" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">33</tspan><tspan dy="-7">&#8203;</tspan></text>
+</g>
+<path d="M1286 314 v1 q0 4 5 4 H1533 q5 0 5 -4 v-1" fill="none" stroke="#425367" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1412 319 V343" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="conditional-probabilities">
+<rect x="804" y="347" width="737" height="66" rx="9" fill="#F1F5FA" stroke="none" stroke-width="2.4"/>
+<text x="831" y="389" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#14273D">Token probabilities</text>
+<text x="1308" y="388" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">zi</tspan></tspan><tspan dy="-7">&#8203;</tspan> = <tspan font-family="Times New Roman, Times, serif" font-style="italic">p</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">i</tspan></tspan><tspan dy="-7">&#8203;</tspan> | <tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>, <tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan>, <tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">&lt;<tspan font-family="Times New Roman, Times, serif" font-style="italic">i</tspan></tspan><tspan dy="-7">&#8203;</tspan>)</text>
+</g>
+</g>
+<g id="shared-inputs">
+<path d="M365 413 V443 H1195 V413" fill="none" stroke="#425367" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="443" r="4.8" fill="#425367" stroke="none" stroke-width="2"/>
+<path d="M365 443 V473" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1195" cy="443" r="4.8" fill="#425367" stroke="none" stroke-width="2"/>
+<path d="M1195 443 V473" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="485" y="421" width="590" height="43" rx="21" fill="#FFFFFF" stroke="#C7D2DE" stroke-width="1.9"/>
+<text x="780" y="451" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#465971">Shared inputs for the same candidate answer <tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan></text>
+</g>
+<g id="alternatives">
+<path d="M780 479 V640 M780 714 V882" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="780" cy="677" r="29" fill="#FFFFFF" stroke="#C7D2DE" stroke-width="2.2"/>
+<text x="780" y="685" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#465971">or</text>
+<g id="sequence-marginalization">
+<text x="18" y="510" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#2D4E9B">(c)</text>
+<text x="70" y="510" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#14273D">Sequence-level marginalization</text>
+<path d="M550 500 H740" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="19" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#465971">Each term uses one passage for all tokens.</text>
+<path d="M80 579 V775" fill="none" stroke="#C7D2DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="sequence-row-1">
+<text x="48" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="122" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="177" y="614" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="210" y="615" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">(</text>
+<text x="559" y="615" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">)</text>
+<rect x="220.0" y="578.0" width="84" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="262" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">11</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="342.0" y="578.0" width="84" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="384" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">12</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="464.0" y="578.0" width="84" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="506" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">13</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="323" y="614" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="445" y="614" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+</g>
+<g id="sequence-row-2">
+<text x="48" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="122" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="177" y="687" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="210" y="688" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">(</text>
+<text x="559" y="688" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">)</text>
+<rect x="220.0" y="651.0" width="84" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="262" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">21</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="342.0" y="651.0" width="84" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="384" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">22</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="464.0" y="651.0" width="84" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="506" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">23</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="323" y="687" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="445" y="687" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+</g>
+<g id="sequence-row-3">
+<text x="48" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="122" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="177" y="760" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="210" y="761" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">(</text>
+<text x="559" y="761" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="40" font-weight="400" fill="#465971">)</text>
+<rect x="220.0" y="724.0" width="84" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="262" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">31</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="342.0" y="724.0" width="84" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="384" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">32</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="464.0" y="724.0" width="84" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="506" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">33</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="323" y="760" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+<text x="445" y="760" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">×</text>
+</g>
+<path d="M587 604 H611 Q621 604 621 614 V740 Q621 750 611 750 H587" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M587 677 H651" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="692" cy="677" r="37" fill="#14273D" stroke="none" stroke-width="2"/>
+<text x="692" y="691" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="44" font-weight="400" fill="#FFFFFF">Σ</text>
+<rect x="19" y="801" width="722" height="80" rx="10" fill="#F1F5FA" stroke="none" stroke-width="2.4"/>
+<text x="380" y="852" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="37" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">p</tspan><tspan dy="7" font-size="21">seq</tspan><tspan dy="-7">&#8203;</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan> | <tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>) = ∑<tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> ∏<tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">i</tspan></tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">zi</tspan></tspan><tspan dy="-7">&#8203;</tspan></text>
+</g>
+<g id="token-marginalization">
+<text x="818" y="510" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#2D4E9B">(d)</text>
+<text x="870" y="510" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#14273D">Token-level marginalization</text>
+<path d="M1297 500 H1540" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="819" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#465971">Different tokens can rely on different passages.</text>
+<path d="M880 579 V775" fill="none" stroke="#C7D2DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="token-row-1">
+<text x="848" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="898.0" y="578.0" width="126" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="961" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">11</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1069.0" y="578.0" width="126" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1132" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">21</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1240.0" y="578.0" width="126" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1303" y="612" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">31</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="1046.5" y="614" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+<text x="1217.5" y="614" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+</g>
+<g id="token-row-2">
+<text x="848" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="898.0" y="651.0" width="126" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="961" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">12</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1069.0" y="651.0" width="126" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1132" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">22</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1240.0" y="651.0" width="126" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1303" y="685" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">32</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="1046.5" y="687" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+<text x="1217.5" y="687" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+</g>
+<g id="token-row-3">
+<text x="848" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="898.0" y="724.0" width="126" height="52" rx="7" fill="#D6F2EC" stroke="#64B5AC" stroke-width="1.7"/>
+<text x="961" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#085F59"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">1</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">13</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1069.0" y="724.0" width="126" height="52" rx="7" fill="#FDE6CF" stroke="#D99D63" stroke-width="1.7"/>
+<text x="1132" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#94481C"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">2</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">23</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="1240.0" y="724.0" width="126" height="52" rx="7" fill="#E6E3FC" stroke="#A89BD7" stroke-width="1.7"/>
+<text x="1303" y="758" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" fill="#574797"><tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21">3</tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21">33</tspan><tspan dy="-7">&#8203;</tspan></text>
+<text x="1046.5" y="760" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+<text x="1217.5" y="760" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#465971">+</text>
+</g>
+<path d="M1387 604 H1411 Q1421 604 1421 614 V740 Q1421 750 1411 750 H1387" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1387 677 H1451" fill="none" stroke="#425367" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1492" cy="677" r="37" fill="#14273D" stroke="none" stroke-width="2"/>
+<text x="1492" y="691" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="44" font-weight="400" fill="#FFFFFF">Π</text>
+<rect x="819" y="801" width="722" height="80" rx="10" fill="#F1F5FA" stroke="none" stroke-width="2.4"/>
+<text x="1180" y="852" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="37" font-weight="400" fill="#14273D"><tspan font-family="Times New Roman, Times, serif" font-style="italic">p</tspan><tspan dy="7" font-size="21">tok</tspan><tspan dy="-7">&#8203;</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan> | <tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>) = ∏<tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">i</tspan></tspan><tspan dy="-7">&#8203;</tspan> ∑<tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">w</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">z</tspan></tspan><tspan dy="-7">&#8203;</tspan> <tspan font-family="Times New Roman, Times, serif" font-style="italic">g</tspan><tspan dy="7" font-size="21"><tspan font-family="Times New Roman, Times, serif" font-style="italic">zi</tspan></tspan><tspan dy="-7">&#8203;</tspan></text>
+</g>
+</g>
+<g id="training">
+<path d="M18 907 H1541" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="958" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#14273D">Training</text>
+<text x="322" y="958" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" fill="#14273D">ℒ = −log <tspan font-family="Times New Roman, Times, serif" font-style="italic">p</tspan>(<tspan font-family="Times New Roman, Times, serif" font-style="italic">y</tspan><tspan dy="-11" font-size="20">∗</tspan><tspan dy="11">&#8203;</tspan> | <tspan font-family="Times New Roman, Times, serif" font-style="italic">x</tspan>)</text>
+<path d="M511 932 V970" fill="none" stroke="#C7D2DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="546" y="958" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#2D4E9B">Jointly tune the query encoder and BART.</text>
+<path d="M1099 947 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#647487" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1095" y="945" width="22" height="17" rx="3" fill="#647487" stroke="none" stroke-width="2.4"/>
+<circle cx="1106" cy="952" r="2.4" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M1106 952 v4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1133" y="958" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#465971">Frozen document encoder and index</text>
+</g>
+</svg>
