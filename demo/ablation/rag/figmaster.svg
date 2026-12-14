@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="96.2189mm" viewBox="0 0 1800 973" stroke-linejoin="round" stroke-linecap="round">
-<title>检索增强生成中序列级与词元级边缘化的计算顺序</title>
-<desc>虚构问答与概率示例。固定两段文字和同一答案，先在段内连乘得到 0.139，先对段落加权求和得到 0.2419。虚线为训练时的梯度方向。</desc>
+<title>RAG: When do we combine evidence from different passages?</title>
+<desc>Xiaoman got a cat first and a dog later. With the same two retrieved passages and illustrative token probabilities, the sequence score is 0.139 and the token score is 0.2419. Dashed lines show training gradients.</desc>
 <rect x="0" y="0" width="1800" height="973" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
 <g id="question">
 <rect x="31" y="14" width="62" height="53" rx="17" fill="#2456A8" stroke="none" stroke-width="3"/>
 <text x="62" y="49.285" font-size="39" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#FFFFFF">x</text>
-<text x="106" y="51.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="start" fill="#141B26">小满先后养了哪两种宠物？</text>
+<text x="106" y="51.52" font-size="32" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="start" fill="#141B26">Xiaoman’s pets, in order?</text>
 <g id="question-to-encoder">
 <path fill="none" stroke="#2456A8" stroke-width="3.4" d="M147 69 L147 129"/>
 <path fill="none" stroke="#2456A8" stroke-width="3.4" d="M139.16 116.212 L147 129 L154.84 116.212"/>
 </g>
 <g id="question-to-generator">
-<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M542 39 L1098 39 L1098 104"/>
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M538 39 L1098 39 L1098 104"/>
 <path fill="none" stroke="#2456A8" stroke-width="3.4" d="M1090.16 91.2121 L1098 104 L1105.84 91.2121"/>
 </g>
 <rect x="707" y="14" width="204" height="50" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
-<text x="793" y="48.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">同一问题</text>
+<text x="790" y="48.92" font-size="29" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#2456A8">Query</text>
 <text x="879" y="48.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">x</text>
 </g>
 <g id="dense-retrieval">
 <rect x="54" y="131" width="193" height="81" rx="16" fill="#E3ECFC" stroke="#2456A8" stroke-width="3"/>
-<text x="150.5" y="182.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">查询编码器</text>
+<text x="151" y="182.56" font-size="24.4" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#2456A8">Query encoder</text>
 <g id="query-to-MIPS">
 <path fill="none" stroke="#141B26" stroke-width="3.4" d="M247 171 L340 171"/>
 <path fill="none" stroke="#141B26" stroke-width="3.4" d="M327.212 178.84 L340 171 L327.212 163.16"/>
@@ -67,7 +67,7 @@
 <circle cx="64" cy="353" r="4" fill="#141B26" stroke="none" stroke-width="2.5"/>
 <path fill="none" stroke="#141B26" stroke-width="3" d="M64 353 L64 361"/>
 </g>
-<text x="193" y="404.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">文档编码器与索引冻结</text>
+<text x="211" y="404.6" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#455363">Frozen encoder and index</text>
 </g>
 <g id="index-to-MIPS">
 <path fill="none" stroke="#141B26" stroke-width="3.4" d="M237 273 L340 273"/>
@@ -76,15 +76,15 @@
 <text x="289" y="254.765" font-size="31" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">d(z)</text>
 <g id="maximum-inner-product-search">
 <rect x="343" y="119" width="202" height="214" rx="19" fill="#FFFFFF" stroke="#141B26" stroke-width="3.1"/>
-<text x="444" y="165.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">最大内积搜索</text>
+<text x="444" y="165.6" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Inner product</text>
 <text x="444" y="211.89" font-size="33" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#141B26">MIPS</text>
 <path fill="none" stroke="#D9E0E9" stroke-width="2.6" d="M359 233 L528 233"/>
 <text x="444" y="288.45" font-size="30" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">s<tspan font-size="22.2" dy="6.6">z</tspan><tspan dy="-6.6">&#8203;</tspan> = d(z)<tspan font-size="22.2" dy="-12.3">T</tspan><tspan dy="12.3">&#8203;</tspan>q(x)</text>
 </g>
 <g id="top-K">
-<text x="699" y="98.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">前</text>
-<text x="733" y="97.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">K</text>
-<text x="808" y="98.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">个段落</text>
+<text x="667" y="98.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Top</text>
+<text x="721" y="97.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">K</text>
+<text x="815" y="98.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">passages</text>
 <path fill="none" stroke="#141B26" stroke-width="3" d="M545 229 L568 229"/>
 <circle cx="568" cy="229" r="5.6" fill="#141B26" stroke="none" stroke-width="2.5"/>
 <g id="pick-A">
@@ -126,11 +126,11 @@
 <path fill="none" stroke="#49322C" stroke-width="1.95" d="M58 59 Q55 65 50 61 M58 59 Q60 65 66 61"/>
 <path fill="none" stroke="#49322C" stroke-width="1.8" d="M25 57 L7 54 M25 61 L6 65 M91 57 L109 53 M91 62 L110 65"/>
 </g>
-<text x="846" y="177.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">小满最先</text>
-<rect x="896" y="194" width="45" height="45" rx="8" fill="#E3ECFC" stroke="none" stroke-width="3"/>
-<text x="827" y="227.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">养了一只</text>
-<text x="918" y="227.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">猫</text>
-<text x="956" y="226.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">。</text>
+<text x="851" y="177.56" font-size="30" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Xiaoman first</text>
+<rect x="872" y="194" width="68" height="45" rx="8" fill="#E3ECFC" stroke="none" stroke-width="3"/>
+<text x="828" y="227.56" font-size="30" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#141B26">got a</text>
+<text x="903" y="227.84" font-size="31" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#2456A8">cat</text>
+<text x="932" y="226.6" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#141B26">.</text>
 </g>
 <g id="passage-B">
 <path fill="#FEFEFF" stroke="#B84D00" stroke-width="2.9" d="M593 277 H952 L980 305 V409 H593 Z"/>
@@ -168,11 +168,11 @@
 <circle cx="82" cy="54" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
 <circle cx="82" cy="59" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
 </g>
-<text x="846" y="330.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">小满后来</text>
-<rect x="896" y="347" width="45" height="45" rx="8" fill="#FFF0D9" stroke="none" stroke-width="3"/>
-<text x="827" y="380.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">养了一只</text>
-<text x="918" y="380.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#B84D00">狗</text>
-<text x="956" y="379.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">。</text>
+<text x="851" y="330.56" font-size="30" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Xiaoman then</text>
+<rect x="872" y="347" width="68" height="45" rx="8" fill="#FFF0D9" stroke="none" stroke-width="3"/>
+<text x="828" y="380.56" font-size="30" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#141B26">got a</text>
+<text x="903" y="380.84" font-size="31" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#B84D00">dog</text>
+<text x="934" y="379.6" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#141B26">.</text>
 </g>
 </g>
 <g id="passage-weights">
@@ -194,31 +194,31 @@
 <text x="1107.1" y="466.58" font-size="26" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">B</text>
 <text x="1151.1" y="466.765" font-size="31" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.3</text>
 </g>
-<text x="135" y="466.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">概率为示意值</text>
+<text x="126" y="466.96" font-size="25" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#455363">Example scores</text>
 <text x="299" y="465.45" font-size="30" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">K = 2</text>
 <path fill="none" stroke="#D9E0E9" stroke-width="2.5" d="M230 443 L230 471"/>
 </g>
 <g id="shared-generator">
 <g id="same-candidate-answer">
-<text x="1214" y="49.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">候选答案</text>
+<text x="1214" y="49.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">Candidate</text>
 <text x="1316" y="50.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#056D65">y</text>
 <rect x="1350.5" y="13.5" width="81" height="53" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
-<text x="1391" y="51.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="1391" y="51.84" font-size="32" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">cat</text>
 <g id="prefix-to-next">
 <path fill="none" stroke="#056D65" stroke-width="3.1" d="M1449 40 L1554 40"/>
 <path fill="none" stroke="#056D65" stroke-width="3.1" d="M1541.21 47.8403 L1554 40 L1541.21 32.1597"/>
 </g>
 <rect x="1575.5" y="13.5" width="81" height="53" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
-<text x="1616" y="51.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="1616" y="51.84" font-size="32" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">dog</text>
 </g>
 <rect x="1049" y="107" width="692" height="302" rx="19" fill="#FFFFFF" stroke="#141B26" stroke-width="3.1"/>
-<rect x="1125" y="80" width="302" height="54" rx="12" fill="#F4F7FB" stroke="#141B26" stroke-width="3"/>
-<text x="1171" y="118.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">共享</text>
-<text x="1261" y="117.23" font-size="31" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#141B26">BART</text>
-<text x="1361" y="118.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">生成器</text>
-<text x="1154" y="168.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">分别拼接</text>
-<text x="1391" y="166.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">首词</text>
-<text x="1616" y="166.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">已生成“猫”</text>
+<rect x="1119" y="80" width="359" height="54" rx="12" fill="#F4F7FB" stroke="#141B26" stroke-width="3"/>
+<text x="1178" y="118.24" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Shared</text>
+<text x="1274" y="117.23" font-size="27" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#141B26">BART</text>
+<text x="1384" y="118.24" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">generator</text>
+<text x="1154" y="168.64" font-size="27" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#455363">Join each</text>
+<text x="1391" y="166.64" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#455363">First token</text>
+<text x="1616" y="166.64" font-size="26" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#455363">After “cat”</text>
 <g id="conditional-probabilities-A">
 <g id="retrieved-text-A">
 <path fill="none" stroke="#2456A8" stroke-width="3.4" d="M980 212 L1081 212"/>
@@ -280,7 +280,7 @@
 <path fill="none" stroke="#141B26" stroke-width="3.4" d="M1251.21 465.84 L1264 458 L1251.21 450.16"/>
 </g>
 <circle cx="1272" cy="458" r="7.5" fill="#963962" stroke="none" stroke-width="2.5"/>
-<text x="1550" y="466.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">词元条件概率</text>
+<text x="1535" y="466.6" font-size="25.2" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#455363">Token probabilities</text>
 <text x="1681" y="464.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">g<tspan font-size="23.68" dy="7.04">zi</tspan><tspan dy="-7.04">&#8203;</tspan></text>
 </g>
 <g id="choose-a-marginalization">
@@ -296,27 +296,27 @@
 <path fill="none" stroke="#963962" stroke-width="3.2" d="M1351.16 532.212 L1359 545 L1366.84 532.212"/>
 </g>
 <rect x="802" y="489" width="186" height="29" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
-<text x="895" y="514.28" font-size="29" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">二选一</text>
+<text x="895" y="514.28" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">or</text>
 </g>
 <g id="marginalization">
 <rect x="49" y="548" width="1700" height="287" rx="20" fill="#FFFFFF" stroke="#963962" stroke-width="3.1"/>
 <path fill="none" stroke="#CCADBC" stroke-width="2.5" d="M900 568 L900 816" stroke-dasharray="7 9"/>
 <rect x="83" y="518" width="252" height="59" rx="12" fill="#F9EEF3" stroke="#963962" stroke-width="3"/>
-<text x="209" y="559.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">序列级边缘化</text>
+<text x="209" y="559.52" font-size="32" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">RAG-Sequence</text>
 <rect x="959" y="518" width="252" height="59" rx="12" fill="#F9EEF3" stroke="#963962" stroke-width="3"/>
-<text x="1085" y="559.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">词元级边缘化</text>
+<text x="1085" y="559.52" font-size="33" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">RAG-Token</text>
 <g id="sequence-marginalization">
-<text x="586" y="589.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">逐段连乘词元概率，再加权求和</text>
+<text x="615" y="589.6" font-size="27" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Multiply first, then weight and sum</text>
 <g id="whole-answer-A">
 <circle cx="100" cy="644" r="23" fill="#2456A8" stroke="#FFFFFF" stroke-width="3"/>
 <text x="100" y="653.57" font-size="29" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">A</text>
 <text x="169" y="653.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7</text>
 <text x="227" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
 <rect x="261" y="614" width="363" height="60" rx="13" fill="#E3ECFC" stroke="#2456A8" stroke-width="2.7"/>
-<text x="304" y="653.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="304" y="653.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">cat</text>
 <text x="370" y="653.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.8</text>
 <text x="440" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
-<text x="492" y="653.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="492" y="653.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">dog</text>
 <text x="566" y="653.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.2</text>
 <text x="660" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
 <text x="747" y="653.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.112</text>
@@ -327,10 +327,10 @@
 <text x="169" y="731.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3</text>
 <text x="227" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
 <rect x="261" y="692" width="363" height="60" rx="13" fill="#FFF0D9" stroke="#B84D00" stroke-width="2.7"/>
-<text x="304" y="731.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="304" y="731.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">cat</text>
 <text x="370" y="731.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.1</text>
 <text x="440" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
-<text x="492" y="731.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="492" y="731.92" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">dog</text>
 <text x="566" y="731.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.9</text>
 <text x="660" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
 <text x="747" y="731.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.027</text>
@@ -344,10 +344,10 @@
 <text x="702" y="810.2" font-size="40" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#963962">0.139</text>
 </g>
 <g id="token-marginalization">
-<text x="1465" y="589.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">各词位先加权求和，再连乘</text>
+<text x="1465" y="589.6" font-size="27" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#141B26">Weight and sum, then multiply</text>
 <g id="per-position-1">
 <rect x="929.0" y="618.5" width="58" height="51" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
-<text x="958" y="654.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="958" y="654.24" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">cat</text>
 <text x="1073" y="652.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7 × 0.8</text>
 <text x="1160" y="653.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">+</text>
 <text x="1247" y="652.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3 × 0.1</text>
@@ -359,7 +359,7 @@
 </g>
 <g id="per-position-2">
 <rect x="929.0" y="696.5" width="58" height="51" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
-<text x="958" y="732.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="958" y="732.24" font-size="28" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#056D65">dog</text>
 <text x="1073" y="730.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7 × 0.2</text>
 <text x="1160" y="731.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">+</text>
 <text x="1247" y="730.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3 × 0.9</text>
@@ -384,7 +384,7 @@
 <path fill="none" stroke="#963962" stroke-width="3.3" d="M892.682 851.065 L900 863 L907.318 851.065"/>
 </g>
 <rect x="627" y="866" width="545" height="59" rx="13" fill="#F9EEF3" stroke="#963962" stroke-width="2.8"/>
-<text x="766" y="906.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">负对数似然</text>
+<text x="762" y="906.24" font-size="30" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">Training loss</text>
 <text x="1014" y="905.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">−log p(y | x)</text>
 <g id="fine-tune-query-encoder">
 <path fill="none" stroke="#963962" stroke-width="3.1" d="M627 896 L18 896 L18 173 L51 173" stroke-dasharray="10 9"/>
@@ -394,11 +394,11 @@
 <path fill="none" stroke="#963962" stroke-width="3.1" d="M1172 896 L1781 896 L1781 279 L1744 279" stroke-dasharray="10 9"/>
 <path fill="none" stroke="#963962" stroke-width="3.1" d="M1755.94 271.682 L1744 279 L1755.94 286.318"/>
 </g>
-<text x="330" y="881.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">微调查询编码器</text>
-<text x="1485" y="881.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">同步微调共享生成器</text>
-<text x="782" y="955.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">训练时给定问题</text>
+<text x="330" y="881.6" font-size="29" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">Tune the query encoder</text>
+<text x="1485" y="881.6" font-size="29" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="700" text-anchor="middle" fill="#963962">Tune the shared generator</text>
+<text x="774" y="955.96" font-size="27" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#455363">Train on query</text>
 <text x="901" y="955.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">x</text>
-<text x="992" y="955.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">与目标答案</text>
+<text x="988" y="955.96" font-size="27" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-weight="400" text-anchor="middle" fill="#455363">and target</text>
 <text x="1080" y="955.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">y</text>
 </g>
 </svg>

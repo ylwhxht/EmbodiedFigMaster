@@ -36,7 +36,7 @@ Select a paper for the input text or an image for the full figure.
 <details>
 <summary>Prompts for both skills</summary>
 
-The NeRF pair is shown below. The other four pairs used the same wording with their own working directories.
+Neither prompt specified a language. The published figures include English translations and spacing adjustments for eight diagrams originally labeled in Chinese. The NeRF pair is shown below. The other four pairs used the same wording with their own working directories.
 
 **CCF-A Skills**
 
@@ -53,6 +53,10 @@ The NeRF pair is shown below. The other four pairs used the same wording with th
 
 工作目录为 work/duo/b1。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。
 ```
+
+For an English figure, add this sentence to both prompts.
+
+> Use English for all text in the figure, including headings, labels, legends, examples, and annotations.
 
 [All ten prompts and five inputs](demo/ablation/prompts.md)
 

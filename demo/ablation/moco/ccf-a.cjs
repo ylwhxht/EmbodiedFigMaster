@@ -1,24 +1,13 @@
 /**
- * 训练方法示意图，全部几何图形和图像素材均由本文件绘制。
- * 运行环境 Node.js 18+，@napi-rs/canvas 0.1.100。
- * 安装依赖 npm install @napi-rs/canvas@0.1.100
- * 在本文件所在目录执行 node figure.cjs 即可得到 final.png。
- * 依赖 Windows 字体 Microsoft YaHei、Times New Roman、Cambria。
- * 可选参数为缩放倍数和文件名，例如 node figure.cjs 1 preview.png
+ * MoCo training with two independent views of an unlabeled image.
+ * The current query is compared with a positive key and K previous keys.
+ * Backpropagation updates the query encoder only. The key encoder follows
+ * by momentum. Insert the N current keys after computing the loss.
+ * The images, vector components and queue slots are illustrative.
  *
- * 建议图注
- * 同一无标签图像的两个独立随机增强视图产生归一化的查询 q 和正键 k⁺。
- * 训练时，q 与 k⁺ 以及历史队列中的全部 K 个负键计算温度缩放点积。
- * 梯度只更新查询编码器。键编码器从查询编码器复制参数，随后按动量更新。
- * 计算本轮损失后，将本批前向得到的 N 个键入队，同时移除最早的 N 个键。
- *
- * 依据与排版
- * method.txt 第一段对应图像、双分支、正负键和固定容量向量队列，
- * 第二段对应打分、损失、两种参数更新以及先读后写的时序。
- * 图按计算机视觉论文的双栏通栏图设计。未假定网络结构和具体超参数。
- * 画中的鸟、增强效果、向量色块和显示的队列槽位仅作示意，不是实验样本或数值。
- * 审阅时检查本轮负键与本批新键是否分离，负键是否按实例而非语义区分。
- * 排版前宜按稿件的双栏实际宽度检查公式下标和小字。
+ * Run with Node 18+ and @napi-rs/canvas 0.1.100.
+ * Usage: node ccf-a.cjs [scale] [output.png]
+ * Default size: 5760 x 2778. Fonts: Arial, Cambria and Times New Roman.
  */
 'use strict';
 const fs = require('node:fs');
@@ -27,12 +16,12 @@ const path = require('node:path');
 const canvasModule = require.resolve('@napi-rs/canvas', {paths: [__dirname, path.dirname(process.execPath)]});
 const {createCanvas, Path2D, GlobalFonts} = require(canvasModule);
 const zoom = Number(process.argv[2] || 3);
-const out = path.resolve(__dirname, process.argv[3] || 'final.png');
+const out = path.resolve(__dirname, process.argv[3] || 'ccf-a.png');
 const W=1920, H=926;
 const cv = createCanvas(Math.round(W*zoom),Math.round(H*zoom));
 const g = cv.getContext('2d');
 g.scale(zoom,zoom);
-const sans=GlobalFonts.has('Microsoft YaHei') ? 'Microsoft YaHei' : 'Noto Sans CJK SC';
+const sans=GlobalFonts.has('Arial') ? 'Arial' : 'Liberation Sans';
 const roman=GlobalFonts.has('Times New Roman') ? 'Times New Roman' : 'DejaVu Serif';
 const C={
   text:'#152638', sub:'#43566a', axis:'#30475d', soft:'#70839a',
@@ -71,12 +60,12 @@ function arrow(pts,col=C.axis,sw=3.4,dash=[],rad=0,sz=15){
 function font(sz,b=false,it=false,f=sans){g.font=(it?'italic ':'')+(b?'bold ':'')+sz+'px "'+f+'"'}
 function label(t,x,y,sz=29,col=C.text,b=false,align='center',f=sans){
   g.save();font(sz,b,false,f);g.fillStyle=col;g.textAlign=align;g.textBaseline='alphabetic';
-  let met=g.measureText(f===sans?'目':'Hx');
+  let met=g.measureText('Hx');
   g.fillText(t,x,y+(met.actualBoundingBoxAscent-met.actualBoundingBoxDescent)/2);g.restore();
 }
 // Typeset math from baseline-aligned tokens. Superscripts and subscripts use a shared anchor.
 const op=(t,c)=>({t,c}), v=(t,c,sub='',sup='',b=false)=>({t,c,it:true,sub,sup,b}),
-      zh=(t,c,b=false)=>({t,c,b,f:sans,scale:.81}), sp=(gap)=>({gap});
+      word=(t,c,b=false)=>({t,c,b,f:sans,scale:.81}), sp=(gap)=>({gap});
 function math(tokens,x,y,sz=36,col=C.text,align='center',measure=false){
   let actions=[],dx=0;
   function add(t,px,dy,size,color,b,it,f=roman){
@@ -168,7 +157,7 @@ function encoder(x,y,isQ){
   const fill=isQ?C.qfill:C.kfill,col=isQ?C.blue:C.green,stroke=isQ?C.qline:C.kline;
   g.save();g.translate(x,y);
   pathshape('M-109 -80 Q-118 -82 -118 -71 L-118 71 Q-118 82 -109 80 L110 53 Q118 52 118 43 L118 -43 Q118 -52 110 -53Z',fill,stroke,3);
-  label(isQ?'查询编码器':'键编码器',-1,-23,30,col,true);
+  label(isQ?'Query encoder':'Key encoder',-1,-23,27,col,true);
   math([v('f',col,isQ?'q':'k')],0,21,44,col);
   g.restore();
 }
@@ -192,15 +181,15 @@ function lossEquation(x,y,sz){
 box(0,0,W,H,0,C.white);
 const top=167,bot=442,mid=(top+bot)/2,enc=640,vec=950;
 sampleImage(118,mid,183,183,0);
-label('无标签图像',118,mid+125,28,C.text,true);
+label('Unlabeled image',118,mid+125,25,C.text,true);
 line([[214,mid],[248,mid]],C.axis);circle(248,mid,5,C.axis);
 arrow([[248,mid],[248,top],[301,top]],C.axis,3.5,[],10);
 arrow([[248,mid],[248,bot],[301,bot]],C.axis,3.5,[],10);
 sampleImage(381,top,144,144,1);sampleImage(381,bot,144,144,2);
-label('查询视图',381,top-105,28,C.blue,true);
-label('键视图',381,bot+105,28,C.green,true);
-label('两次独立',381,mid-19,27,C.sub);
-label('随机增强',381,mid+20,27,C.sub);
+label('Query view',381,top-105,28,C.blue,true);
+label('Key view',381,bot+105,28,C.green,true);
+label('Two independent',382,mid-19,25,C.sub);
+label('augmentations',382,mid+20,25,C.sub);
 for(let [iy,isQ] of [[top,true],[bot,false]]) {
   arrow([[461,iy],[enc-123,iy]]);
   encoder(enc,iy,isQ);
@@ -208,28 +197,28 @@ for(let [iy,isQ] of [[top,true],[bot,false]]) {
   vector(vec,iy,45,141,isQ?queryCells:keyCells,isQ?C.blue:C.green,2.3);
   arrow([[vec+28,iy],[1078,iy]],isQ?C.blue:C.green);
 }
-math([zh('归一化查询 ',C.blue),q],vec+10,top-100,34,C.blue);
-math([zh('归一化正键 ',C.green),kp],vec+10,bot-108,34,C.green);
+math([word('Unit query ',C.blue),q],vec+10,top-100,34,C.blue);
+math([word('Positive key ',C.green),kp],vec+10,bot-102,32,C.green);
 // Gradient and parameter updates.
-arrow([[1759,295],[1876,295],[1876,27],[enc,27],[enc,top-73]],C.red,3.6,[12,10],10,16);
-box(1033,4,445,44,0,C.white);
-label('梯度回传仅更新查询编码器',1255,27,29,C.red,true);
+arrow([[1812,295],[1876,295],[1876,27],[enc,27],[enc,top-73]],C.red,3.6,[12,10],10,16);
+box(934,4,641,44,0,C.white);
+label('Backprop updates only the query encoder',1255,27,29,C.red,true);
 arrow([[enc-86,top+83],[enc-86,bot-86]],C.green,3.4,[8,7],0,15);
-label('动量更新',705,mid-24,28,C.green,true);
+label('Momentum update',705,mid-24,28,C.green,true);
 math([thk,' ← ',v('m'),thk,' + (1−',v('m'),')',thq],576,mid+19,32,C.text,'left');
 line([[833,bot-17],[833,bot+17]],C.red,5);
 line([[844,bot-17],[844,bot+17]],C.red,5);
-label('停止梯度',838,bot+44,25,C.red,true);
-math([zh('初始化  ',C.sub),thk,' ← ',thq],enc,bot+105,32,C.sub);
+label('Stop grad.',838,bot+44,25,C.red,true);
+math([word('Init.  ',C.sub),thk,' ← ',thq],enc,bot+105,32,C.sub);
 // Scores.
 const sx=1243;
 box(1083,117,320,375,14,'#f5f8fc','#8096ab',2.5);
-label('温度缩放点积',sx,158,31,C.text,true);
+label('Scaled dot products',sx,158,28,C.text,true);
 line([[1103,192],[1383,192]],'#c3ced9',1.8);
-label('同一实例的正对',sx,228,28,C.green,true);
+label('Positive pair',sx,228,28,C.green,true);
 math([pos,' = ',q,' · ',kp,' / ',v('τ')],sx,279,39);
 line([[1112,319],[1374,319]],'#c3ced9',1.8,[6,6]);
-label('不同实例的负对',sx,355,28,C.purple,true);
+label('Negative pairs',sx,355,28,C.purple,true);
 math([neg,' = ',q,' · ',ki,' / ',v('τ')],sx,402,39);
 math([v('i'),' = 1, …, ',v('K')],sx,454,31,C.sub);
 // Joint loss.
@@ -244,7 +233,7 @@ for (let [j,it] of chunks.entries()){
   if(it.t)math([it.t],xx,top-1,36);else ellip(xx,top+3,it.c,3);
 }
 arrow([[lx,top+39],[lx,261]]);
-label('对比损失',lx,295,32,C.text,true);
+label('Contrastive loss',lx,295,32,C.text,true);
 lossEquation(lx,401,36);
 
 // Read old keys, then shift the queue after computing the loss.
@@ -252,25 +241,25 @@ const qy=767;
 box(24,646,W-48,257,15,'#f6f8fc','#ccd6e2',1.8);
 arrow([[sx,qy-81],[sx,497]],C.purple,3.8,[],0,17);
 circle(sx+47,558,19,C.purple);label('1',sx+47,558,25,C.white,true);
-math([zh('读取先前批次的 ',C.purple,true),v('K',C.purple),zh(' 个负键 ',C.purple,true),ki],sx+82,557,36,C.purple,'left');
-label('语义相近的不同实例也构成负对',sx+82,603,26,C.sub,false,'left');
+math([word('Read ',C.purple,true),v('K',C.purple),word(' previous negative keys ',C.purple,true),ki],sx+82,557,33,C.purple,'left');
+label('Even similar images can be negatives.',sx+82,603,26,C.sub,false,'left');
 arrow([[vec,bot+78],[vec,600],[210,600],[210,691]],C.green,3.8,[],10,17);
-box(368,572,361,57,0,C.white);
+box(368,572,396,57,0,C.white);
 circle(407,600,19,C.green);label('2',407,600,25,C.white,true);
-math([zh('计算损失后更新队列',C.green,true)],447,599,36,C.green,'left');
+math([word('Update after the loss',C.green,true)],447,599,36,C.green,'left');
 for(let [j,x] of [92,169,325].entries())vector(x,qy,36,101,[keyCells,keyAlt,[...keyAlt].reverse()][j],C.kline);
 ellip(246,qy,C.green,4);
 arrow([[370,qy],[517,qy]],C.green,3.9,[],0,17);
-label('入队',443,qy-38,27,C.green,true);
+label('Enqueue',443,qy-38,27,C.green,true);
 box(536,682,850,162,10,C.white,C.pline,2.4);
 let slots=[590,679,768,857,1065,1154,1243,1332];
 for(let [j,x] of slots.entries())oldKey(x,qy-4,j);
 ellip(961,qy-4,C.purple,5);
-math([zh('本批前向得到的 ',C.green),v('N',C.green),zh(' 个键',C.green)],210,871,33,C.green);
-math([op('FIFO',C.purple),zh(' 向量队列',C.purple,true),sp(.8),zh('容量 '),v('K'),zh(' 不受批大小 '),v('N'),zh(' 限制')],960,871,33);
+math([word('Insert ',C.green),v('N',C.green),word(' new keys',C.green)],210,871,33,C.green);
+math([op('FIFO',C.purple),word(' queue',C.purple,true),sp(.8),word('Capacity '),v('K'),word(' is independent of batch size '),v('N'),word('')],960,871,33);
 arrow([[1403,qy],[1553,qy]],C.purple,3.9,[],0,17);
-label('出队',1478,qy-38,27,C.purple,true);
+label('Dequeue',1478,qy-38,27,C.purple,true);
 for(let [i,x] of [1597,1674,1830].entries())oldKey(x,qy,i+5);
 ellip(1751,qy,C.purple,4);
-math([zh('同时移除最早的 '),v('N'),zh(' 个键')],1713,871,33,C.sub);
+math([word('Remove the oldest '),v('N'),word(' keys')],1711,871,31,C.sub);
 fs.writeFileSync(out,cv.toBuffer('image/png'));

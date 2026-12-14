@@ -23,7 +23,7 @@
 
 每篇论文的两位 Agent 拿到同一份方法文字，各自在新会话中用代码绘图。左边使用 [CCF-A Skills 的绘图技能](https://github.com/kay-kuo/CCF-A-Skills/tree/4fa8f334b194f96f5e3c54414d026c8a4172dbab/skills/ccf-figure-table)，右边使用 [FigMaster-Skill 手写版](https://github.com/ylwhxht/FigMaster-Skill/tree/37c36e763cb2ee7e71109577a5692c8d8ab66b0c/method-figure)。两边都可使用各自完整仓库的资源。
 
-点论文名看输入，点图片看原图。
+点论文名看输入，点图片看英文大图。
 
 | 方法文字 | CCF-A Skills | FigMaster-Skill 手写版 |
 |---|---|---|
@@ -36,7 +36,7 @@
 <details>
 <summary>两组实际使用的 Prompt</summary>
 
-下面是 NeRF 组的原文。其余四组只替换工作目录和对应的 method.txt。
+原始 Prompt 没有限定图内语言。发布时将八张图的中文标注译为英文，并调整了排版。以下以 NeRF 为例，其余四组只替换工作目录和对应的 method.txt。
 
 **CCF-A Skills**
 
@@ -53,6 +53,10 @@
 
 工作目录为 work/duo/b1。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。
 ```
+
+复现英文版时，在两组 Prompt 中都加上这句。
+
+> Use English for all text in the figure, including headings, labels, legends, examples, and annotations.
 
 [查看十条完整 Prompt 和五份方法文字](demo/ablation/prompts.md)
 
