@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="974" viewBox="0 0 1740 974">
+<title>稠密检索、逐段生成与两种边缘化方式</title><desc>问题经过查询编码器，在固定索引中按内积检索。BART 对各段落分别估计词元概率，序列级或词元级边缘化给出同一候选答案的概率。</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="13" viewBox="0 0 14 13" orient="auto" refX="13" refY="6.5"><path d="M0 0 L14 6.5 L0 13 L2.3 6.5 Z" fill="#415b73"/></marker></defs>
+<rect x="0" y="0" width="1740" height="974" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<g id="shared-model">
+<text x="30" y="48" font-family="'Times New Roman','Liberation Serif',serif" font-size="34" font-weight="700" fill="#172d43" text-anchor="start">(a)</text>
+<text x="85" y="48" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="31" font-weight="700" fill="#172d43" text-anchor="start">稠密检索与条件生成</text>
+<text x="930" y="47" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="550" fill="#475f76" text-anchor="middle">训练目标</text>
+<text x="1137" y="47" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle">ℒ = −log <tspan font-style="italic">p</tspan>(<tspan font-style="italic">y</tspan> | <tspan font-style="italic">x</tspan>)</text>
+<path d="M1295 19 L1295 54" fill="none" stroke="#b7c8d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1328 28 L1352 28" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1336" cy="28" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M1328 37 L1352 37" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1346" cy="37" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M1328 46 L1352 46" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1334" cy="46" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<text x="1422" y="46" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="600" fill="#096a60" text-anchor="middle">联合微调</text>
+<g transform="translate(1566 37) scale(1)">
+<path d="M-7 -2 V-7 A7 7 0 0 1 7 -7 V-2" fill="none" stroke="#556879" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-11" y="-3" width="22" height="17" rx="3.4" fill="#556879" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="4" r="2.1" fill="#fff" stroke="none" stroke-width="2"/>
+<path d="M0 4 L0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1626" y="46" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="600" fill="#556879" text-anchor="middle">冻结</text>
+<g id="dense-retrieval">
+<rect x="30" y="154" width="174" height="76" rx="13" fill="#fff" stroke="#8396a7" stroke-width="2.1"/>
+<g transform="translate(67 192)">
+<path d="M-9 -15 H9 Q17 -15 17 -7 V4 Q17 12 9 12 H-2 L-12 19 L-10 12 Q-17 11 -17 4 V-7 Q-17 -15 -9 -15 Z" fill="none" stroke="#415b73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="7" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#243e56" text-anchor="middle">?</text>
+</g>
+<text x="139" y="201" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="26" font-weight="600" fill="#243e56" text-anchor="middle">问题 <tspan font-family="'Times New Roman','Liberation Serif',serif" font-weight="400" font-style="italic" font-size="119%">x</tspan></text>
+<path d="M205 192 L265 192" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="267" y="154" width="202" height="76" rx="11" fill="#e3f4ef" stroke="#358a7c" stroke-width="2.1"/>
+<path d="M283 183 L307 183" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="183" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M283 192 L307 192" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="301" cy="192" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M283 201 L307 201" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="289" cy="201" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<text x="386" y="201" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="25" font-weight="610" fill="#096a60" text-anchor="middle">查询编码器</text>
+<path d="M470 192 L571 192" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="521" y="172" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">q</tspan>(<tspan font-style="italic">x</tspan>)</text>
+<rect x="30" y="317" width="181" height="74" rx="11" fill="#f1f4f7" stroke="#8396a7" stroke-width="2.1"/>
+<g transform="translate(58 354) scale(1)">
+<path d="M-7 -2 V-7 A7 7 0 0 1 7 -7 V-2" fill="none" stroke="#556879" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-11" y="-3" width="22" height="17" rx="3.4" fill="#556879" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="4" r="2.1" fill="#fff" stroke="none" stroke-width="2"/>
+<path d="M0 4 L0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="138.5" y="362.64" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="610" fill="#556879" text-anchor="middle">文档编码器</text>
+<path d="M212 354 L258 354" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="260" y="317" width="216" height="74" rx="11" fill="#f1f4f7" stroke="#8396a7" stroke-width="2.1"/>
+<g transform="translate(288 354) scale(1)">
+<path d="M-7 -2 V-7 A7 7 0 0 1 7 -7 V-2" fill="none" stroke="#556879" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-11" y="-3" width="22" height="17" rx="3.4" fill="#556879" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="4" r="2.1" fill="#fff" stroke="none" stroke-width="2"/>
+<path d="M0 4 L0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="386" y="362.64" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="610" fill="#556879" text-anchor="middle">文档向量索引</text>
+<path d="M477 354 H508 Q520 354 520 342 V278 Q520 266 532 266 H571" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="524" y="245" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">d</tspan>(<tspan font-style="italic">z</tspan>)</text>
+<rect x="573" y="145" width="237" height="168" rx="13" fill="#f6f9fc" stroke="#97acbf" stroke-width="2.1"/>
+<text x="691.5" y="205" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="28" font-weight="650" fill="#172d43" text-anchor="middle">最大内积搜索</text>
+<text x="691.5" y="263" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan> = <tspan font-style="italic">d</tspan>(<tspan font-style="italic">z</tspan>)<tspan dy="-0.69em" font-size="68%">⊤</tspan><tspan dy="0.4692em">&#8203;</tspan><tspan font-style="italic">q</tspan>(<tspan font-style="italic">x</tspan>)</text>
+<path d="M117 153 V105 Q117 92 130 92 H957 Q970 92 970 105 V120" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="471" y="69" width="121" height="43" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="531" y="100" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="23" font-weight="500" fill="#243e56" text-anchor="middle">原问题 <tspan font-family="'Times New Roman','Liberation Serif',serif" font-weight="400" font-style="italic" font-size="119%">x</tspan></text>
+<path d="M811 218 L932 218" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="872" y="172" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="23" font-weight="530" fill="#243e56" text-anchor="middle">前 <tspan font-family="'Times New Roman','Liberation Serif',serif" font-weight="400" font-style="italic" font-size="119%">K</tspan> 个</text>
+<text x="872" y="201" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="23" font-weight="530" fill="#243e56" text-anchor="middle">段落</text>
+<path d="M691 314 V345 Q691 358 704 358 H932" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="791" y="342" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="22" font-weight="500" fill="#243e56" text-anchor="middle">入选段落的得分</text>
+<text x="891" y="341" font-family="'Times New Roman','Liberation Serif',serif" font-size="29" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<rect x="934" y="328" width="165" height="61" rx="11" fill="#fff8ef" stroke="#daa666" stroke-width="2"/>
+<text x="1016.5" y="368" font-family="Arial,sans-serif" font-size="29" font-weight="600" fill="#a4510e" text-anchor="middle">softmax</text>
+</g>
+<g id="passage-conditional-generation">
+<rect x="934" y="122" width="165" height="49" rx="8" fill="#fff" stroke="#8da4b9" stroke-width="1.9"/>
+<path d="M1004 126 L1004 167" fill="none" stroke="#afbfcc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="970" y="156" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<text x="1051" y="154" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<rect x="934" y="183" width="165" height="49" rx="8" fill="#fff" stroke="#8da4b9" stroke-width="1.9"/>
+<path d="M1004 187 L1004 228" fill="none" stroke="#afbfcc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="970" y="217" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<text x="1051" y="215" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<rect x="934" y="263" width="165" height="49" rx="8" fill="#fff" stroke="#8da4b9" stroke-width="1.9"/>
+<path d="M1004 267 L1004 308" fill="none" stroke="#afbfcc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="970" y="297" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<text x="1051" y="295" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#243e56" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="1016" cy="239.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1016" cy="247" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1016" cy="254.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<path d="M1100 218 L1162 218" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1131" y="196" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="23" font-weight="500" fill="#243e56" text-anchor="middle">拼接</text>
+<rect x="1164" y="159" width="205" height="117" rx="12" fill="#e3f4ef" stroke="#358a7c" stroke-width="2.1"/>
+<path d="M1180 188 L1204 188" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1188" cy="188" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M1180 197 L1204 197" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1198" cy="197" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<path d="M1180 206 L1204 206" fill="none" stroke="#096a60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1186" cy="206" r="3.5" fill="#096a60" stroke="none" stroke-width="2"/>
+<text x="1279" y="207" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="25" font-weight="650" fill="#096a60" text-anchor="middle">共享 BART</text>
+<text x="1267" y="248" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="26" font-weight="600" fill="#096a60" text-anchor="middle">生成器</text>
+<text x="1233" y="110" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="530" fill="#243e56" text-anchor="middle">已生成词元</text>
+<text x="1338" y="109" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">&lt;i</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<path d="M1266 122 L1266 157" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1370 218 L1417 218" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1100 358 L1417 358" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1419" y="157" width="291" height="119" rx="12" fill="#eaf3fe" stroke="none" stroke-width="0"/>
+<text x="1564" y="199" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="25" font-weight="650" fill="#215d9f" text-anchor="middle">词元条件概率</text>
+<text x="1564" y="246" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#215d9f" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">zi</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan> = <tspan font-style="italic">p</tspan>(<tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">i</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan> | <tspan font-style="italic">x</tspan>, <tspan font-style="italic">z</tspan>, <tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">&lt;i</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan>)</text>
+<rect x="1419" y="298" width="291" height="112" rx="12" fill="#fff2df" stroke="none" stroke-width="0"/>
+<text x="1564" y="338" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="25" font-weight="650" fill="#a4510e" text-anchor="middle">段落检索权重</text>
+<text x="1564" y="383" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan> = softmax<tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan>(<tspan font-style="italic">s</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan>)</text>
+</g>
+</g>
+<g id="marginalization">
+<path d="M30 451 L535 451" fill="none" stroke="#b7c8d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1205 451 L1710 451" fill="none" stroke="#b7c8d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="870" y="459" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="25" font-weight="560" fill="#475f76" text-anchor="middle">同一候选答案 <tspan font-family="'Times New Roman','Liberation Serif',serif" font-weight="400" font-style="italic" font-size="119%">y</tspan> 的两种建模方式（共用检索结果）</text>
+<path d="M870 489 L870 946" fill="none" stroke="#b7c8d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="sequence">
+<text x="30" y="520" font-family="'Times New Roman','Liberation Serif',serif" font-size="34" font-weight="700" fill="#172d43" text-anchor="start">(b)</text>
+<text x="85" y="520" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="31" font-weight="700" fill="#172d43" text-anchor="start">序列级边缘化</text>
+<text x="318" y="519" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="500" fill="#475f76" text-anchor="start">先沿词位连乘，再对段落加权求和</text>
+<text x="146" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="245" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="415" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="318" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="327" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="336" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="56" y="622" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="56" y="695" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="56" y="810" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="56" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="56" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="56" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<rect x="91" y="587" width="377" height="56" rx="10" fill="#eaf3fe" stroke="#8eb5dd" stroke-width="1.7"/>
+<rect x="91" y="660" width="377" height="56" rx="10" fill="#eaf3fe" stroke="#8eb5dd" stroke-width="1.7"/>
+<rect x="91" y="775" width="377" height="56" rx="10" fill="#eaf3fe" stroke="#8eb5dd" stroke-width="1.7"/>
+<text x="146" y="621" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">11</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="245" y="621" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">12</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="415" y="621" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="319" cy="614" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="327" cy="614" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="335" cy="614" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="146" y="694" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">21</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="245" y="694" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">22</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="415" y="694" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="319" cy="687" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="327" cy="687" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="335" cy="687" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="146" y="809" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="245" y="809" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="415" y="809" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">KT</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="319" cy="802" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="327" cy="802" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="335" cy="802" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="146" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="146" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="146" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="245" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="245" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="245" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="415" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="415" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="415" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="327" y="755" font-family="'Times New Roman','Liberation Serif',serif" font-size="27" font-weight="400" fill="#475f76" text-anchor="middle">⋱</text>
+<path d="M469 614 L514 614" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="544" cy="614" r="28" fill="#eaf3fe" stroke="#215d9f" stroke-width="2"/>
+<text x="544" y="622.96" font-family="'Times New Roman','Liberation Serif',serif" font-size="32.76" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="604" y="624" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<text x="650" y="622" font-family="'Times New Roman','Liberation Serif',serif" font-size="33" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<path d="M469 687 L514 687" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="544" cy="687" r="28" fill="#eaf3fe" stroke="#215d9f" stroke-width="2"/>
+<text x="544" y="695.96" font-family="'Times New Roman','Liberation Serif',serif" font-size="32.76" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="604" y="697" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<text x="650" y="695" font-family="'Times New Roman','Liberation Serif',serif" font-size="33" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<path d="M469 802 L514 802" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="544" cy="802" r="28" fill="#eaf3fe" stroke="#215d9f" stroke-width="2"/>
+<text x="544" y="810.96" font-family="'Times New Roman','Liberation Serif',serif" font-size="32.76" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="604" y="812" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<text x="650" y="810" font-family="'Times New Roman','Liberation Serif',serif" font-size="33" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="544" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="544" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="544" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="650" cy="738.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="650" cy="746" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="650" cy="753.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<path d="M686 614 H709 Q723 614 723 628 V788 Q723 802 709 802 H686" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M686 687 H723" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M723 708 L765 708" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="799" cy="708" r="32" fill="#fff2df" stroke="#a4510e" stroke-width="2"/>
+<text x="799" y="718.88" font-family="'Times New Roman','Liberation Serif',serif" font-size="37.44" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<text x="308" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="38" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">p</tspan>(<tspan font-style="italic">y</tspan> | <tspan font-style="italic">x</tspan>) =</text>
+<text x="409" y="907" font-family="'Times New Roman','Liberation Serif',serif" font-size="52" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<text x="409" y="942" font-family="'Times New Roman','Liberation Serif',serif" font-size="25" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">z</tspan></text>
+<text x="526" y="907" font-family="'Times New Roman','Liberation Serif',serif" font-size="52" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="526" y="942" font-family="'Times New Roman','Liberation Serif',serif" font-size="25" font-weight="400" fill="#215d9f" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+<text x="466" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="39" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="593" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="39" font-weight="400" fill="#215d9f" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">zi</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+</g>
+<g id="token">
+<text x="909" y="520" font-family="'Times New Roman','Liberation Serif',serif" font-size="34" font-weight="700" fill="#172d43" text-anchor="start">(c)</text>
+<text x="964" y="520" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="31" font-weight="700" fill="#172d43" text-anchor="start">词元级边缘化</text>
+<text x="1195" y="519" font-family="'Noto Sans SC','Microsoft YaHei','Source Han Sans SC',sans-serif" font-size="24" font-weight="500" fill="#475f76" text-anchor="start">先逐词位加权求和，再跨词位连乘</text>
+<text x="1120" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1247" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1483" y="565" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="1356" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1365" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1374" cy="559" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="932" y="616" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="932" y="671" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="932" y="751" font-family="'Times New Roman','Liberation Serif',serif" font-size="28" font-weight="400" fill="#475f76" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="932" cy="697.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="932" cy="705" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="932" cy="712.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<rect x="1072" y="582" width="96" height="187" rx="10" fill="#fff2df" stroke="#daa666" stroke-width="1.7"/>
+<rect x="1199" y="582" width="96" height="187" rx="10" fill="#fff2df" stroke="#daa666" stroke-width="1.7"/>
+<rect x="1435" y="582" width="96" height="187" rx="10" fill="#fff2df" stroke="#daa666" stroke-width="1.7"/>
+<text x="1120" y="615" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">11</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1247" y="615" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">12</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1483" y="615" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="1357" cy="608" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1365" cy="608" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1373" cy="608" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="1120" y="670" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">21</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1247" y="670" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">22</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1483" y="670" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2T</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="1357" cy="663" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1365" cy="663" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1373" cy="663" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="1120" y="750" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1247" y="750" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1483" y="750" font-family="'Times New Roman','Liberation Serif',serif" font-size="30" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">KT</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<circle cx="1357" cy="743" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1365" cy="743" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1373" cy="743" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1120" cy="697.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1120" cy="705" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1120" cy="712.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1247" cy="697.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1247" cy="705" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1247" cy="712.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1483" cy="697.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1483" cy="705" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1483" cy="712.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<text x="1365" y="714" font-family="'Times New Roman','Liberation Serif',serif" font-size="27" font-weight="400" fill="#475f76" text-anchor="middle">⋱</text>
+<text x="993" y="616" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">1</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1043" y="617" font-family="'Times New Roman','Liberation Serif',serif" font-size="29" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<text x="993" y="671" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">2</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1043" y="672" font-family="'Times New Roman','Liberation Serif',serif" font-size="29" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<text x="993" y="751" font-family="'Times New Roman','Liberation Serif',serif" font-size="31" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">K</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1043" y="752" font-family="'Times New Roman','Liberation Serif',serif" font-size="29" font-weight="400" fill="#475f76" text-anchor="middle">×</text>
+<circle cx="993" cy="697.6" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="993" cy="705" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="993" cy="712.4" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<path d="M1120 770 L1120 795" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1120" cy="822" r="25" fill="#fff2df" stroke="#a4510e" stroke-width="2"/>
+<text x="1120" y="830.5" font-family="'Times New Roman','Liberation Serif',serif" font-size="29.25" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<path d="M1247 770 L1247 795" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1247" cy="822" r="25" fill="#fff2df" stroke="#a4510e" stroke-width="2"/>
+<text x="1247" y="830.5" font-family="'Times New Roman','Liberation Serif',serif" font-size="29.25" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<path d="M1483 770 L1483 795" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1483" cy="822" r="25" fill="#fff2df" stroke="#a4510e" stroke-width="2"/>
+<text x="1483" y="830.5" font-family="'Times New Roman','Liberation Serif',serif" font-size="29.25" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<circle cx="1356" cy="822" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1365" cy="822" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<circle cx="1374" cy="822" r="2.35" fill="#475f76" stroke="none" stroke-width="2"/>
+<path d="M1074 794 H1062 V850 H1074" fill="none" stroke="#415b73" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1520 794 H1532 V850 H1520" fill="none" stroke="#415b73" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1182" y="830" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">,</text>
+<text x="1307" y="830" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">,</text>
+<text x="1424" y="830" font-family="'Times New Roman','Liberation Serif',serif" font-size="32" font-weight="400" fill="#475f76" text-anchor="middle">,</text>
+<path d="M1545 822 L1616 822" fill="none" stroke="#415b73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1650" cy="822" r="32" fill="#eaf3fe" stroke="#215d9f" stroke-width="2"/>
+<text x="1650" y="832.24" font-family="'Times New Roman','Liberation Serif',serif" font-size="37.44" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="1190" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="38" font-weight="400" fill="#172d43" text-anchor="middle"><tspan font-style="italic">p</tspan>(<tspan font-style="italic">y</tspan> | <tspan font-style="italic">x</tspan>) =</text>
+<text x="1291" y="907" font-family="'Times New Roman','Liberation Serif',serif" font-size="52" font-weight="400" fill="#215d9f" text-anchor="middle">∏</text>
+<text x="1291" y="942" font-family="'Times New Roman','Liberation Serif',serif" font-size="25" font-weight="400" fill="#215d9f" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+<text x="1356" y="907" font-family="'Times New Roman','Liberation Serif',serif" font-size="52" font-weight="400" fill="#a4510e" text-anchor="middle">∑</text>
+<text x="1356" y="942" font-family="'Times New Roman','Liberation Serif',serif" font-size="25" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">z</tspan></text>
+<text x="1416" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="39" font-weight="400" fill="#a4510e" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">z</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+<text x="1475" y="905" font-family="'Times New Roman','Liberation Serif',serif" font-size="39" font-weight="400" fill="#215d9f" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="0.31em" font-size="72%"><tspan font-style="italic">zi</tspan></tspan><tspan dy="-0.22319999999999998em">&#8203;</tspan></text>
+</g>
+</g>
+</svg>

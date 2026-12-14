@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="96.2189mm" viewBox="0 0 1800 973" stroke-linejoin="round" stroke-linecap="round">
+<title>检索增强生成中序列级与词元级边缘化的计算顺序</title>
+<desc>虚构问答与概率示例。固定两段文字和同一答案，先在段内连乘得到 0.139，先对段落加权求和得到 0.2419。虚线为训练时的梯度方向。</desc>
+<rect x="0" y="0" width="1800" height="973" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<g id="question">
+<rect x="31" y="14" width="62" height="53" rx="17" fill="#2456A8" stroke="none" stroke-width="3"/>
+<text x="62" y="49.285" font-size="39" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#FFFFFF">x</text>
+<text x="106" y="51.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="start" fill="#141B26">小满先后养了哪两种宠物？</text>
+<g id="question-to-encoder">
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M147 69 L147 129"/>
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M139.16 116.212 L147 129 L154.84 116.212"/>
+</g>
+<g id="question-to-generator">
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M542 39 L1098 39 L1098 104"/>
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M1090.16 91.2121 L1098 104 L1105.84 91.2121"/>
+</g>
+<rect x="707" y="14" width="204" height="50" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<text x="793" y="48.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">同一问题</text>
+<text x="879" y="48.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">x</text>
+</g>
+<g id="dense-retrieval">
+<rect x="54" y="131" width="193" height="81" rx="16" fill="#E3ECFC" stroke="#2456A8" stroke-width="3"/>
+<text x="150.5" y="182.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">查询编码器</text>
+<g id="query-to-MIPS">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M247 171 L340 171"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M327.212 178.84 L340 171 L327.212 163.16"/>
+</g>
+<text x="294" y="148.765" font-size="31" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">q(x)</text>
+<rect x="260" y="189" width="9" height="19" rx="2" fill="#2456A8" stroke="none" stroke-width="3"/>
+<rect x="271" y="189" width="9" height="19" rx="2" fill="#A7BFF0" stroke="none" stroke-width="3"/>
+<rect x="282" y="189" width="9" height="19" rx="2" fill="#728FCE" stroke="none" stroke-width="3"/>
+<rect x="293" y="189" width="9" height="19" rx="2" fill="#3262AE" stroke="none" stroke-width="3"/>
+<rect x="304" y="189" width="9" height="19" rx="2" fill="#CCD9F9" stroke="none" stroke-width="3"/>
+<rect x="315" y="189" width="9" height="19" rx="2" fill="#6B90D1" stroke="none" stroke-width="3"/>
+<g id="frozen-passage-vectors">
+<rect x="66" y="258" width="171" height="35" rx="5" fill="#F9FBFE" stroke="#627388" stroke-width="2.3"/>
+<path fill="none" stroke="#64778F" stroke-width="2.5" d="M79 270 L137 270"/>
+<path fill="none" stroke="#9EADBF" stroke-width="2.5" d="M79 280 L123 280"/>
+<rect x="157" y="266" width="9" height="19" rx="2" fill="#8F9EAE" stroke="none" stroke-width="3"/>
+<rect x="168" y="266" width="9" height="19" rx="2" fill="#C0CAD4" stroke="none" stroke-width="3"/>
+<rect x="179" y="266" width="9" height="19" rx="2" fill="#697A93" stroke="none" stroke-width="3"/>
+<rect x="190" y="266" width="9" height="19" rx="2" fill="#B3C1D5" stroke="none" stroke-width="3"/>
+<rect x="201" y="266" width="9" height="19" rx="2" fill="#889BB5" stroke="none" stroke-width="3"/>
+<rect x="212" y="266" width="9" height="19" rx="2" fill="#4F6278" stroke="none" stroke-width="3"/>
+<rect x="66" y="295" width="171" height="35" rx="5" fill="#F0F5FC" stroke="#627388" stroke-width="2.3"/>
+<path fill="none" stroke="#64778F" stroke-width="2.5" d="M79 307 L137 307"/>
+<path fill="none" stroke="#9EADBF" stroke-width="2.5" d="M79 317 L123 317"/>
+<rect x="157" y="303" width="9" height="19" rx="2" fill="#A5B3C8" stroke="none" stroke-width="3"/>
+<rect x="168" y="303" width="9" height="19" rx="2" fill="#647087" stroke="none" stroke-width="3"/>
+<rect x="179" y="303" width="9" height="19" rx="2" fill="#98ADCA" stroke="none" stroke-width="3"/>
+<rect x="190" y="303" width="9" height="19" rx="2" fill="#46556A" stroke="none" stroke-width="3"/>
+<rect x="201" y="303" width="9" height="19" rx="2" fill="#B5C3D1" stroke="none" stroke-width="3"/>
+<rect x="212" y="303" width="9" height="19" rx="2" fill="#657D98" stroke="none" stroke-width="3"/>
+<rect x="66" y="332" width="171" height="35" rx="5" fill="#F9FBFE" stroke="#627388" stroke-width="2.3"/>
+<path fill="none" stroke="#64778F" stroke-width="2.5" d="M79 344 L137 344"/>
+<path fill="none" stroke="#9EADBF" stroke-width="2.5" d="M79 354 L123 354"/>
+<rect x="157" y="340" width="9" height="19" rx="2" fill="#687D96" stroke="none" stroke-width="3"/>
+<rect x="168" y="340" width="9" height="19" rx="2" fill="#C8CEDE" stroke="none" stroke-width="3"/>
+<rect x="179" y="340" width="9" height="19" rx="2" fill="#8D9DB3" stroke="none" stroke-width="3"/>
+<rect x="190" y="340" width="9" height="19" rx="2" fill="#617386" stroke="none" stroke-width="3"/>
+<rect x="201" y="340" width="9" height="19" rx="2" fill="#4A5F74" stroke="none" stroke-width="3"/>
+<rect x="212" y="340" width="9" height="19" rx="2" fill="#97A7BB" stroke="none" stroke-width="3"/>
+<g id="lock">
+<path fill="none" stroke="#FFFFFF" stroke-width="10" d="M51 343 V331 A13 13 0 0 1 77 331 V343"/>
+<path fill="none" stroke="#455363" stroke-width="5" d="M51 343 V331 A13 13 0 0 1 77 331 V343"/>
+<rect x="42" y="340" width="44" height="32" rx="6" fill="#FFDA7D" stroke="#455363" stroke-width="3"/>
+<circle cx="64" cy="353" r="4" fill="#141B26" stroke="none" stroke-width="2.5"/>
+<path fill="none" stroke="#141B26" stroke-width="3" d="M64 353 L64 361"/>
+</g>
+<text x="193" y="404.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">文档编码器与索引冻结</text>
+</g>
+<g id="index-to-MIPS">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M237 273 L340 273"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M327.212 280.84 L340 273 L327.212 265.16"/>
+</g>
+<text x="289" y="254.765" font-size="31" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">d(z)</text>
+<g id="maximum-inner-product-search">
+<rect x="343" y="119" width="202" height="214" rx="19" fill="#FFFFFF" stroke="#141B26" stroke-width="3.1"/>
+<text x="444" y="165.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">最大内积搜索</text>
+<text x="444" y="211.89" font-size="33" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#141B26">MIPS</text>
+<path fill="none" stroke="#D9E0E9" stroke-width="2.6" d="M359 233 L528 233"/>
+<text x="444" y="288.45" font-size="30" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">s<tspan font-size="22.2" dy="6.6">z</tspan><tspan dy="-6.6">&#8203;</tspan> = d(z)<tspan font-size="22.2" dy="-12.3">T</tspan><tspan dy="12.3">&#8203;</tspan>q(x)</text>
+</g>
+<g id="top-K">
+<text x="699" y="98.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">前</text>
+<text x="733" y="97.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">K</text>
+<text x="808" y="98.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">个段落</text>
+<path fill="none" stroke="#141B26" stroke-width="3" d="M545 229 L568 229"/>
+<circle cx="568" cy="229" r="5.6" fill="#141B26" stroke="none" stroke-width="2.5"/>
+<g id="pick-A">
+<path fill="none" stroke="#2456A8" stroke-width="3.1" d="M568 229 L568 190 L590 190"/>
+<path fill="none" stroke="#2456A8" stroke-width="3.1" d="M579.77 196.272 L590 190 L579.77 183.728"/>
+</g>
+<g id="pick-B">
+<path fill="none" stroke="#B84D00" stroke-width="3.1" d="M568 229 L568 343 L590 343"/>
+<path fill="none" stroke="#B84D00" stroke-width="3.1" d="M579.77 349.272 L590 343 L579.77 336.728"/>
+</g>
+<g id="passage-A">
+<path fill="#FEFEFF" stroke="#2456A8" stroke-width="2.9" d="M593 124 H952 L980 152 V256 H593 Z"/>
+<path fill="#E3ECFC" stroke="#2456A8" stroke-width="2.6" d="M952 124 V152 H980 Z"/>
+<circle cx="596" cy="136" r="22" fill="#2456A8" stroke="#FFFFFF" stroke-width="3"/>
+<text x="596" y="145.57" font-size="29" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">A</text>
+<g id="cat-illustration" transform="translate(611 127) scale(0.96)">
+<ellipse cx="66" cy="123" rx="54" ry="5" fill="#DEE5F3" stroke="none" stroke-width="1.8"/>
+<path fill="#FFBC58" stroke="#49322C" stroke-width="2.5" d="M82 108 Q107 114 108 93 C109 82 103 68 113 67 C125 65 130 95 120 109 Q109 125 81 121 Z"/>
+<path fill="#D16A2F" stroke="none" stroke-width="0" d="M109 81 L122 77 Q123 81 123 86 L110 90 Z M107 102 L119 109 L115 114 L103 107 Z"/>
+<path fill="#FFBC58" stroke="#49322C" stroke-width="2.6" d="M25 106 Q22 80 45 64 L78 59 Q98 76 99 101 Q106 105 102 115 Q99 120 81 119 L39 119 Q12 121 22 107 Z"/>
+<path fill="#D16A2F" stroke="none" stroke-width="0" d="M26 92 L38 97 L24 100 Z M95 85 L85 91 L97 92 Z"/>
+<path fill="#FFF3D9" stroke="none" stroke-width="0" d="M44 81 Q58 89 76 78 Q80 102 72 113 L48 116 Q38 96 44 81 Z"/>
+<path fill="#FFF3D9" stroke="#49322C" stroke-width="2.4" d="M38 89 Q39 99 35 109 Q28 110 31 118 Q36 125 52 120 Q55 114 54 101 M79 90 Q76 104 82 109 Q89 115 82 120 Q69 124 63 120 L62 103"/>
+<path fill="none" stroke="#49322C" stroke-width="1.55" d="M39 117 L39 121 M45 117 L45 121 M70 117 L70 121 M76 116 L76 121"/>
+<path fill="#3F84C8" stroke="#154376" stroke-width="2.3" d="M37 68 Q53 78 79 68 L80 77 Q60 88 38 78 Z"/>
+<circle cx="59" cy="82" r="6" fill="#FFDD64" stroke="#49322C" stroke-width="1.8"/>
+<path fill="none" stroke="#49322C" stroke-width="1.6" d="M59 83 V86"/>
+<path fill="#FFBC58" stroke="#49322C" stroke-width="2.9" d="M13 43 C10 28 12 10 18 6 Q27 5 44 18 Q58 14 72 18 Q92 3 99 5 Q106 8 103 43 Q113 60 93 71 Q75 82 41 77 Q6 73 11 50 Z"/>
+<path fill="#FF9A88" stroke="#49322C" stroke-width="1.7" d="M20 34 Q17 21 20 14 Q27 16 36 23 Z M83 22 Q91 14 97 13 L96 33 Z"/>
+<path fill="#D16A2F" stroke="none" stroke-width="0" d="M41 20 L49 18 L49 32 Q43 29 41 20 M54 18 L62 18 L58 36 Q55 34 54 18 M68 19 Q71 18 75 20 L67 32 Z M13 43 L25 48 L12 50 Z M104 43 L92 48 L105 50 Z"/>
+<path fill="#FFF3D9" stroke="none" stroke-width="0" d="M20 62 Q27 57 42 58 Q50 51 59 55 Q69 50 79 58 Q92 57 99 63 Q91 75 63 77 Q31 78 20 62 Z"/>
+<ellipse cx="37" cy="46" rx="5.8" ry="7.1" fill="#49322C" stroke="none" stroke-width="1.8"/>
+<circle cx="38.7" cy="43.5" r="2.1" fill="#FFFFFF" stroke="none" stroke-width="2.5"/>
+<ellipse cx="32" cy="56" rx="6" ry="2.8" fill="#FA9781" stroke="none" stroke-width="1.8"/>
+<ellipse cx="79" cy="46" rx="5.8" ry="7.1" fill="#49322C" stroke="none" stroke-width="1.8"/>
+<circle cx="80.7" cy="43.5" r="2.1" fill="#FFFFFF" stroke="none" stroke-width="2.5"/>
+<ellipse cx="84" cy="56" rx="6" ry="2.8" fill="#FA9781" stroke="none" stroke-width="1.8"/>
+<path fill="#CD6956" stroke="#49322C" stroke-width="1.6" d="M54 55 Q58 53 62 55 L58 59 Z"/>
+<path fill="none" stroke="#49322C" stroke-width="1.95" d="M58 59 Q55 65 50 61 M58 59 Q60 65 66 61"/>
+<path fill="none" stroke="#49322C" stroke-width="1.8" d="M25 57 L7 54 M25 61 L6 65 M91 57 L109 53 M91 62 L110 65"/>
+</g>
+<text x="846" y="177.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">小满最先</text>
+<rect x="896" y="194" width="45" height="45" rx="8" fill="#E3ECFC" stroke="none" stroke-width="3"/>
+<text x="827" y="227.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">养了一只</text>
+<text x="918" y="227.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#2456A8">猫</text>
+<text x="956" y="226.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">。</text>
+</g>
+<g id="passage-B">
+<path fill="#FEFEFF" stroke="#B84D00" stroke-width="2.9" d="M593 277 H952 L980 305 V409 H593 Z"/>
+<path fill="#FFF0D9" stroke="#B84D00" stroke-width="2.6" d="M952 277 V305 H980 Z"/>
+<circle cx="596" cy="289" r="22" fill="#B84D00" stroke="#FFFFFF" stroke-width="3"/>
+<text x="596" y="298.57" font-size="29" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">B</text>
+<g id="dog-illustration" transform="translate(611 280) scale(0.96)">
+<ellipse cx="69" cy="123" rx="50" ry="5" fill="#E8DFD8" stroke="none" stroke-width="1.8"/>
+<path fill="#DB9156" stroke="#44312D" stroke-width="2.6" d="M87 103 Q108 106 116 86 C120 79 127 86 125 94 Q118 119 89 119 Z"/>
+<path fill="#FFF2D7" stroke="none" stroke-width="0" d="M113 94 Q116 90 118 86 Q124 83 124 92 L120 101 Z"/>
+<path fill="#DB9156" stroke="#44312D" stroke-width="2.65" d="M30 101 Q28 75 48 63 L82 67 Q99 84 99 102 Q111 112 99 118 L32 118 Q15 116 26 103 Z"/>
+<path fill="#FFF2D7" stroke="none" stroke-width="0" d="M43 78 Q64 83 84 77 Q82 107 67 115 L53 113 Q39 94 43 78"/>
+<path fill="#FFF2D7" stroke="#44312D" stroke-width="2.5" d="M42 91 L40 109 C25 113 33 126 54 121 L57 100 M82 92 L85 109 C97 114 90 124 68 121 L67 102"/>
+<path fill="none" stroke="#44312D" stroke-width="1.65" d="M40 117 L40 121 M46 117 L46 121 M76 117 L76 121 M82 117 L82 121"/>
+<path fill="#E3634A" stroke="#743A2B" stroke-width="2.1" d="M36 70 Q63 82 89 69 L87 79 Q62 90 37 79 Z"/>
+<circle cx="62" cy="85" r="6" fill="#FFD861" stroke="#44312D" stroke-width="1.8"/>
+<path fill="#DB9156" stroke="#44312D" stroke-width="2.75" d="M22 36 Q25 9 58 9 Q92 5 101 32 L102 57 Q100 80 62 79 Q27 81 22 58 Z"/>
+<path fill="#FFF2D7" stroke="none" stroke-width="0" d="M51 11 Q58 10 67 11 Q57 30 70 48 Q82 45 89 61 Q89 77 64 78 Q36 78 34 62 Q38 48 52 48 Q62 29 51 11"/>
+<path fill="#AB5F3F" stroke="#44312D" stroke-width="2.9" d="M35 15 C24 11 6 22 5 49 Q5 67 22 65 Q29 64 31 41 Q30 29 38 24 M86 15 Q103 8 115 35 Q126 61 106 65 Q96 65 95 41 Q93 29 86 25"/>
+<path fill="none" stroke="#824A34" stroke-width="2.3" d="M15 35 Q10 47 15 55 M105 35 Q112 48 108 55"/>
+<ellipse cx="42" cy="42" rx="6" ry="7.2" fill="#44312D" stroke="none" stroke-width="1.8"/>
+<circle cx="43.6" cy="39" r="2.1" fill="#FFFFFF" stroke="none" stroke-width="2.5"/>
+<ellipse cx="41" cy="30" rx="5" ry="2.2" fill="#FFDBA5" stroke="none" stroke-width="1.8"/>
+<ellipse cx="81" cy="42" rx="6" ry="7.2" fill="#44312D" stroke="none" stroke-width="1.8"/>
+<circle cx="82.6" cy="39" r="2.1" fill="#FFFFFF" stroke="none" stroke-width="2.5"/>
+<ellipse cx="80" cy="30" rx="5" ry="2.2" fill="#FFDBA5" stroke="none" stroke-width="1.8"/>
+<path fill="#F07B75" stroke="#44312D" stroke-width="1.9" d="M54 63 Q61 64 69 63 Q68 74 61 74 Q55 74 54 63 Z"/>
+<path fill="none" stroke="#44312D" stroke-width="2.2" d="M61 58 Q55 67 48 61 M61 58 Q68 67 75 61"/>
+<path fill="#332928" stroke="#44312D" stroke-width="1.7" d="M52 52 C52 46 70 46 70 52 Q69 57 61 59 Q53 56 52 52"/>
+<ellipse cx="59" cy="51" rx="3.3" ry="1.4" fill="#BBACA3" stroke="none" stroke-width="1.8"/>
+<circle cx="43" cy="56" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+<circle cx="46" cy="54" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+<circle cx="46" cy="59" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+<circle cx="79" cy="56" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+<circle cx="82" cy="54" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+<circle cx="82" cy="59" r="1.2" fill="#AB5F3F" stroke="none" stroke-width="2.5"/>
+</g>
+<text x="846" y="330.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">小满后来</text>
+<rect x="896" y="347" width="45" height="45" rx="8" fill="#FFF0D9" stroke="none" stroke-width="3"/>
+<text x="827" y="380.56" font-size="33" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">养了一只</text>
+<text x="918" y="380.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#B84D00">狗</text>
+<text x="956" y="379.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#141B26">。</text>
+</g>
+</g>
+<g id="passage-weights">
+<g id="scores-to-softmax">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M444 333 L444 458 L505 458"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M492.212 465.84 L505 458 L492.212 450.16"/>
+</g>
+<text x="643" y="466.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">w<tspan font-size="23.68" dy="7.04">z</tspan><tspan dy="-7.04">&#8203;</tspan> = softmax<tspan font-size="23.68" dy="7.04">z</tspan><tspan dy="-7.04">&#8203;</tspan>(s<tspan font-size="23.68" dy="7.04">z</tspan><tspan dy="-7.04">&#8203;</tspan>)</text>
+<g id="softmax-to-weights">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M791 458 L837 458"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M824.212 465.84 L837 458 L824.212 450.16"/>
+</g>
+<rect x="846" y="432" width="343" height="52" rx="11" fill="#2456A8" stroke="none" stroke-width="3"/>
+<rect x="1083.1" y="432" width="105.9" height="52" rx="10" fill="#B84D00" stroke="none" stroke-width="3"/>
+<rect x="1082.1" y="432" width="14" height="52" rx="0" fill="#B84D00" stroke="none" stroke-width="3"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="3" d="M1086.1 432 L1086.1 484"/>
+<text x="928.05" y="466.91" font-size="27" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">A</text>
+<text x="988.05" y="467.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.7</text>
+<text x="1107.1" y="466.58" font-size="26" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">B</text>
+<text x="1151.1" y="466.765" font-size="31" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.3</text>
+</g>
+<text x="135" y="466.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">概率为示意值</text>
+<text x="299" y="465.45" font-size="30" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">K = 2</text>
+<path fill="none" stroke="#D9E0E9" stroke-width="2.5" d="M230 443 L230 471"/>
+</g>
+<g id="shared-generator">
+<g id="same-candidate-answer">
+<text x="1214" y="49.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">候选答案</text>
+<text x="1316" y="50.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#056D65">y</text>
+<rect x="1350.5" y="13.5" width="81" height="53" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
+<text x="1391" y="51.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<g id="prefix-to-next">
+<path fill="none" stroke="#056D65" stroke-width="3.1" d="M1449 40 L1554 40"/>
+<path fill="none" stroke="#056D65" stroke-width="3.1" d="M1541.21 47.8403 L1554 40 L1541.21 32.1597"/>
+</g>
+<rect x="1575.5" y="13.5" width="81" height="53" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
+<text x="1616" y="51.84" font-size="37" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+</g>
+<rect x="1049" y="107" width="692" height="302" rx="19" fill="#FFFFFF" stroke="#141B26" stroke-width="3.1"/>
+<rect x="1125" y="80" width="302" height="54" rx="12" fill="#F4F7FB" stroke="#141B26" stroke-width="3"/>
+<text x="1171" y="118.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">共享</text>
+<text x="1261" y="117.23" font-size="31" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#141B26">BART</text>
+<text x="1361" y="118.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">生成器</text>
+<text x="1154" y="168.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">分别拼接</text>
+<text x="1391" y="166.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">首词</text>
+<text x="1616" y="166.64" font-size="27" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">已生成“猫”</text>
+<g id="conditional-probabilities-A">
+<g id="retrieved-text-A">
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M980 212 L1081 212"/>
+<path fill="none" stroke="#2456A8" stroke-width="3.4" d="M1068.21 219.84 L1081 212 L1068.21 204.16"/>
+</g>
+<rect x="1083" y="186" width="141" height="52" rx="10" fill="#E3ECFC" stroke="#2456A8" stroke-width="2.7"/>
+<rect x="1085" y="188" width="68" height="48" rx="9" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<path fill="none" stroke="#2456A8" stroke-width="2.4" d="M1152 187 L1152 237"/>
+<text x="1117" y="221.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">x</text>
+<text x="1188" y="222.23" font-size="31" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#2456A8">A</text>
+<g id="bart-decode-A">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1225 212 L1300 212"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1287.21 219.84 L1300 212 L1287.21 204.16"/>
+</g>
+<g id="g-A-1">
+<text x="1391" y="205.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.8</text>
+<rect x="1309" y="224" width="164" height="20" rx="5" fill="#E8EDF4" stroke="none" stroke-width="3"/>
+<rect x="1309" y="224" width="131.20000000000002" height="20" rx="5" fill="#2456A8" stroke="none" stroke-width="3"/>
+</g>
+<g id="g-A-2">
+<text x="1616" y="205.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.2</text>
+<rect x="1534" y="224" width="164" height="20" rx="5" fill="#E8EDF4" stroke="none" stroke-width="3"/>
+<rect x="1534" y="224" width="32.800000000000004" height="20" rx="5" fill="#2456A8" stroke="none" stroke-width="3"/>
+</g>
+</g>
+<g id="conditional-probabilities-B">
+<g id="retrieved-text-B">
+<path fill="none" stroke="#B84D00" stroke-width="3.4" d="M980 321 L1081 321"/>
+<path fill="none" stroke="#B84D00" stroke-width="3.4" d="M1068.21 328.84 L1081 321 L1068.21 313.16"/>
+</g>
+<rect x="1083" y="295" width="141" height="52" rx="10" fill="#FFF0D9" stroke="#B84D00" stroke-width="2.7"/>
+<rect x="1085" y="297" width="68" height="48" rx="9" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<path fill="none" stroke="#B84D00" stroke-width="2.4" d="M1152 296 L1152 346"/>
+<text x="1117" y="330.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">x</text>
+<text x="1188" y="331.23" font-size="31" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#B84D00">B</text>
+<g id="bart-decode-B">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1225 321 L1300 321"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1287.21 328.84 L1300 321 L1287.21 313.16"/>
+</g>
+<g id="g-B-1">
+<text x="1391" y="314.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.1</text>
+<rect x="1309" y="333" width="164" height="20" rx="5" fill="#E8EDF4" stroke="none" stroke-width="3"/>
+<rect x="1309" y="333" width="16.400000000000002" height="20" rx="5" fill="#B84D00" stroke="none" stroke-width="3"/>
+</g>
+<g id="g-B-2">
+<text x="1616" y="314.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.9</text>
+<rect x="1534" y="333" width="164" height="20" rx="5" fill="#E8EDF4" stroke="none" stroke-width="3"/>
+<rect x="1534" y="333" width="147.6" height="20" rx="5" fill="#B84D00" stroke="none" stroke-width="3"/>
+</g>
+</g>
+<path fill="none" stroke="#D9E0E9" stroke-width="2" d="M1092 264 L1698 264" stroke-dasharray="7 9"/>
+<text x="1395" y="392.395" font-size="33" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">g<tspan font-size="24.42" dy="7.26">zi</tspan><tspan dy="-7.26">&#8203;</tspan> = p(y<tspan font-size="24.42" dy="7.26">i</tspan><tspan dy="-7.26">&#8203;</tspan> | x, z, y<tspan font-size="24.42" dy="7.26">&lt;i</tspan><tspan dy="-7.26">&#8203;</tspan>)</text>
+<g id="token-probabilities-out">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1410 409 L1410 458 L1280 458"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1292.79 450.16 L1280 458 L1292.79 465.84"/>
+</g>
+<g id="retrieval-weights-out">
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1189 458 L1264 458"/>
+<path fill="none" stroke="#141B26" stroke-width="3.4" d="M1251.21 465.84 L1264 458 L1251.21 450.16"/>
+</g>
+<circle cx="1272" cy="458" r="7.5" fill="#963962" stroke="none" stroke-width="2.5"/>
+<text x="1550" y="466.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#455363">词元条件概率</text>
+<text x="1681" y="464.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">g<tspan font-size="23.68" dy="7.04">zi</tspan><tspan dy="-7.04">&#8203;</tspan></text>
+</g>
+<g id="choose-a-marginalization">
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M1272 458 L1272 502 L459 502"/>
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M1272 502 L1359 502"/>
+<circle cx="1272" cy="502" r="5.3" fill="#963962" stroke="none" stroke-width="2.5"/>
+<g id="sequence-alternative">
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M459 502 L459 545"/>
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M451.16 532.212 L459 545 L466.84 532.212"/>
+</g>
+<g id="token-alternative">
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M1359 502 L1359 545"/>
+<path fill="none" stroke="#963962" stroke-width="3.2" d="M1351.16 532.212 L1359 545 L1366.84 532.212"/>
+</g>
+<rect x="802" y="489" width="186" height="29" rx="0" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<text x="895" y="514.28" font-size="29" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">二选一</text>
+</g>
+<g id="marginalization">
+<rect x="49" y="548" width="1700" height="287" rx="20" fill="#FFFFFF" stroke="#963962" stroke-width="3.1"/>
+<path fill="none" stroke="#CCADBC" stroke-width="2.5" d="M900 568 L900 816" stroke-dasharray="7 9"/>
+<rect x="83" y="518" width="252" height="59" rx="12" fill="#F9EEF3" stroke="#963962" stroke-width="3"/>
+<text x="209" y="559.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">序列级边缘化</text>
+<rect x="959" y="518" width="252" height="59" rx="12" fill="#F9EEF3" stroke="#963962" stroke-width="3"/>
+<text x="1085" y="559.52" font-size="36" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">词元级边缘化</text>
+<g id="sequence-marginalization">
+<text x="586" y="589.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">逐段连乘词元概率，再加权求和</text>
+<g id="whole-answer-A">
+<circle cx="100" cy="644" r="23" fill="#2456A8" stroke="#FFFFFF" stroke-width="3"/>
+<text x="100" y="653.57" font-size="29" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">A</text>
+<text x="169" y="653.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7</text>
+<text x="227" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
+<rect x="261" y="614" width="363" height="60" rx="13" fill="#E3ECFC" stroke="#2456A8" stroke-width="2.7"/>
+<text x="304" y="653.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="370" y="653.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.8</text>
+<text x="440" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
+<text x="492" y="653.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="566" y="653.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.2</text>
+<text x="660" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="747" y="653.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.112</text>
+</g>
+<g id="whole-answer-B">
+<circle cx="100" cy="722" r="23" fill="#B84D00" stroke="#FFFFFF" stroke-width="3"/>
+<text x="100" y="731.57" font-size="29" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#FFFFFF">B</text>
+<text x="169" y="731.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3</text>
+<text x="227" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
+<rect x="261" y="692" width="363" height="60" rx="13" fill="#FFF0D9" stroke="#B84D00" stroke-width="2.7"/>
+<text x="304" y="731.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="370" y="731.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.1</text>
+<text x="440" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">×</text>
+<text x="492" y="731.92" font-size="31" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="566" y="731.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.9</text>
+<text x="660" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="747" y="731.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.027</text>
+</g>
+<path fill="none" stroke="#963962" stroke-width="3" d="M805 644 H838 V660 M805 722 H838 V706"/>
+<circle cx="838" cy="683" r="21" fill="#FFFFFF" stroke="#963962" stroke-width="2.8"/>
+<text x="838" y="691.655" font-size="37" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">+</text>
+<path fill="none" stroke="#E9D4DD" stroke-width="2.4" d="M83 766 L854 766"/>
+<text x="328" y="809.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">p(y | x) = ∑<tspan font-size="28.12" dy="8.36">z</tspan><tspan dy="-8.36">&#8203;</tspan> w<tspan font-size="28.12" dy="8.36">z</tspan><tspan dy="-8.36">&#8203;</tspan> ∏<tspan font-size="28.12" dy="8.36">i</tspan><tspan dy="-8.36">&#8203;</tspan> g<tspan font-size="28.12" dy="8.36">zi</tspan><tspan dy="-8.36">&#8203;</tspan></text>
+<text x="558" y="808.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="702" y="810.2" font-size="40" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#963962">0.139</text>
+</g>
+<g id="token-marginalization">
+<text x="1465" y="589.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#141B26">各词位先加权求和，再连乘</text>
+<g id="per-position-1">
+<rect x="929.0" y="618.5" width="58" height="51" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
+<text x="958" y="654.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">猫</text>
+<text x="1073" y="652.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7 × 0.8</text>
+<text x="1160" y="653.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">+</text>
+<text x="1247" y="652.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3 × 0.1</text>
+<text x="1336" y="654.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="1405" y="653.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">0.59</text>
+<rect x="1468" y="630" width="210" height="28" rx="4" fill="#ECF0F5" stroke="none" stroke-width="3"/>
+<rect x="1468" y="630" width="117.60000000000001" height="28" rx="1" fill="#2456A8" stroke="none" stroke-width="3"/>
+<rect x="1585.6" y="630" width="6.3" height="28" rx="1" fill="#B84D00" stroke="none" stroke-width="3"/>
+</g>
+<g id="per-position-2">
+<rect x="929.0" y="696.5" width="58" height="51" rx="12" fill="#DCF5F0" stroke="#056D65" stroke-width="2.6"/>
+<text x="958" y="732.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#056D65">狗</text>
+<text x="1073" y="730.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#2456A8">0.7 × 0.2</text>
+<text x="1160" y="731.025" font-size="35" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">+</text>
+<text x="1247" y="730.71" font-size="34" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#B84D00">0.3 × 0.9</text>
+<text x="1336" y="732.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="1405" y="731.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">0.41</text>
+<rect x="1468" y="708" width="210" height="28" rx="4" fill="#ECF0F5" stroke="none" stroke-width="3"/>
+<rect x="1468" y="708" width="29.400000000000002" height="28" rx="1" fill="#2456A8" stroke="none" stroke-width="3"/>
+<rect x="1497.4" y="708" width="56.7" height="28" rx="1" fill="#B84D00" stroke="none" stroke-width="3"/>
+</g>
+<path fill="none" stroke="#963962" stroke-width="3" d="M1695 644 H1716 V661 M1695 722 H1716 V706"/>
+<circle cx="1716" cy="683" r="21" fill="#FFFFFF" stroke="#963962" stroke-width="2.8"/>
+<text x="1716" y="692.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">×</text>
+<path fill="none" stroke="#E9D4DD" stroke-width="2.4" d="M948 766 L1719 766"/>
+<text x="1190" y="809.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">p(y | x) = ∏<tspan font-size="28.12" dy="8.36">i</tspan><tspan dy="-8.36">&#8203;</tspan> ∑<tspan font-size="28.12" dy="8.36">z</tspan><tspan dy="-8.36">&#8203;</tspan> w<tspan font-size="28.12" dy="8.36">z</tspan><tspan dy="-8.36">&#8203;</tspan> g<tspan font-size="28.12" dy="8.36">zi</tspan><tspan dy="-8.36">&#8203;</tspan></text>
+<text x="1422" y="808.97" font-size="38" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#141B26">=</text>
+<text x="1576" y="810.2" font-size="40" font-family="Comic Sans MS, Comic Sans, cursive" font-weight="700" text-anchor="middle" fill="#963962">0.2419</text>
+</g>
+</g>
+<g id="training">
+<g id="selected-likelihood">
+<path fill="none" stroke="#963962" stroke-width="3.3" d="M900 835 L900 863"/>
+<path fill="none" stroke="#963962" stroke-width="3.3" d="M892.682 851.065 L900 863 L907.318 851.065"/>
+</g>
+<rect x="627" y="866" width="545" height="59" rx="13" fill="#F9EEF3" stroke="#963962" stroke-width="2.8"/>
+<text x="766" y="906.24" font-size="32" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">负对数似然</text>
+<text x="1014" y="905.34" font-size="36" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#963962">−log p(y | x)</text>
+<g id="fine-tune-query-encoder">
+<path fill="none" stroke="#963962" stroke-width="3.1" d="M627 896 L18 896 L18 173 L51 173" stroke-dasharray="10 9"/>
+<path fill="none" stroke="#963962" stroke-width="3.1" d="M39.0647 180.318 L51 173 L39.0647 165.682"/>
+</g>
+<g id="fine-tune-shared-BART">
+<path fill="none" stroke="#963962" stroke-width="3.1" d="M1172 896 L1781 896 L1781 279 L1744 279" stroke-dasharray="10 9"/>
+<path fill="none" stroke="#963962" stroke-width="3.1" d="M1755.94 271.682 L1744 279 L1755.94 286.318"/>
+</g>
+<text x="330" y="881.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">微调查询编码器</text>
+<text x="1485" y="881.6" font-size="30" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="700" text-anchor="middle" fill="#963962">同步微调共享生成器</text>
+<text x="782" y="955.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">训练时给定问题</text>
+<text x="901" y="955.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">x</text>
+<text x="992" y="955.96" font-size="28" font-family="KaiTi, STKaiti, Kaiti SC, FZKai-Z03, SimSun, serif" font-weight="400" text-anchor="middle" fill="#455363">与目标答案</text>
+<text x="1080" y="955.08" font-size="32" font-family="Cambria Math, Cambria, Times New Roman, serif" font-weight="400" text-anchor="middle" fill="#455363">y</text>
+</g>
+</svg>

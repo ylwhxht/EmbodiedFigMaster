@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消融对比 · CCF-A Skills 与 FigMaster-Skill</title>
+<style>
+:root{color:#132739;background:#f5f6f5;font:15px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;scroll-padding-top:4.8rem}
+*{box-sizing:border-box}body{max-width:2210px;margin:auto;padding:0 3vw 60px}
+header,nav,.row,.name,.actions,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,nav,.row,figcaption{justify-content:space-between}
+header{margin:26px 0 16px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,2.5vw,35px);line-height:1.35;letter-spacing:-1px}
+.sub{color:#597079;font-size:14px}
+h2{font-size:clamp(20px,1.65vw,27px);letter-spacing:-.65px}
+h2 b{font:500 16px ui-monospace,monospace;margin-right:10px;color:#327168;letter-spacing:.25px}
+a{color:#146455;text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;background:#f5f6f5;border-bottom:1px solid #cbd5d2;padding:10px 0;z-index:3}
+nav div{display:flex;gap:clamp(14px,3vw,42px);flex-wrap:wrap;align-items:center}
+nav a{font-weight:600;color:#243e4c}
+nav a:hover{color:#146455}
+button{font:inherit;color:#1b524c;border:1px solid #c5d5cf;background:#fff;padding:4px 12px;cursor:pointer;border-radius:6px}
+button:hover{background:#e3efea}
+.row{margin:20px 0 10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+figure{display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid #d9e0df;border-radius:8px}
+figcaption{padding:10px 15px;border-bottom:1px solid #edf0ee}
+figcaption span{font-size:13px;color:#49616e}
+figure>a{display:flex;align-items:center;justify-content:center;flex:1;cursor:zoom-in;padding:10px}
+img{display:block;width:100%;height:auto}
+details{margin-top:9px;background:transparent;font-size:14px}
+summary{cursor:pointer;width:fit-content;font-weight:550;color:#365260}
+details[open]>summary{margin-bottom:10px}
+details .pair>div{min-width:0;padding:16px 20px;background:#e7efeb;border-radius:8px}
+pre{font:14px/1.68 system-ui,"Microsoft YaHei UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+main section+section{border-top:1px solid #dbe0de;margin-top:21px}
+body.stack .pair{grid-template-columns:minmax(0,1fr)}
+body.stack main{max-width:1480px;margin:auto}
+@media(max-width:840px){.pair{grid-template-columns:minmax(0,1fr);gap:9px}header{margin:17px 0 10px}nav div{gap:12px;font-size:14px}nav button{display:none}figure>a{padding:6px}figcaption{padding:9px 11px}}
+@media(max-width:410px){nav div{gap:9px;font-size:13px}}
+@media print{header,nav,.actions,details,figcaption span{display:none}body{background:white}.pair{grid-template-columns:minmax(0,1fr)}section{break-after:page}section:last-child{break-after:auto}figure{break-inside:avoid}}
+</style>
+<header><div><h1>CCF-A Skills × FigMaster-Skill</h1><p class="sub">同一份方法文字，两套绘图技能。点击图片查看原图。</p></div><a href="prompts.md">全部 Prompt ↗</a></header>
+<nav><div><a href="#nerf">NeRF</a><a href="#swin">Swin Transformer</a><a href="#moco">MoCo</a><a href="#rag">RAG</a><a href="#mae">MAE</a></div><button type="button" id="switch">切换为上下排列</button></nav>
+<main><section id="nerf"><div class="row"><h2><b>01</b>NeRF</h2><a href="nerf/method.txt" class="actions">方法文字 ↗</a></div><div class="pair"><figure><figcaption><strong>CCF-A Skills</strong><span class="actions"><a href="nerf/ccf-a.png" download>PNG ↓</a><a href="nerf/ccf-a.svg" download>SVG ↓</a></span></figcaption><a href="nerf/ccf-a.png"><img src="nerf/ccf-a.png" alt="NeRF · CCF-A Skills" width="4120" height="2160"></a></figure><figure><figcaption><strong>FigMaster-Skill · 手写版</strong><span class="actions"><a href="nerf/figmaster.png" download>PNG ↓</a><a href="nerf/figmaster.svg" download>SVG ↓</a></span></figcaption><a href="nerf/figmaster.png"><img src="nerf/figmaster.png" alt="NeRF · FigMaster-Skill" width="4320" height="2292"></a></figure></div><details><summary>查看本组 Prompt</summary><div class="pair"><div><strong>CCF-A Skills</strong><pre>使用 $ccf-figure-table 生成论文方法框图。
+
+工作目录为 work/duo/a1。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div><div><strong>FigMaster-Skill</strong><pre>使用 $method-figure 的手写版生成论文方法框图。
+
+工作目录为 work/duo/b1。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div></div></details></section>
+<section id="swin"><div class="row"><h2><b>02</b>Swin Transformer</h2><a href="swin/method.txt" class="actions">方法文字 ↗</a></div><div class="pair"><figure><figcaption><strong>CCF-A Skills</strong><span class="actions"><a href="swin/ccf-a.png" download>PNG ↓</a><a href="swin/ccf-a.svg" download>SVG ↓</a></span></figcaption><a href="swin/ccf-a.png"><img src="swin/ccf-a.png" alt="Swin Transformer · CCF-A Skills" width="5760" height="3540"></a></figure><figure><figcaption><strong>FigMaster-Skill · 手写版</strong><span class="actions"><a href="swin/figmaster.png" download>PNG ↓</a><a href="swin/figmaster.svg" download>SVG ↓</a></span></figcaption><a href="swin/figmaster.png"><img src="swin/figmaster.png" alt="Swin Transformer · FigMaster-Skill" width="4500" height="2775"></a></figure></div><details><summary>查看本组 Prompt</summary><div class="pair"><div><strong>CCF-A Skills</strong><pre>使用 $ccf-figure-table 生成论文方法框图。
+
+工作目录为 work/duo/a2。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div><div><strong>FigMaster-Skill</strong><pre>使用 $method-figure 的手写版生成论文方法框图。
+
+工作目录为 work/duo/b2。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div></div></details></section>
+<section id="moco"><div class="row"><h2><b>03</b>MoCo</h2><a href="moco/method.txt" class="actions">方法文字 ↗</a></div><div class="pair"><figure><figcaption><strong>CCF-A Skills</strong><span class="actions"><a href="moco/ccf-a.png" download>PNG ↓</a><a href="moco/ccf-a.cjs" download>源码 ↓</a></span></figcaption><a href="moco/ccf-a.png"><img src="moco/ccf-a.png" alt="MoCo · CCF-A Skills" width="5760" height="2778"></a></figure><figure><figcaption><strong>FigMaster-Skill · 手写版</strong><span class="actions"><a href="moco/figmaster.png" download>PNG ↓</a><a href="moco/figmaster.svg" download>SVG ↓</a></span></figcaption><a href="moco/figmaster.png"><img src="moco/figmaster.png" alt="MoCo · FigMaster-Skill" width="4205" height="2192"></a></figure></div><details><summary>查看本组 Prompt</summary><div class="pair"><div><strong>CCF-A Skills</strong><pre>使用 $ccf-figure-table 生成论文方法框图。
+
+工作目录为 work/duo/a3。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div><div><strong>FigMaster-Skill</strong><pre>使用 $method-figure 的手写版生成论文方法框图。
+
+工作目录为 work/duo/b3。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div></div></details></section>
+<section id="rag"><div class="row"><h2><b>04</b>RAG</h2><a href="rag/method.txt" class="actions">方法文字 ↗</a></div><div class="pair"><figure><figcaption><strong>CCF-A Skills</strong><span class="actions"><a href="rag/ccf-a.png" download>PNG ↓</a><a href="rag/ccf-a.svg" download>SVG ↓</a></span></figcaption><a href="rag/ccf-a.png"><img src="rag/ccf-a.png" alt="RAG · CCF-A Skills" width="5220" height="2922"></a></figure><figure><figcaption><strong>FigMaster-Skill · 手写版</strong><span class="actions"><a href="rag/figmaster.png" download>PNG ↓</a><a href="rag/figmaster.svg" download>SVG ↓</a></span></figcaption><a href="rag/figmaster.png"><img src="rag/figmaster.png" alt="RAG · FigMaster-Skill" width="4205" height="2274"></a></figure></div><details><summary>查看本组 Prompt</summary><div class="pair"><div><strong>CCF-A Skills</strong><pre>使用 $ccf-figure-table 生成论文方法框图。
+
+工作目录为 work/duo/a4。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div><div><strong>FigMaster-Skill</strong><pre>使用 $method-figure 的手写版生成论文方法框图。
+
+工作目录为 work/duo/b4。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div></div></details></section>
+<section id="mae"><div class="row"><h2><b>05</b>MAE</h2><a href="mae/method.txt" class="actions">方法文字 ↗</a></div><div class="pair"><figure><figcaption><strong>CCF-A Skills</strong><span class="actions"><a href="mae/ccf-a.png" download>PNG ↓</a><a href="mae/ccf-a.svg" download>SVG ↓</a></span></figcaption><a href="mae/ccf-a.png"><img src="mae/ccf-a.png" alt="MAE · CCF-A Skills" width="4440" height="1650"></a></figure><figure><figcaption><strong>FigMaster-Skill · 手写版</strong><span class="actions"><a href="mae/figmaster.png" download>PNG ↓</a><a href="mae/figmaster.svg" download>SVG ↓</a></span></figcaption><a href="mae/figmaster.png"><img src="mae/figmaster.png" alt="MAE · FigMaster-Skill" width="4205" height="2066"></a></figure></div><details><summary>查看本组 Prompt</summary><div class="pair"><div><strong>CCF-A Skills</strong><pre>使用 $ccf-figure-table 生成论文方法框图。
+
+工作目录为 work/duo/a5。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div><div><strong>FigMaster-Skill</strong><pre>使用 $method-figure 的手写版生成论文方法框图。
+
+工作目录为 work/duo/b5。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。</pre></div></div></details></section></main>
+<script>
+document.getElementById('switch').onclick=function(){
+const anchor=Array.from(document.querySelectorAll('section')).find(el=>el.getBoundingClientRect().bottom>90);
+const stack=document.body.classList.toggle('stack');
+this.textContent=stack?'切换为左右排列':'切换为上下排列';
+if(anchor) anchor.scrollIntoView();
+}
+</script>
+</html>

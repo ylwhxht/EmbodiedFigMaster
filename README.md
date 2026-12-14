@@ -1,20 +1,8 @@
 # FigMaster-Skill
 
-**一组论文图，来回改了 14 轮。我们把最管用的改图指令公开了。**
+## 我们的优点
 
-[直接复制十条要求](#我们怎么教-ai-画图) · [五组论文方法图](#五组论文方法图) · [安装](#安装) · [English](README.en.md)
-
-> 要求就是清晰的逻辑线+中间关键部分的具象示意，不能只有几个大框里面分别一个示意
-
-这是我们当时给 AI 的原话。
-
-那组图里，机器人要找一张**有红靠垫、朝着窗户的沙发**。第一眼看见沙发和靠垫了。能停吗？
-
-不能。机器人还没看见窗户在哪儿。
-
-我们试过把房间画得更大，也试过把判断条件排成三栏。一个看得清环境，一个看得清步骤。可读者还是得自己猜，机器人为什么要绕过去再看一眼。
-
-最后，图里保留了完整的场景图，只放大那张沙发所在的节点。把两次观察并排放，沙发没变，靠垫没变，只有“朝向窗户”从未知变成了有证据支持。**这一个变化，解释了机器人为什么要换个位置看，也解释了它凭什么开始考虑停下。**
+**贴上方法正文，先拿到一张能和合作者讨论的初稿。** 我们把反复改图时最管用的指令写进了 Skill，让 AI 挑一个具体例子，画清关键一步改变了什么。定下思路后，直接在 SVG 里改文字、公式和连线。
 
 ## 我们怎么教 AI 画图
 
@@ -31,44 +19,41 @@
 9. 迭代时保留已经认可的逻辑结构和视觉设计，只针对明确的问题进行优化。
 10. 最终提供可编辑版本，文字、公式、框体、箭头、节点和图表均可独立修改，复杂场景和机器人采用透明背景素材。
 
-## 五组论文方法图
+## 消融对比
 
-每组两名绘图者在独立新会话中收到完全相同的方法文字。两边均未提供图片、论文链接或指定画风。使用 Skill 的一方额外加载了去掉样图和案例索引的 FigMaster-Skill 3.2.0。
+每篇论文的两位 Agent 拿到同一份方法文字，各自在新会话中用代码绘图。左边使用 [CCF-A Skills 的绘图技能](https://github.com/kay-kuo/CCF-A-Skills/tree/4fa8f334b194f96f5e3c54414d026c8a4172dbab/skills/ccf-figure-table)，右边使用 [FigMaster-Skill 手写版](https://github.com/ylwhxht/FigMaster-Skill/tree/37c36e763cb2ee7e71109577a5692c8d8ab66b0c/method-figure)。两边都可使用各自完整仓库的资源。
 
-点论文名看方法文字，点图片看原图。
+点论文名看输入，点图片看原图。
 
-| 方法文字 | 无 Skill | 使用 FigMaster-Skill |
+| 方法文字 | CCF-A Skills | FigMaster-Skill 手写版 |
 |---|---|---|
-| [NeRF](demo/text-only/nerf/method.txt) | [![NeRF · 无 Skill](demo/text-only/nerf/without-skill.png)](demo/text-only/nerf/without-skill.png) | [![NeRF · 使用 FigMaster-Skill](demo/text-only/nerf/with-skill.png)](demo/text-only/nerf/with-skill.png) |
-| [Swin Transformer](demo/text-only/swin/method.txt) | [![Swin Transformer · 无 Skill](demo/text-only/swin/without-skill.png)](demo/text-only/swin/without-skill.png) | [![Swin Transformer · 使用 FigMaster-Skill](demo/text-only/swin/with-skill.png)](demo/text-only/swin/with-skill.png) |
-| [MoCo](demo/text-only/moco/method.txt) | [![MoCo · 无 Skill](demo/text-only/moco/without-skill.png)](demo/text-only/moco/without-skill.png) | [![MoCo · 使用 FigMaster-Skill](demo/text-only/moco/with-skill.png)](demo/text-only/moco/with-skill.png) |
-| [RAG](demo/text-only/rag/method.txt) | [![RAG · 无 Skill](demo/text-only/rag/without-skill.png)](demo/text-only/rag/without-skill.png) | [![RAG · 使用 FigMaster-Skill](demo/text-only/rag/with-skill.png)](demo/text-only/rag/with-skill.png) |
-| [MAE](demo/text-only/mae/method.txt) | [![MAE · 无 Skill](demo/text-only/mae/without-skill.png)](demo/text-only/mae/without-skill.png) | [![MAE · 使用 FigMaster-Skill](demo/text-only/mae/with-skill.png)](demo/text-only/mae/with-skill.png) |
+| [NeRF](demo/ablation/nerf/method.txt) | [![NeRF · CCF-A Skills](demo/ablation/nerf/ccf-a.png)](demo/ablation/nerf/ccf-a.png) | [![NeRF · FigMaster-Skill](demo/ablation/nerf/figmaster.png)](demo/ablation/nerf/figmaster.png) |
+| [Swin Transformer](demo/ablation/swin/method.txt) | [![Swin Transformer · CCF-A Skills](demo/ablation/swin/ccf-a.png)](demo/ablation/swin/ccf-a.png) | [![Swin Transformer · FigMaster-Skill](demo/ablation/swin/figmaster.png)](demo/ablation/swin/figmaster.png) |
+| [MoCo](demo/ablation/moco/method.txt) | [![MoCo · CCF-A Skills](demo/ablation/moco/ccf-a.png)](demo/ablation/moco/ccf-a.png) | [![MoCo · FigMaster-Skill](demo/ablation/moco/figmaster.png)](demo/ablation/moco/figmaster.png) |
+| [RAG](demo/ablation/rag/method.txt) | [![RAG · CCF-A Skills](demo/ablation/rag/ccf-a.png)](demo/ablation/rag/ccf-a.png) | [![RAG · FigMaster-Skill](demo/ablation/rag/figmaster.png)](demo/ablation/rag/figmaster.png) |
+| [MAE](demo/ablation/mae/method.txt) | [![MAE · CCF-A Skills](demo/ablation/mae/ccf-a.png)](demo/ablation/mae/ccf-a.png) | [![MAE · FigMaster-Skill](demo/ablation/mae/figmaster.png)](demo/ablation/mae/figmaster.png) |
 
-[十张图的可编辑 SVG](demo/text-only/README.md) · [带图片输入的流程示例 · MAE 狐狸图](demo/mae/README.md) · [更多论文图](docs/GALLERY.md)
+<details>
+<summary>两组实际使用的 Prompt</summary>
 
-## 下一轮，别只说“再详细点”
+下面是 NeRF 组的原文。其余四组只替换工作目录和对应的 method.txt。
 
-第四版补了场景和动作，第三版里原本清楚的计算关系却变淡了。后来我们每次改图都会先点名**哪一版的哪一部分要留下**。下面四段是当时整理的改图指令，替换方括号就能用。
+**CCF-A Skills**
 
-> 以［版本］为底稿，保留［已经认可的逻辑、布局或风格］。以论文题目、摘要和引言中的贡献为依据，核对方法正文。本轮只解决［读者无法回答的具体问题］。
->
-> 请沿着［同一候选对象或具体任务］，画清输入、判断条件、中间状态、输出与反馈。把［创新机制］标在它实际作用的位置，局部放大［两个时刻或多个候选］，让读者看出为什么从［结果 A］变为［结果 B］。每个示意图都应解释一条判断或数据变化。
->
-> 参考图仅借鉴信息密度、字体、框体层级和连线。按本方法的依赖关系布局。保留必要的公式和条件，用场景、遮挡、评分条或动作说明其中最难读懂的一步。
->
-> 按实际论文栏宽检查文字与箭头，说明每条回线更新了什么。标明原理示意，区分实验记录。交付时列出本轮保留了什么、改了什么，以及读者现在能回答哪个问题。
+```text
+使用 $ccf-figure-table 生成论文方法框图。
 
-## 安装
+工作目录为 work/duo/a1。方法正文是目录中的 method.txt。只使用本目录 repo/skills/ccf-figure-table/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。
+```
 
-[下载当前源码](https://github.com/ylwhxht/FigMaster-Skill/archive/refs/heads/main.zip)，解压后将 `method-figure/` 放进 Codex 的 `~/.agents/skills/` 或 Claude Code 的 `~/.claude/skills/`。已有旧版请看[升级和备份](docs/INSTALL.md)。
+**FigMaster-Skill**
 
-仓库改名了，调用名仍是 `$method-figure`。在新会话里附上论文，试试这句话。
+```text
+使用 $method-figure 的手写版生成论文方法框图。
 
-> 用 $method-figure 画这篇论文的总图。选一个例子，让我从图上看出这一步为什么改变了后面的判断。按 178 mm 宽检查，给我 SVG 和 PNG。
+工作目录为 work/duo/b1。方法正文是目录中的 method.txt。只使用本目录 repo/method-figure/SKILL.md 及所属完整仓库，仓库资源均可使用。用代码画整图，生图工具仅可用于单独的素材。独立完成，勿查看其他任务、会话或联网找图。只在本目录写文件，交付 result/final.png 和绘图源文件，不做 PPT。
+```
 
-默认交付 **可编辑 SVG 和 PNG**。可以[改一张现成的图](demo/decoder-mask/decoder-mask.svg)，也可以用[离线编辑器](method-figure/references/assets.md)移动节点、修改公式下标或替换图片。确实需要 PPT 时再指定，要求 AI 把文字、公式、连接线和图表做成能逐项修改的对象。复杂场景和机器人保留为单独的透明图片。
+[查看十条完整 Prompt 和五份方法文字](demo/ablation/prompts.md)
 
-[技能正文](method-figure/SKILL.md) · [改图原文](method-figure/references/principles.md) · [复核记录](evaluation/README.md) · [更新日志](CHANGELOG.md) · [MIT](LICENSE)
-
-绘图方法来自团队的实际改稿。仓库组织参考了 [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills)。
+</details>
