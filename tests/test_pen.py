@@ -12,6 +12,24 @@ from pen import EDGE, K, Fig, width
 
 
 class DrawingTest(unittest.TestCase):
+    def test_review_layers_are_explicit(self):
+        art = Fig()
+        roles = ("score", "table", "calculation", "context", "formula")
+        for index, role in enumerate(roles):
+            with art.group(role, role=role):
+                art.t(100, 50 + index * 50, "Illustration")
+        with self.assertRaises(ValueError):
+            with art.group("invalid", formula=True, role="context"):
+                pass
+        with self.assertRaises(ValueError):
+            with art.group("invalid", role="arbitrary"):
+                pass
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "layers.svg"
+            art.save(out)
+            tree = ET.parse(out)
+            self.assertEqual([node.get("data-role") for node in tree.findall(".//{*}g")], list(roles))
+
     def test_typeface_is_scoped_to_the_figure(self):
         with tempfile.TemporaryDirectory() as folder:
             art = [Fig(font=face) for face in ("Arial", "Times New Roman", "Comic Sans MS")]
@@ -82,6 +100,6 @@ class DrawingTest(unittest.TestCase):
             Fig(0, 20)
 
     def test_example_is_not_a_clip_art_source(self):
-        sample = ROOT / "method-figure" / "references" / "plates" / "nerf.png"
+        sample = ROOT / "method-figure" / "references" / "plates" / "nms-flow.png"
         with self.assertRaises(ValueError):
             Fig().img(sample, 0, 0, 100, 100)

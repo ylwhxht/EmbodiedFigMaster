@@ -1,7 +1,7 @@
 {
   "name": "method-figure",
-  "version": "3.4.0",
-  "description": "Draw editable method figures with ten principles distilled from fourteen rounds of paper figure revisions.",
+  "version": "3.5.0",
+  "description": "Draw editable paper figures that show how a method changes a concrete example at the point of intervention.",
   "author": {
     "name": "Method Figure contributors"
   },

@@ -7,27 +7,27 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(sys.argv[1])/'scripts'))
 from pen import *
-# 同一批候选，保持顺序、编号和刻度，展示谁跨过了阈值。
-f=Fig(1800,440,'Filter candidates before matching',font='Arial')
-with f.group('cutoff'):
-    f.t(350,51,'Keep scores of 0.6 or higher',36,K,True)
-    candidates=[('A',0.8),('B',0.4),('C',0.7)]
-    for i,(name,score) in enumerate(candidates):
-        y=140+100*i
-        c=T if score>=0.6 else D
-        f.badge(85,y,name,c,27)
-        f.bar(139,y-16,500,32,score,c)
-        f.t(690,y,str(score),31,K)
-    f.line([(439,92),(439,389)],K,3,'6 5')
-    f.t(439,407,'0.6',28)
-with f.group('next-step'):
-    f.arrow([(771,232),(1055,232)],B)
-    f.t(910,185,'Filter once',32,K,True)
-    f.t(1420,130,'Compare the survivors',37,K,True)
-    keep=[name for name,score in candidates if score>=0.6]
-    for i,name in enumerate(keep):
-        f.badge(1420+200*(i-(len(keep)-1)/2),231,name,T,46)
-    f.t(1420,332,'B falls below the cutoff',30,K)
+# 同一条路线。近处的山脊挡住了远处的目标，升高观察点后视线越过山脊。
+f=Fig(1800,418,'Why does the target become visible?',font='Arial')
+for x,high in [(0,False),(910,True)]:
+    with f.group('above-ridge' if high else 'behind-ridge'):
+        f.t(x+445,42,'A higher viewpoint clears the ridge' if high else 'The ridge blocks the view',35,K,True)
+        f.path(f'M{x+55} 342 H{x+255} L{x+420} 204 L{x+604} 342 H{x+836}',D,3,fill=FOG)
+        f.line([(x+755,342),(x+755,251)],K,4)
+        f.path(f'M{x+755} 246 v-44 l58 22 Z',B,2,fill=B)
+        f.t(x+772,382,'Target',30)
+        y=109 if high else 286
+        f.dot(x+91,y,15,K)
+        if high:
+            f.arrow([(x+109,112),(x+746,223)],T,4)
+        else:
+            # Intersection of the ray with the near slope.
+            t=(342-286+(255-91)*138/165)/(664*138/165-62)
+            hit=(x+91+t*664,286-t*62)
+            f.line([(x+91,y),hit],K,4)
+            f.line([hit,(x+750,224)],D,2,'7 7')
+            f.dot(*hit,7,O)
+        f.t(x+109,382,'Viewpoint',30)
 f.save('result.svg')
 ```
 
@@ -35,4 +35,6 @@ f.save('result.svg')
 
 查看 scripts/pen.py 的签名。坐标从左上起，t 的 y 是文字中心而非基线，a 可取 l/m/r，limit 是最大宽。eq 使用 _{i}、^{t} 和 Unicode。rect 的第 5 参数为填充，第 6 为轮廓。card 的第 5 参数是轮廓，第 6 为填充。line 和 arrow 接收点列。img('art/photo.png',x,y,w,h,16,B) 圆角满铺照片，img('art/object.png',x,y,w,h) 保持比例。传入项目内的独立文件。仅在显式指定 METHOD_FIGURE_ASSETS 后才能以简名在该目录查找。node 放圆节点，badge 放角标。path 可做斜面、扇形、轮廓或花括号。bar 可做连续或分段条。用 group 为对象命名并组合。颜色常量见文件首行。
 
-使用 node(..., crop=True) 把照片裁成圆形。透明物件用默认的完整放置。确需保留辅助算式时，用 `with f.group('score-rule', formula=True):` 单独包住算式及其底框。把对象、动作说明和流程连线留在组外。调用 `eq` 排版标识或维度时不会自动隐藏它们。PEN_MATH_FAMILY 设置公式字体族，PEN_MATH 指定对应字体文件。脚本不嵌入字体。检查版面时参考 [SVG 预检](svg-check.md)。
+使用 node(..., crop=True) 把照片裁成圆形。透明物件用默认的完整放置。把两端用于交代场景的大图分别放在 `with f.group('input-scene', role='context'):` 等组中。在关键处重用同一素材时保留该处的独立实例。已有补充数据可分组标记 `score`、`table`、`calculation` 或 `formula`。旧接口 `formula=True` 仍可用。两类检查层勿互相嵌套。把对象、动作、数据流和判断依据留在组外。
+
+调用 `eq` 排版标识或维度时不会自动隐藏它们。PEN_MATH_FAMILY 设置公式字体族，PEN_MATH 指定对应字体文件。脚本不嵌入字体。检查版面时参考 [SVG 预检](svg-check.md)。

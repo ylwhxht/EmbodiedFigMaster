@@ -1,0 +1,519 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1323" viewBox="0 0 1800 1323" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#192630">
+<title>Swin Transformer and shifted-window attention</title>
+<desc>The four-stage hierarchy, patch merging, pre-normalized residual blocks and an example on a 14 × 14 grid. The tints identify the original windows. Arrows inside the grids show selected direct attention links only.</desc>
+<rect x="0" y="0" width="1800" height="1323" fill="#FFFFFF" id="paper"/>
+<g id="hierarchy">
+<title>Four feature scales and their downstream tasks</title>
+<text x="30" y="43.9" font-size="34" font-weight="700" text-anchor="start" fill="#192630">(a)  Swin Transformer</text>
+<g id="image-input" transform="translate(30 90)">
+<g transform="scale(0.75)">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#AECFDB"/><stop offset="1" stop-color="#FFE4C1"/></linearGradient></defs>
+<defs><clipPath id="square-crop"><rect x="0" y="0" width="224" height="224"/></clipPath></defs>
+<g id="landscape-illustration" clip-path="url(#square-crop)">
+<rect x="0" y="0" width="224" height="224" fill="#FCE5C2"/>
+<rect x="0" y="0" width="224" height="128" fill="url(#sky)"/>
+<circle cx="58" cy="58" r="28" fill="#F89058"/>
+<path d="M12 40L45 40" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M28 45L56 45" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M72 27L98 27" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M78 32L124 32" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M55 73L101 73" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M16 77L73 77" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M169 23L199 23" fill="none" stroke="#FFEDD8" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 82L22 60L54 92L85 77L122 102L224 82L224 142L0 143Z" fill="#849CAF"/>
+<path d="M0 125L67 84L81 84L99 63L112 73L151 32L166 50L171 48L185 63L191 59.25L211 79.25L224 68L224 158L0 154Z" fill="#638399"/>
+<path d="M74 97L152 32L146 64L160 61L118 91L117 79L86 100Z" fill="#A6BECA"/>
+<path d="M100 87L151 32L145 56L139 55L130 69L128 63Z" fill="#FFFAEA"/>
+<path d="M151 32L165 50L171 48L185 63L166 54L162 58L155 48L153 53L149 48Z" fill="#F6F5E9"/>
+<path d="M101 93L146 65L141 78L156 71L143 90L141 86L126 93L145 98Z" fill="#7996AA"/>
+<path d="M0 88L28 103L35 103L57 117L65 117L99 129L224 149L0 144Z" fill="#406779"/>
+<path d="M0 128L19 134L69 128L92 120L116 114L154 90L172 96L203 106L224 97L224 166L0 155Z" fill="#3E6473"/>
+<path d="M89 122L154 90L135 108L154 100L126 120Z" fill="#577E8D"/>
+<rect x="0" y="138" width="224" height="86" fill="#8AC1C0"/>
+<path d="M35 142L103 142" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M60 147L150 147" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M27 151L115 151" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M9 158L60 158" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M70 163L176 163" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M80 166L156 166" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M19 176L134 176" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M33 182L192 182" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M53 194L159 194" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M76 200L199 200" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M81 209L127 209" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M54 216L160 216" fill="none" stroke="#CADFDA" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 142L71 142" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M31.625 147L84.375 147" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M27.189 152L93.811 152" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M28.778 157L82.222 157" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M35.645 162L80.355 162" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M44.56 167L76.44 167" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M51.33 172L59.67 172" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M52.772 177L63.228 177" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M48.206 182L72.794 182" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M39.781 187L71.219 187" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M31.459 192L84.541 192" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M27.154 197L93.846 197" fill="none" stroke="#FFE0AC" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 121L21 134L74 138L97 144L0 145Z" fill="#1F4959"/>
+<path d="M91 154L113 146L129 137L170 121L197 121L224 110L224 158Z" fill="#285463"/>
+<path d="M125 114.987L128.801 126.771L126.901 126.391L130.322 133.614L128.041 133.614L132.222 141.976L129.562 141.976L134.123 150.339L126.14 148.819L125.76 153L124.24 153L123.86 148.819L116.637 150.719L120.438 142.356L117.778 142.737L121.959 134.374L119.678 135.134L123.479 126.011L121.199 127.151Z" fill="#285463"/>
+<path d="M131 114.513L134.729 126.072L132.864 125.699L136.22 132.783L133.983 132.783L138.085 140.987L135.474 140.987L139.949 149.19L132.119 147.698L131.746 151.8L130.254 151.8L129.881 147.698L122.797 149.563L126.526 141.36L123.915 141.732L128.017 133.529L125.78 134.275L129.509 125.326L127.271 126.445Z" fill="#285463"/>
+<path d="M137 121.855L139.875 130.766L138.437 130.478L141.024 135.94L139.3 135.94L142.462 142.264L140.449 142.264L143.899 148.588L137.862 147.438L137.575 150.6L136.425 150.6L136.138 147.438L130.676 148.875L133.551 142.551L131.538 142.839L134.7 136.515L132.976 137.09L135.85 130.191L134.125 131.053Z" fill="#285463"/>
+<path d="M143 127.176L145.222 134.065L144.111 133.843L146.111 138.066L144.778 138.066L147.223 142.955L145.667 142.955L148.334 147.844L143.667 146.955L143.444 149.4L142.556 149.4L142.333 146.955L138.111 148.067L140.333 143.177L138.777 143.399L141.222 138.51L139.889 138.955L142.111 133.621L140.778 134.288Z" fill="#285463"/>
+<path d="M149 122.966L151.523 130.789L150.262 130.536L152.533 135.331L151.019 135.331L153.794 140.882L152.028 140.882L155.056 146.434L149.757 145.424L149.505 148.2L148.495 148.2L148.243 145.424L143.449 146.686L145.972 141.135L144.206 141.387L146.981 135.836L145.467 136.34L147.991 130.284L146.477 131.041Z" fill="#285463"/>
+<path d="M155 112.692L158.431 123.327L156.715 122.984L159.803 129.503L157.745 129.503L161.519 137.051L159.117 137.051L163.234 144.598L156.029 143.226L155.686 147L154.314 147L153.971 143.226L147.452 144.942L150.883 137.394L148.481 137.737L152.255 130.189L150.197 130.875L153.628 122.641L151.569 123.67Z" fill="#285463"/>
+<path d="M161 106.803L164.9 118.892L162.95 118.502L166.46 125.912L164.12 125.912L168.409 134.491L165.68 134.491L170.359 143.07L162.17 141.51L161.78 145.8L160.22 145.8L159.83 141.51L152.421 143.46L156.32 134.881L153.591 135.271L157.88 126.691L155.54 127.471L159.44 118.112L157.1 119.282Z" fill="#285463"/>
+<path d="M167 110.7L170.39 121.209L168.695 120.87L171.746 127.311L169.712 127.311L173.441 134.769L171.068 134.769L175.136 142.227L168.017 140.871L167.678 144.6L166.322 144.6L165.983 140.871L159.542 142.566L162.932 135.108L160.559 135.447L164.288 127.989L162.254 128.667L165.644 120.531L163.61 121.548Z" fill="#285463"/>
+<path d="M173 118.512L175.489 126.227L174.244 125.979L176.484 130.707L174.991 130.707L177.729 136.183L175.987 136.183L178.973 141.658L173.747 140.662L173.498 143.4L172.502 143.4L172.253 140.662L167.525 141.907L170.013 136.431L168.271 136.68L171.009 131.205L169.516 131.703L172.004 125.73L170.511 126.476Z" fill="#285463"/>
+<path d="M179 119.862L181.234 126.786L180.117 126.563L182.127 130.807L180.787 130.807L183.244 135.722L181.681 135.722L184.361 140.636L179.67 139.743L179.447 142.2L178.553 142.2L178.33 139.743L174.086 140.86L176.319 135.945L174.756 136.169L177.213 131.254L175.873 131.701L178.106 126.34L176.766 127.01Z" fill="#285463"/>
+<path d="M185 111.812L187.919 120.86L186.459 120.568L189.086 126.114L187.335 126.114L190.546 132.535L188.503 132.535L192.005 138.957L185.876 137.789L185.584 141L184.416 141L184.124 137.789L178.579 139.249L181.497 132.827L179.454 133.119L182.665 126.698L180.914 127.281L183.832 120.276L182.081 121.152Z" fill="#285463"/>
+<path d="M191 102.251L194.755 113.891L192.877 113.516L196.257 120.65L194.004 120.65L198.134 128.911L195.506 128.911L200.012 137.172L192.126 135.67L191.751 139.8L190.249 139.8L189.874 135.67L182.739 137.547L186.494 129.286L183.866 129.662L187.996 121.401L185.743 122.152L189.498 113.14L187.245 114.267Z" fill="#285463"/>
+<path d="M197 100.808L200.779 112.524L198.89 112.146L202.291 119.326L200.023 119.326L204.18 127.64L201.535 127.64L206.07 135.955L198.134 134.443L197.756 138.6L196.244 138.6L195.866 134.443L188.686 136.333L192.465 128.018L189.82 128.396L193.977 120.082L191.709 120.838L195.488 111.768L193.221 112.902Z" fill="#285463"/>
+<path d="M203 107.763L205.964 116.95L204.482 116.654L207.149 122.285L205.371 122.285L208.631 128.805L206.556 128.805L210.113 135.325L203.889 134.14L203.593 137.4L202.407 137.4L202.111 134.14L196.48 135.622L199.444 129.102L197.369 129.398L200.629 122.878L198.851 123.471L201.815 116.358L200.036 117.247Z" fill="#285463"/>
+<path d="M209 113.724L211.248 120.691L210.124 120.467L212.147 124.737L210.798 124.737L213.27 129.682L211.697 129.682L214.394 134.627L209.674 133.728L209.45 136.2L208.55 136.2L208.326 133.728L204.055 134.851L206.303 129.907L204.73 130.131L207.202 125.187L205.853 125.636L208.101 120.242L206.752 120.916Z" fill="#285463"/>
+<path d="M215 110.444L217.456 118.056L216.228 117.811L218.438 122.476L216.964 122.476L219.666 127.879L217.947 127.879L220.893 133.281L215.737 132.299L215.491 135L214.509 135L214.263 132.299L209.598 133.527L212.053 128.124L210.334 128.37L213.036 122.968L211.562 123.459L214.018 117.565L212.544 118.302Z" fill="#285463"/>
+<path d="M221 100.319L224.348 110.698L222.674 110.363L225.687 116.725L223.678 116.725L227.361 124.09L225.018 124.09L229.035 131.456L222.004 130.117L221.67 133.8L220.33 133.8L219.996 130.117L213.634 131.791L216.982 124.425L214.639 124.76L218.322 117.394L216.313 118.064L219.661 110.028L217.652 111.033Z" fill="#285463"/>
+<path d="M105 222L131 213L151 211L180 190L224 164L224 224L106 224Z" fill="#336767"/>
+<path d="M0 168L26 183L58 191L97 208L147 224L0 224Z" fill="#224450"/>
+<path d="M2 98L11.6 127.76L6.8 126.8L15.44 145.04L9.68 145.04L20.24 166.16L13.52 166.16L25.04 187.28L4.88 183.44L3.92 194L0.08 194L-0.88 183.44L-19.12 188.24L-9.52 167.12L-16.24 168.08L-5.68 146.96L-11.44 148.88L-1.84 125.84L-7.6 128.72Z" fill="#224450"/>
+<path d="M15 118L22.4 140.94L18.7 140.2L25.36 154.26L20.92 154.26L29.06 170.54L23.88 170.54L32.76 186.82L17.22 183.86L16.48 192L13.52 192L12.78 183.86L-1.28 187.56L6.12 171.28L0.94 172.02L9.08 155.74L4.64 157.22L12.04 139.46L7.6 141.68Z" fill="#224450"/>
+<path d="M28 84L39.2 118.72L33.6 117.6L43.68 138.88L36.96 138.88L49.28 163.52L41.44 163.52L54.88 188.16L31.36 183.68L30.24 196L25.76 196L24.64 183.68L3.36 189.28L14.56 164.64L6.72 165.76L19.04 141.12L12.32 143.36L23.52 116.48L16.8 119.84Z" fill="#224450"/>
+<path d="M41 138L46.9 156.29L43.95 155.7L49.26 166.91L45.72 166.91L52.21 179.89L48.08 179.89L55.16 192.87L42.77 190.51L42.18 197L39.82 197L39.23 190.51L28.02 193.46L33.92 180.48L29.79 181.07L36.28 168.09L32.74 169.27L38.64 155.11L35.1 156.88Z" fill="#224450"/>
+<path d="M55 165L59.1 177.71L57.05 177.3L60.74 185.09L58.28 185.09L62.79 194.11L59.92 194.11L64.84 203.13L56.23 201.49L55.82 206L54.18 206L53.77 201.49L45.98 203.54L50.08 194.52L47.21 194.93L51.72 185.91L49.26 186.73L53.36 176.89L50.9 178.12Z" fill="#224450"/>
+<path d="M68 149L73.9 167.29L70.95 166.7L76.26 177.91L72.72 177.91L79.21 190.89L75.08 190.89L82.16 203.87L69.77 201.51L69.18 208L66.82 208L66.23 201.51L55.02 204.46L60.92 191.48L56.79 192.07L63.28 179.09L59.74 180.27L65.64 166.11L62.1 167.88Z" fill="#224450"/>
+<path d="M86 168L91.1 183.81L88.55 183.3L93.14 192.99L90.08 192.99L95.69 204.21L92.12 204.21L98.24 215.43L87.53 213.39L87.02 219L84.98 219L84.47 213.39L74.78 215.94L79.88 204.72L76.31 205.23L81.92 194.01L78.86 195.03L83.96 182.79L80.9 184.32Z" fill="#224450"/>
+<path d="M94 189L96.5 196.75L95.25 196.5L97.5 201.25L96 201.25L98.75 206.75L97 206.75L100 212.25L94.75 211.25L94.5 214L93.5 214L93.25 211.25L88.5 212.5L91 207L89.25 207.25L92 201.75L90.5 202.25L93 196.25L91.5 197Z" fill="#224450"/>
+<path d="M108 187L111.5 197.85L109.75 197.5L112.9 204.15L110.8 204.15L114.65 211.85L112.2 211.85L116.4 219.55L109.05 218.15L108.7 222L107.3 222L106.95 218.15L100.3 219.9L103.8 212.2L101.35 212.55L105.2 204.85L103.1 205.55L106.6 197.15L104.5 198.2Z" fill="#224450"/>
+<path d="M133 182L136.8 193.78L134.9 193.4L138.32 200.62L136.04 200.62L140.22 208.98L137.56 208.98L142.12 217.34L134.14 215.82L133.76 220L132.24 220L131.86 215.82L124.64 217.72L128.44 209.36L125.78 209.74L129.96 201.38L127.68 202.14L131.48 193.02L129.2 194.16Z" fill="#24545A"/>
+<path d="M152 189L155.2 198.92L153.6 198.6L156.48 204.68L154.56 204.68L158.08 211.72L155.84 211.72L159.68 218.76L152.96 217.48L152.64 221L151.36 221L151.04 217.48L144.96 219.08L148.16 212.04L145.92 212.36L149.44 205.32L147.52 205.96L150.72 198.28L148.8 199.24Z" fill="#24545A"/>
+<path d="M167 154L172.5 171.05L169.75 170.5L174.7 180.95L171.4 180.95L177.45 193.05L173.6 193.05L180.2 205.15L168.65 202.95L168.1 209L165.9 209L165.35 202.95L154.9 205.7L160.4 193.6L156.55 194.15L162.6 182.05L159.3 183.15L164.8 169.95L161.5 171.6Z" fill="#24545A"/>
+<path d="M184 125L192.5 151.35L188.25 150.5L195.9 166.65L190.8 166.65L200.15 185.35L194.2 185.35L204.4 204.05L186.55 200.65L185.7 210L182.3 210L181.45 200.65L165.3 204.9L173.8 186.2L167.85 187.05L177.2 168.35L172.1 170.05L180.6 149.65L175.5 152.2Z" fill="#24545A"/>
+<path d="M202 85L214 122.2L208 121L218.8 143.8L211.6 143.8L224.8 170.2L216.4 170.2L230.8 196.6L205.6 191.8L204.4 205L199.6 205L198.4 191.8L175.6 197.8L187.6 171.4L179.2 172.6L192.4 146.2L185.2 148.6L197.2 119.8L190 123.4Z" fill="#24545A"/>
+<path d="M217 122L225.9 149.59L221.45 148.7L229.46 165.61L224.12 165.61L233.91 185.19L227.68 185.19L238.36 204.77L219.67 201.21L218.78 211L215.22 211L214.33 201.21L197.42 205.66L206.32 186.08L200.09 186.97L209.88 167.39L204.54 169.17L213.44 147.81L208.1 150.48Z" fill="#24545A"/>
+<path d="M222 155L227.7 172.67L224.85 172.1L229.98 182.93L226.56 182.93L232.83 195.47L228.84 195.47L235.68 208.01L223.71 205.73L223.14 212L220.86 212L220.29 205.73L209.46 208.58L215.16 196.04L211.17 196.61L217.44 184.07L214.02 185.21L219.72 171.53L216.3 173.24Z" fill="#24545A"/>
+<path d="M103 224L140 216L169 212L192 198L224 187L224 224Z" fill="#24545A"/>
+<rect x="0" y="0" width="224" height="224" fill="none" stroke="#294253" stroke-width="1.9"/>
+<rect x="192" y="60" width="4" height="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="192" y="60" width="4" height="4" fill="none" stroke="#192630" stroke-width="2.4"/>
+</g>
+</g>
+<rect x="0" y="0" width="168" height="168" fill="none" stroke="#294253" stroke-width="1.8"/>
+</g>
+<g id="patch-example">
+<title>One of the nonoverlapping 4 × 4 RGB patches. Each patch is flattened to 48 values and projected to 96 channels.</title>
+<path d="M176 135L237 132" fill="none" stroke="white" stroke-width="5"/>
+<path d="M176 135L237 132" fill="none" stroke="#294253" stroke-width="2"/>
+<path d="M176 138L237 216" fill="none" stroke="white" stroke-width="5"/>
+<path d="M176 138L237 216" fill="none" stroke="#294253" stroke-width="2"/>
+<rect x="237" y="132" width="21" height="21" fill="#d4d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="258" y="132" width="21" height="21" fill="#d4d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="279" y="132" width="21" height="21" fill="#d4d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="300" y="132" width="21" height="21" fill="#d4d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="237" y="153" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="258" y="153" width="21" height="21" fill="#d5d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="279" y="153" width="21" height="21" fill="#d5d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="300" y="153" width="21" height="21" fill="#d5d9cf" stroke="white" stroke-width="1.4"/>
+<rect x="237" y="174" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="258" y="174" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="279" y="174" width="21" height="21" fill="#d6d9ce" stroke="white" stroke-width="1.4"/>
+<rect x="300" y="174" width="21" height="21" fill="#d6d9ce" stroke="white" stroke-width="1.4"/>
+<rect x="237" y="195" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="258" y="195" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="279" y="195" width="21" height="21" fill="#638399" stroke="white" stroke-width="1.4"/>
+<rect x="300" y="195" width="21" height="21" fill="#d6d9ce" stroke="white" stroke-width="1.4"/>
+<rect x="237" y="132" width="84" height="84" fill="none" stroke="#294253" stroke-width="2"/>
+<text x="304" y="293.45" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">4 × 4 patches</text>
+<text x="304" y="328.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">No overlap</text>
+<text x="304" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Flatten to 48</text>
+<g id="projection-output">
+<path d="M331 174L419.6 174" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M433 174L419 167L419 181Z" fill="#294253"/>
+<text x="382" y="150.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">Linear</text>
+<text x="382" y="217.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">48 to 96</text>
+</g>
+<text x="114" y="293.45" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">RGB image</text>
+<text x="114" y="328.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">224 × 224</text>
+<text x="114" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">3 channels</text>
+</g>
+<g id="stage-1">
+<g id="scale-1" transform="translate(441.5 106.25)">
+<title>Stage 1 feature map, 56 by 56 tokens</title>
+<path d="M0 0L9 -4.5L149 -4.5L140 0Z" fill="#B6D0DE" stroke="#294253" stroke-width="2.2"/>
+<path d="M140 0L149 -4.5L149 135.5L140 140Z" fill="#89B0C2" stroke="#294253" stroke-width="2.2"/>
+<rect x="0" y="0" width="140" height="140" fill="#DCECF2"/>
+<path d="M2.5 0v140M0 2.5h140 M5 0v140M0 5h140 M7.5 0v140M0 7.5h140 M10 0v140M0 10h140 M12.5 0v140M0 12.5h140 M15 0v140M0 15h140 M17.5 0v140M0 17.5h140 M20 0v140M0 20h140 M22.5 0v140M0 22.5h140 M25 0v140M0 25h140 M27.5 0v140M0 27.5h140 M30 0v140M0 30h140 M32.5 0v140M0 32.5h140 M35 0v140M0 35h140 M37.5 0v140M0 37.5h140 M40 0v140M0 40h140 M42.5 0v140M0 42.5h140 M45 0v140M0 45h140 M47.5 0v140M0 47.5h140 M50 0v140M0 50h140 M52.5 0v140M0 52.5h140 M55 0v140M0 55h140 M57.5 0v140M0 57.5h140 M60 0v140M0 60h140 M62.5 0v140M0 62.5h140 M65 0v140M0 65h140 M67.5 0v140M0 67.5h140 M70 0v140M0 70h140 M72.5 0v140M0 72.5h140 M75 0v140M0 75h140 M77.5 0v140M0 77.5h140 M80 0v140M0 80h140 M82.5 0v140M0 82.5h140 M85 0v140M0 85h140 M87.5 0v140M0 87.5h140 M90 0v140M0 90h140 M92.5 0v140M0 92.5h140 M95 0v140M0 95h140 M97.5 0v140M0 97.5h140 M100 0v140M0 100h140 M102.5 0v140M0 102.5h140 M105 0v140M0 105h140 M107.5 0v140M0 107.5h140 M110 0v140M0 110h140 M112.5 0v140M0 112.5h140 M115 0v140M0 115h140 M117.5 0v140M0 117.5h140 M120 0v140M0 120h140 M122.5 0v140M0 122.5h140 M125 0v140M0 125h140 M127.5 0v140M0 127.5h140 M130 0v140M0 130h140 M132.5 0v140M0 132.5h140 M135 0v140M0 135h140 M137.5 0v140M0 137.5h140" fill="none" stroke="#A4C1CE" stroke-width="0.82"/>
+<path d="M17.5 0v140M0 17.5h140 M35 0v140M0 35h140 M52.5 0v140M0 52.5h140 M70 0v140M0 70h140 M87.5 0v140M0 87.5h140 M105 0v140M0 105h140 M122.5 0v140M0 122.5h140" fill="none" stroke="#638CA0" stroke-width="1.3"/>
+<rect x="0" y="0" width="140" height="140" fill="none" stroke="#294253" stroke-width="2.4"/>
+</g>
+<text x="516" y="294.15" font-size="29" font-weight="700" text-anchor="middle" fill="#192630">Stage 1</text>
+<text x="516" y="328.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">56 × 56 × 96</text>
+<text x="516" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">2 blocks</text>
+<g id="merge-1">
+<path d="M600.5 174L691.6 174" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M705 174L691 167L691 181Z" fill="#294253"/>
+<text x="652.75" y="153.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Merge</text>
+</g>
+</g>
+<g id="stage-2">
+<g id="scale-2" transform="translate(715.0 112.5)">
+<title>Stage 2 feature map, 28 by 28 tokens</title>
+<path d="M0 0L18 -9L150 -9L132 0Z" fill="#B6D0DE" stroke="#294253" stroke-width="2.2"/>
+<path d="M132 0L150 -9L150 123L132 132Z" fill="#89B0C2" stroke="#294253" stroke-width="2.2"/>
+<path d="M9 -4.5h132v132" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<rect x="0" y="0" width="132" height="132" fill="#DCECF2"/>
+<path d="M4.714 0v132M0 4.714h132 M9.429 0v132M0 9.429h132 M14.143 0v132M0 14.143h132 M18.857 0v132M0 18.857h132 M23.571 0v132M0 23.571h132 M28.286 0v132M0 28.286h132 M33 0v132M0 33h132 M37.714 0v132M0 37.714h132 M42.429 0v132M0 42.429h132 M47.143 0v132M0 47.143h132 M51.857 0v132M0 51.857h132 M56.571 0v132M0 56.571h132 M61.286 0v132M0 61.286h132 M66 0v132M0 66h132 M70.714 0v132M0 70.714h132 M75.429 0v132M0 75.429h132 M80.143 0v132M0 80.143h132 M84.857 0v132M0 84.857h132 M89.571 0v132M0 89.571h132 M94.286 0v132M0 94.286h132 M99 0v132M0 99h132 M103.714 0v132M0 103.714h132 M108.429 0v132M0 108.429h132 M113.143 0v132M0 113.143h132 M117.857 0v132M0 117.857h132 M122.571 0v132M0 122.571h132 M127.286 0v132M0 127.286h132" fill="none" stroke="#A4C1CE" stroke-width="1.12"/>
+<path d="M33 0v132M0 33h132 M66 0v132M0 66h132 M99 0v132M0 99h132" fill="none" stroke="#638CA0" stroke-width="1.3"/>
+<rect x="0" y="0" width="132" height="132" fill="none" stroke="#294253" stroke-width="2.4"/>
+</g>
+<text x="790" y="294.15" font-size="29" font-weight="700" text-anchor="middle" fill="#192630">Stage 2</text>
+<text x="790" y="328.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">28 × 28 × 192</text>
+<text x="790" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">2 blocks</text>
+<g id="merge-2">
+<path d="M875 174L961.6 174" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M975 174L961 167L961 181Z" fill="#294253"/>
+<text x="925" y="153.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Merge</text>
+</g>
+</g>
+<g id="stage-3">
+<g id="scale-3" transform="translate(985.0 126.0)">
+<title>Stage 3 feature map, 14 by 14 tokens</title>
+<path d="M0 0L36 -18L150 -18L114 0Z" fill="#B6D0DE" stroke="#294253" stroke-width="2.2"/>
+<path d="M114 0L150 -18L150 96L114 114Z" fill="#89B0C2" stroke="#294253" stroke-width="2.2"/>
+<path d="M9 -4.5h114v114" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M18 -9.0h114v114" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M27 -13.5h114v114" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<rect x="0" y="0" width="57" height="57" fill="#cee5f8"/>
+<rect x="57" y="0" width="57" height="57" fill="#fbe1bd"/>
+<rect x="0" y="57" width="57" height="57" fill="#d9d8ef"/>
+<rect x="57" y="57" width="57" height="57" fill="#cceadf"/>
+<path d="M8.143 0v114M0 8.143h114 M16.286 0v114M0 16.286h114 M24.429 0v114M0 24.429h114 M32.571 0v114M0 32.571h114 M40.714 0v114M0 40.714h114 M48.857 0v114M0 48.857h114 M57 0v114M0 57h114 M65.143 0v114M0 65.143h114 M73.286 0v114M0 73.286h114 M81.429 0v114M0 81.429h114 M89.571 0v114M0 89.571h114 M97.714 0v114M0 97.714h114 M105.857 0v114M0 105.857h114" fill="none" stroke="#FFFFFF" stroke-width="1.15"/>
+<path d="M57 0v114M0 57h114" fill="none" stroke="#294253" stroke-width="2.4"/>
+<rect x="0" y="0" width="114" height="114" fill="none" stroke="#294253" stroke-width="2.4"/>
+</g>
+<text x="1060" y="294.15" font-size="29" font-weight="700" text-anchor="middle" fill="#192630">Stage 3</text>
+<text x="1060" y="328.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">14 × 14 × 384</text>
+<text x="1060" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">6 blocks</text>
+<g id="merge-3">
+<path d="M1145 174L1221.6 174" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1235 174L1221 167L1221 181Z" fill="#294253"/>
+<text x="1190" y="153.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Merge</text>
+</g>
+</g>
+<g id="stage-4">
+<g id="scale-4" transform="translate(1245.0 146.0)">
+<title>Stage 4 feature map, 7 by 7 tokens</title>
+<path d="M0 0L72 -36L164 -36L92 0Z" fill="#B6D0DE" stroke="#294253" stroke-width="2.2"/>
+<path d="M92 0L164 -36L164 56L92 92Z" fill="#89B0C2" stroke="#294253" stroke-width="2.2"/>
+<path d="M9 -4.5h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M18 -9.0h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M27 -13.5h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M36 -18.0h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M45 -22.5h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M54 -27.0h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<path d="M63 -31.5h92v92" fill="none" stroke="#537A8D" stroke-width="1.35"/>
+<rect x="0" y="0" width="92" height="92" fill="#DCECF2"/>
+<path d="M13.143 0v92M0 13.143h92 M26.286 0v92M0 26.286h92 M39.429 0v92M0 39.429h92 M52.571 0v92M0 52.571h92 M65.714 0v92M0 65.714h92 M78.857 0v92M0 78.857h92" fill="none" stroke="#A4C1CE" stroke-width="1.12"/>
+<rect x="0" y="0" width="92" height="92" fill="none" stroke="#294253" stroke-width="2.4"/>
+</g>
+<text x="1327" y="294.15" font-size="29" font-weight="700" text-anchor="middle" fill="#192630">Stage 4</text>
+<text x="1327" y="328.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">7 × 7 × 768</text>
+<text x="1327" y="362.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">2 blocks</text>
+</g>
+<g id="multiscale">
+<path d="M516 101.75L516 37" fill="none" stroke="#294253" stroke-width="2.7"/>
+<path d="M790 103.5L790 37" fill="none" stroke="#294253" stroke-width="2.7"/>
+<circle cx="790" cy="37" r="4.6" fill="#294253"/>
+<path d="M1060 108L1060 37" fill="none" stroke="#294253" stroke-width="2.7"/>
+<circle cx="1060" cy="37" r="4.6" fill="#294253"/>
+<path d="M1327 110L1327 37" fill="none" stroke="#294253" stroke-width="2.7"/>
+<circle cx="1327" cy="37" r="4.6" fill="#294253"/>
+<path d="M516 37L1480.6 37" fill="none" stroke="#294253" stroke-width="2.9"/>
+<path d="M1493 37L1480 30L1480 44Z" fill="#294253"/>
+<rect x="804" y="14" width="242" height="46" fill="white"/>
+<text x="925" y="45.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Multiscale features</text>
+<text x="1514" y="46.15" font-size="29" font-weight="700" text-anchor="start" fill="#192630">Dense prediction</text>
+</g>
+<g id="class-head">
+<path d="M1419 174L1480.6 174" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1494 174L1480 167L1480 181Z" fill="#294253"/>
+<rect x="1509" y="104" width="260" height="139" fill="#F3F7F9" stroke="#A9BBC5" stroke-width="2" rx="7"/>
+<text x="1639" y="143.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Global average pool</text>
+<path d="M1639 159L1639 179.6" fill="none" stroke="#294253" stroke-width="2.7"/>
+<path d="M1639 190L1645 179L1633 179Z" fill="#294253"/>
+<text x="1639" y="224.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Linear layer</text>
+<path d="M1639 244L1639 272.6" fill="none" stroke="#294253" stroke-width="2.9"/>
+<path d="M1639 285L1646 272L1632 272Z" fill="#294253"/>
+<text x="1639" y="324.15" font-size="29" font-weight="700" text-anchor="middle" fill="#192630">Classification</text>
+</g>
+</g>
+<g id="local-operations" transform="translate(0 422)">
+<rect x="0" y="-41" width="1800" height="275" fill="#F3F7F9"/>
+<path d="M678 -14L678 209" fill="none" stroke="#BCCDD6" stroke-width="1.8"/>
+<g id="patch-merging">
+<text x="31" y="11.55" font-size="33" font-weight="700" text-anchor="start" fill="#192630">(b)  Patch merging</text>
+<g id="merge-source" transform="translate(60 53)">
+<rect x="0" y="0" width="46" height="46" fill="#C4E0EB" stroke="white" stroke-width="1.5"/>
+<text x="23" y="32.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">C</text>
+<rect x="46" y="0" width="46" height="46" fill="#80B6CD" stroke="white" stroke-width="1.5"/>
+<text x="69" y="32.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">C</text>
+<rect x="0" y="46" width="46" height="46" fill="#5895B4" stroke="white" stroke-width="1.5"/>
+<text x="23" y="78.1" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">C</text>
+<rect x="46" y="46" width="46" height="46" fill="#336882" stroke="white" stroke-width="1.5"/>
+<text x="69" y="78.1" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">C</text>
+<rect x="0" y="0" width="92" height="92" fill="none" stroke="#294253" stroke-width="2"/>
+</g>
+<text x="106" y="194.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">2 × 2 tokens</text>
+<path d="M171 99L321.6 99" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M335 99L321 92L321 106Z" fill="#294253"/>
+<text x="253" y="81.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Concatenate</text>
+<g id="concatenated" transform="translate(351 39)">
+<rect x="0" y="0" width="38" height="30" fill="#C4E0EB" stroke="white" stroke-width="1.3"/>
+<rect x="0" y="30" width="38" height="30" fill="#80B6CD" stroke="white" stroke-width="1.3"/>
+<rect x="0" y="60" width="38" height="30" fill="#5895B4" stroke="white" stroke-width="1.3"/>
+<rect x="0" y="90" width="38" height="30" fill="#336882" stroke="white" stroke-width="1.3"/>
+<rect x="0" y="0" width="38" height="120" fill="none" stroke="#294253" stroke-width="2"/>
+</g>
+<text x="370" y="194.45" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">4C</text>
+<g id="normalize-project">
+<path d="M404 99L565.6 99" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M579 99L565 92L565 106Z" fill="#294253"/>
+<text x="491" y="81.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Layer norm</text>
+<text x="491" y="136.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">+ linear</text>
+</g>
+<g id="projected" transform="translate(593 69)">
+<rect x="0" y="0" width="38" height="60" fill="#A1C7D6" stroke="#294253" stroke-width="2"/>
+<path d="M0 10L38 10" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M0 20L38 20" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M0 30L38 30" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M0 40L38 40" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M0 50L38 50" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+</g>
+<text x="612" y="194.45" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">2C</text>
+</g>
+<g id="transformer-block">
+<text x="710" y="11.55" font-size="33" font-weight="700" text-anchor="start" fill="#192630">(c)  Swin Transformer block</text>
+<text x="1763" y="9.1" font-size="26" font-weight="400" text-anchor="end" fill="#192630">Alternate fixed and shifted windows.</text>
+<g id="residual-1">
+<path d="M736 108V44H1260V78" fill="none" stroke="#294253" stroke-width="2.9"/>
+<path d="M1260 88L1266.5 76L1253.5 76Z" fill="#294253"/>
+<circle cx="736" cy="108" r="4.5" fill="#294253"/>
+<circle cx="1260" cy="108" r="20" fill="white" stroke="#294253" stroke-width="2.7"/>
+<path d="M1250 108h20M1260 98v20" fill="none" stroke="#294253" stroke-width="3.2"/>
+</g>
+<g id="residual-2">
+<path d="M1309 108V44H1698V78" fill="none" stroke="#294253" stroke-width="2.9"/>
+<path d="M1698 88L1704.5 76L1691.5 76Z" fill="#294253"/>
+<circle cx="1309" cy="108" r="4.5" fill="#294253"/>
+<circle cx="1698" cy="108" r="20" fill="white" stroke="#294253" stroke-width="2.7"/>
+<path d="M1688 108h20M1698 98v20" fill="none" stroke="#294253" stroke-width="3.2"/>
+</g>
+<path d="M704 108L763.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M777 108L763 101L763 115Z" fill="#294253"/>
+<rect x="778" y="77" width="154" height="63" fill="white" stroke="#A9BBC5" stroke-width="2.2" rx="5"/>
+<text x="855" y="117.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Layer norm</text>
+<path d="M932 108L961.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M975 108L961 101L961 115Z" fill="#294253"/>
+<rect x="976" y="72" width="215" height="73" fill="#DDEFEA" stroke="#4E9086" stroke-width="2.2" rx="5"/>
+<text x="1083" y="102.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">Multi-head</text>
+<text x="1083" y="132.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">self-attention</text>
+<path d="M1191 108L1226.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1240 108L1226 101L1226 115Z" fill="#294253"/>
+<path d="M1280 108L1320.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1334 108L1320 101L1320 115Z" fill="#294253"/>
+<rect x="1335" y="77" width="154" height="63" fill="white" stroke="#A9BBC5" stroke-width="2.2" rx="5"/>
+<text x="1412" y="117.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Layer norm</text>
+<path d="M1489 108L1513.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1527 108L1513 101L1513 115Z" fill="#294253"/>
+<rect x="1528" y="77" width="110" height="63" fill="#E0EBF2" stroke="#7496A8" stroke-width="2.2" rx="5"/>
+<text x="1583" y="117.1" font-size="26" font-weight="700" text-anchor="middle" fill="#192630">MLP</text>
+<path d="M1638 108L1664.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1678 108L1664 101L1664 115Z" fill="#294253"/>
+<path d="M1718 108L1751.6 108" fill="none" stroke="#294253" stroke-width="3.4"/>
+<path d="M1765 108L1751 101L1751 115Z" fill="#294253"/>
+<path d="M1083 176L1083 157.4" fill="none" stroke="#294253" stroke-width="2.8"/>
+<path d="M1083 146L1077 158L1089 158Z" fill="#294253"/>
+<text x="1083" y="205.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Learned relative position bias</text>
+</g>
+</g>
+<g id="window-attention" transform="translate(0 703)">
+<text x="30" y="11.55" font-size="33" font-weight="700" text-anchor="start" fill="#192630">(d)  Two consecutive blocks in Stage 3</text>
+<g id="attention-legend">
+<path d="M765.9 0L803.1 0" fill="none" stroke="#294253" stroke-width="3.5"/>
+<path d="M814 0L802.5 -6.5L802.5 6.5Z" fill="#294253"/>
+<path d="M755 0L766.5 6.5L766.5 -6.5Z" fill="#294253"/>
+<text x="830" y="9.1" font-size="26" font-weight="400" text-anchor="start" fill="#192630">Selected attention links</text>
+<path d="M1136 0L1184 0" fill="none" stroke="#BC3943" stroke-width="5.5"/>
+<text x="1200" y="9.1" font-size="26" font-weight="400" text-anchor="start" fill="#192630">Mask</text>
+<path d="M1319 0L1372 0" fill="none" stroke="#758898" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="1386" y="9.1" font-size="26" font-weight="400" text-anchor="start" fill="#192630">Original window boundaries</text>
+</g>
+<g id="example" transform="translate(0 43)">
+<g id="fixed" transform="translate(42 74)">
+<g id="fixed-source-regions">
+<rect x="0" y="0" width="210" height="210" fill="#cee5f8"/>
+<rect x="210" y="0" width="210" height="210" fill="#fbe1bd"/>
+<rect x="0" y="210" width="210" height="210" fill="#d9d8ef"/>
+<rect x="210" y="210" width="210" height="210" fill="#cceadf"/>
+<path d="M30 0v420M0 30h420 M60 0v420M0 60h420 M90 0v420M0 90h420 M120 0v420M0 120h420 M150 0v420M0 150h420 M180 0v420M0 180h420 M210 0v420M0 210h420 M240 0v420M0 240h420 M270 0v420M0 270h420 M300 0v420M0 300h420 M330 0v420M0 330h420 M360 0v420M0 360h420 M390 0v420M0 390h420" fill="none" stroke="#FFFFFF" stroke-width="1.556"/>
+</g>
+<g id="fixed-current-windows">
+<rect x="1.5" y="1.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="1.5" y="211.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="211.5" y="1.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="211.5" y="211.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+</g>
+<g id="fixed-token-L" transform="translate(45.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">L</text>
+</g>
+<g id="fixed-token-A" transform="translate(165.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#12517E" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">A</text>
+</g>
+<g id="fixed-token-B" transform="translate(255.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#AE4613" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">B</text>
+</g>
+<g id="fixed-token-R" transform="translate(375.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">R</text>
+</g>
+<g id="fixed-link-LA">
+<path d="M67 165L143 165" fill="none" stroke="white" stroke-width="8"/>
+<path d="M78.9 165L131.1 165" fill="none" stroke="#294253" stroke-width="4.8"/>
+<path d="M143 165L130.5 157.25L130.5 172.75Z" fill="#294253"/>
+<path d="M67 165L79.5 172.75L79.5 157.25Z" fill="#294253"/>
+</g>
+<g id="fixed-link-BR">
+<path d="M277 165L353 165" fill="none" stroke="white" stroke-width="8"/>
+<path d="M288.9 165L341.1 165" fill="none" stroke="#294253" stroke-width="4.8"/>
+<path d="M353 165L340.5 157.25L340.5 172.75Z" fill="#294253"/>
+<path d="M277 165L289.5 172.75L289.5 157.25Z" fill="#294253"/>
+</g>
+</g>
+<g id="cyclic" transform="translate(690 74)">
+<g id="cyclic-source-regions">
+<rect x="0" y="0" width="120" height="120" fill="#cee5f8"/>
+<rect x="120" y="0" width="210" height="120" fill="#fbe1bd"/>
+<rect x="330" y="0" width="90" height="120" fill="#cee5f8"/>
+<rect x="0" y="120" width="120" height="210" fill="#d9d8ef"/>
+<rect x="120" y="120" width="210" height="210" fill="#cceadf"/>
+<rect x="330" y="120" width="90" height="210" fill="#d9d8ef"/>
+<rect x="0" y="330" width="120" height="90" fill="#cee5f8"/>
+<rect x="120" y="330" width="210" height="90" fill="#fbe1bd"/>
+<rect x="330" y="330" width="90" height="90" fill="#cee5f8"/>
+<path d="M30 0v420M0 30h420 M60 0v420M0 60h420 M90 0v420M0 90h420 M120 0v420M0 120h420 M150 0v420M0 150h420 M180 0v420M0 180h420 M210 0v420M0 210h420 M240 0v420M0 240h420 M270 0v420M0 270h420 M300 0v420M0 300h420 M330 0v420M0 330h420 M360 0v420M0 360h420 M390 0v420M0 390h420" fill="none" stroke="#FFFFFF" stroke-width="1.556"/>
+</g>
+<g id="wrap-mask">
+<title>The mask bars interaction across the wrapped image edges before softmax.</title>
+<path d="M330 0L330 420" fill="none" stroke="white" stroke-width="9.5"/>
+<path d="M330 0L330 420" fill="none" stroke="#BC3943" stroke-width="5.6"/>
+<path d="M0 330L420 330" fill="none" stroke="white" stroke-width="9.5"/>
+<path d="M0 330L420 330" fill="none" stroke="#BC3943" stroke-width="5.6"/>
+</g>
+<g id="cyclic-current-windows">
+<rect x="1.5" y="1.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="1.5" y="211.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="211.5" y="1.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="211.5" y="211.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="3" y="3" width="204" height="204" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<rect x="3" y="3" width="204" height="204" fill="none" stroke="#007B70" stroke-width="6"/>
+</g>
+<g id="cyclic-token-L" transform="translate(375.0 75.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">L</text>
+</g>
+<g id="cyclic-token-A" transform="translate(75.0 75.0)">
+<circle cx="0" cy="0" r="21" fill="#12517E" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">A</text>
+</g>
+<g id="cyclic-token-B" transform="translate(165.0 75.0)">
+<circle cx="0" cy="0" r="21" fill="#AE4613" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">B</text>
+</g>
+<g id="cyclic-token-R" transform="translate(285.0 75.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">R</text>
+</g>
+<g id="cyclic-link-AB">
+<path d="M97 75L143 75" fill="none" stroke="white" stroke-width="8"/>
+<path d="M108.9 75L131.1 75" fill="none" stroke="#007B70" stroke-width="4.8"/>
+<path d="M143 75L130.5 67.25L130.5 82.75Z" fill="#007B70"/>
+<path d="M97 75L109.5 82.75L109.5 67.25Z" fill="#007B70"/>
+</g>
+<g id="disallowed-edge">
+<path d="M307 75L353 75" fill="none" stroke="#BC3943" stroke-width="4" stroke-dasharray="6 4"/>
+<circle cx="330" cy="75" r="15" fill="white" stroke="#BC3943" stroke-width="2.8"/>
+<path d="M323.0 68.0l14 14M337.0 68.0l-14 14" fill="none" stroke="#BC3943" stroke-width="4"/>
+</g>
+</g>
+<g id="restored" transform="translate(1338 74)">
+<g id="restored-source-regions">
+<rect x="0" y="0" width="210" height="210" fill="#cee5f8"/>
+<rect x="210" y="0" width="210" height="210" fill="#fbe1bd"/>
+<rect x="0" y="210" width="210" height="210" fill="#d9d8ef"/>
+<rect x="210" y="210" width="210" height="210" fill="#cceadf"/>
+<path d="M30 0v420M0 30h420 M60 0v420M0 60h420 M90 0v420M0 90h420 M120 0v420M0 120h420 M150 0v420M0 150h420 M180 0v420M0 180h420 M210 0v420M0 210h420 M240 0v420M0 240h420 M270 0v420M0 270h420 M300 0v420M0 300h420 M330 0v420M0 330h420 M360 0v420M0 360h420 M390 0v420M0 390h420" fill="none" stroke="#FFFFFF" stroke-width="1.556"/>
+</g>
+<path d="M210.0 0v420M0 210.0h420" fill="none" stroke="#758898" stroke-width="2.6" stroke-dasharray="6 6" id="restored-old-boundaries"/>
+<g id="restored-current-windows">
+<rect x="1.5" y="1.5" width="87" height="87" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="1.5" y="91.5" width="87" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="1.5" y="301.5" width="87" height="117" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="91.5" y="1.5" width="207" height="87" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="91.5" y="91.5" width="207" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="91.5" y="301.5" width="207" height="117" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="301.5" y="1.5" width="117" height="87" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="301.5" y="91.5" width="117" height="207" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="301.5" y="301.5" width="117" height="117" fill="none" stroke="#294253" stroke-width="3.4"/>
+<rect x="93" y="93" width="204" height="204" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<rect x="93" y="93" width="204" height="204" fill="none" stroke="#007B70" stroke-width="6"/>
+</g>
+<g id="restored-token-L" transform="translate(45.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">L</text>
+</g>
+<g id="restored-token-A" transform="translate(165.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#12517E" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">A</text>
+</g>
+<g id="restored-token-B" transform="translate(255.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#AE4613" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">B</text>
+</g>
+<g id="restored-token-R" transform="translate(375.0 165.0)">
+<circle cx="0" cy="0" r="21" fill="#465560" stroke="white" stroke-width="2.9"/>
+<text x="0" y="9.45" font-size="27" font-weight="700" text-anchor="middle" fill="white">R</text>
+</g>
+<g id="restored-link-AB">
+<path d="M187 165L233 165" fill="none" stroke="white" stroke-width="8"/>
+<path d="M198.9 165L221.1 165" fill="none" stroke="#007B70" stroke-width="4.8"/>
+<path d="M233 165L220.5 157.25L220.5 172.75Z" fill="#007B70"/>
+<path d="M187 165L199.5 172.75L199.5 157.25Z" fill="#007B70"/>
+</g>
+</g>
+<text x="252" y="42.85" font-size="31" font-weight="700" text-anchor="middle" fill="#192630">Fixed windows (W-MSA)</text>
+<text x="900" y="42.85" font-size="31" font-weight="700" text-anchor="middle" fill="#192630">Shifted windows (SW-MSA)</text>
+<text x="1548" y="42.85" font-size="31" font-weight="700" text-anchor="middle" fill="#192630">Restored token positions</text>
+<text x="252" y="543.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">A cannot attend directly to B.</text>
+<text x="900" y="543.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">The mask blocks the L–R link before softmax.</text>
+<text x="1548" y="543.45" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">A can now attend directly to B.</text>
+<g id="forward-roll" transform="translate(576 284)">
+<path d="M-90 0L74.6 0" fill="none" stroke="#294253" stroke-width="3.8"/>
+<path d="M90 0L74 -8L74 8Z" fill="#294253"/>
+<text x="0" y="-59.55" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">Cyclic shift</text>
+<text x="0" y="-24.55" font-size="27" font-weight="400" text-anchor="middle" fill="#192630">3 left, 3 up</text>
+<text x="0" y="46.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Batch four</text>
+<text x="0" y="78.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">7 × 7 windows</text>
+</g>
+<g id="reverse-roll" transform="translate(1224 284)">
+<path d="M-90 0L74.6 0" fill="none" stroke="#294253" stroke-width="3.8"/>
+<path d="M90 0L74 -8L74 8Z" fill="#294253"/>
+<text x="0" y="-59.55" font-size="27" font-weight="700" text-anchor="middle" fill="#192630">Undo shift</text>
+<text x="0" y="-24.9" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">3 right, 3 down</text>
+<text x="0" y="46.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">Realign the</text>
+<text x="0" y="78.1" font-size="26" font-weight="400" text-anchor="middle" fill="#192630">outputs</text>
+</g>
+</g>
+</g>
+</svg>

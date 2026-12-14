@@ -117,6 +117,20 @@ async function run(){
       }
       const typography={mainFonts:Object.fromEntries(fonts),specialFonts:Object.fromEntries(exceptions),
         textFills:Object.fromEntries(fills),largeRectStrokes:Object.fromEntries(borders),reviewMixedFonts:fonts.size>1};
+      // Locate untagged columns for review. Ticks and actual tensors can
+      // legitimately align, so never infer which SVG elements to suppress.
+      const columns=[];
+      for(let i=0;i<labels.length;i++){
+        const text=labels[i].textContent.trim(),b=rects[i];
+        if(!/^[+−-]?(?:\d*\.\d+%?|\d+%)$/.test(text))continue;
+        const x=(b.left+b.width/2-r.left)/r.width,y=(b.top+b.height/2-r.top)/r.height;
+        let group=columns.find(c=>Math.abs(c.x-x)<.009);
+        if(!group){group={x,positions:[]};columns.push(group)}
+        if(!group.positions.some(a=>Math.abs(a-y)<.006))group.positions.push(y);
+      }
+      const reviewScoreColumns=columns.filter(c=>c.positions.length>=3).map(c=>({
+        xPercent:+(100*c.x).toFixed(1),rows:c.positions.length
+      }));
       const tol=r.width/1400;
       for(let i=0;i<labels.length;i++){
         const e=labels[i],b=rects[i],m=e.getScreenCTM();
@@ -157,7 +171,7 @@ async function run(){
             note:'Verify this outgoing edge. A peer action needs its own branch from the decision, not from a terminal label.'});
         }
       }
-      return {previewPx:[px,H],printWidthMm:mm,numberOfTexts:labels.length,groups:svg.querySelectorAll('g').length,checkActionExits,typography,
+      return {previewPx:[px,H],printWidthMm:mm,numberOfTexts:labels.length,groups:svg.querySelectorAll('g').length,checkActionExits,typography,reviewScoreColumns,
         minimumBaseFontPt:points.length?+Math.min(...points).toFixed(2):null,underPt:threshold,smallText:small,
         offCanvasText:oob,possibleTextOverlaps:needReview,duplicateIds:[...dup],missingIds:[...refs].filter(s=>!ids.has(s)),
         embeddedImages:svg.querySelectorAll('image').length};
@@ -168,24 +182,27 @@ async function run(){
     const rendered=printSize(png,+mm);
     fs.writeFileSync(stem+'.png',rendered.data);
     report.pngPpi=rendered.ppi;
-    // The author marks optional equations. Preserve spacing and the normal proof.
-    // An identifier, a dimension or a threshold alone is not an equation.
-    const count=await page.evaluate(()=>{
-      const tags=[...document.querySelectorAll('body > svg [data-role="formula"]')]
-        .filter(e=>!e.closest('defs,marker,clipPath,symbol,mask') &&
-          !e.parentElement.closest('[data-role="formula"]'));
-      for(const node of tags)node.style.setProperty('opacity','0','important');
-      return tags.length;
-    });
-    report.formulaGroups=count;
-    report.flowPreview=null;
-    if(count){
-      const proof=await page.locator('body > svg').screenshot({animations:'disabled',omitBackground:false});
-      if(!proof.equals(png)){
-        fs.writeFileSync(stem+'.flow.png',printSize(proof,+mm).data);
-        report.flowPreview=file.name+'.flow.png';
-      }
+    // Independent masks. Only explicit layers are hidden in the browser copy.
+    const quantitative=['formula','score','table','calculation'];
+    report.reviewLayers=await page.evaluate(roles=>Object.fromEntries(roles.map(role=>{
+      const selector='[data-role="'+role+'"]';
+      const tags=[...document.querySelectorAll('body > svg '+selector)]
+        .filter(e=>!e.closest('defs,marker,clipPath,symbol,mask') && !e.parentElement.closest(selector));
+      return [role,tags.length];
+    })),[...quantitative,'context']);
+    report.formulaGroups=report.reviewLayers.formula;
+    async function proof(roles,suffix){
+      if(!roles.some(role=>report.reviewLayers[role]))return null;
+      // Screenshots apply style only for the duration of this exposure.
+      const style=roles.map(role=>'body > svg [data-role="'+role+'"]:not(:is(defs,marker,clipPath,symbol,mask) *)')
+        .join(',')+'{opacity:0!important}';
+      const image=await page.locator('body > svg').screenshot({animations:'disabled',omitBackground:false,style});
+      if(image.equals(png))return null;
+      fs.writeFileSync(stem+suffix,printSize(image,+mm).data);
+      return file.name+suffix;
     }
+    report.detailPreview=await proof(['context'],'.detail.png');
+    report.flowPreview=await proof(quantitative,'.flow.png');
     fs.writeFileSync(stem+'.qa.json',JSON.stringify(report,null,2));
     console.log(JSON.stringify(report));
     if(report.offCanvasText.length||report.duplicateIds.length||report.missingIds.length)process.exitCode=1;

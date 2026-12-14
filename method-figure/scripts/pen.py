@@ -118,10 +118,16 @@ class Fig:
         return ' id="' + key + '"'
 
     @contextmanager
-    def group(self, name, *, formula=False):
-        """Flag only optional notation for the separate reading preview."""
-        role = ' data-role="formula"' if formula else ""
-        self.nodes.append("<g" + self._id(name) + role + ">")
+    def group(self, name, *, formula=False, role=None):
+        """Mark separate layers for the mechanism or quantitative review pass."""
+        if formula and role:
+            raise ValueError("Choose one review role per group")
+        if formula:
+            role = "formula"
+        if role not in (None, "formula", "score", "table", "calculation", "context"):
+            raise ValueError("Unknown review role")
+        attr = f' data-role="{role}"' if role else ""
+        self.nodes.append("<g" + self._id(name) + attr + ">")
         try:
             yield self
         finally:

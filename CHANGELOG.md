@@ -1,5 +1,12 @@
 # 更新记录
 
+## 3.5.0 · 2026-12-14
+
+- 从真实改稿重写[十条原则](method-figure/references/principles.md)。先画关键操作，再接回方法主线。去掉用筛选表、逐行读分和算式链解释机制的建议。将旧版参考图移出安装包。
+- [重画企鹅检测](demo/nms-flow/selection.svg)，让读者从框的交集、消失、换序和输出追踪同一只企鹅。绘图入门代码改为视线越过山脊的实例。
+- [SVG 预检](method-figure/references/svg-check.md)分别隐藏输入输出场景、辅助算式和定量层，并提示检查对齐的小数列。新增独立的遮挡测试，示例无需放公式。
+- [五组方法图](demo/ablation/comparison.md)保留既有 CCF-A Skills 图，更新 FigMaster 一侧的英文图和可编辑 SVG。公开输入、首轮提示与定点修改，历史图和原始提示可回查。
+
 ## 3.4.0 · 2026-12-14
 
 - [示例库](docs/GALLERY.md)新增 Swin-T 的主线与局部展开、MAE 的折返流程和 MoCo 的局部对照。NMS 用同一组候选示范衬线体排版。四图均附可编辑 SVG。

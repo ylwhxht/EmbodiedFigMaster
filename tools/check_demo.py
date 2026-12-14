@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageChops
 
@@ -22,28 +23,84 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
+def check_detections(src):
+    """Recompute suppression from the boxes in the actual drawing and the caption's scores."""
+    root = ET.parse(src)
+    scores = {"A": .95, "B": .90, "D": .80, "C": .65}
+    boxes = {}
+    for key in scores:
+        item = root.find(f".//*[@id='input-{key}']/{{*}}rect")
+        x, y, w, h = (float(item.get(a)) for a in ("x", "y", "width", "height"))
+        boxes[key] = (x, y, x+w, y+h, w*h)
+
+    def overlap(a, b):
+        u, v = boxes[a], boxes[b]
+        area = max(0, min(u[2], v[2]) - max(u[0], v[0])) * max(0, min(u[3], v[3]) - max(u[1], v[1]))
+        return area / (u[4] + v[4] - area)
+
+    require([round(overlap("A", k), 2) for k in "BDC"] == [.60, .80, 0], "Check hatched overlaps")
+    for mode in ("hard", "soft"):
+        queue, ordered = dict(scores), []
+        while queue:
+            best = max(queue, key=queue.get)
+            ordered.append((best, round(queue.pop(best), 2)))
+            for key in list(queue):
+                iou = overlap(best, key)
+                if iou > .50:
+                    queue[key] *= 1 - iou if mode == "soft" else 0
+                if queue[key] < .20:
+                    del queue[key]
+        expected = [("A", .95), ("C", .65)] + ([("B", .36)] if mode == "soft" else [])
+        require(ordered == expected, f"Check selection order {ordered}")
+        retained = {k for k in scores if root.find(f".//*[@id='{mode}-output-{k}']") is not None}
+        require(retained == set(dict(ordered)), f"Recheck visible output boxes in {mode}")
+
+
 def check_flow_preview(node):
-    """Only the auxiliary equation may disappear. Check the original stays intact."""
+    """Test both masks against synthetic geometry, independent of the published art."""
+    src = OUT / "review-probe.svg"
+    src.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 170" font-size="24">'
+        '<rect width="940" height="170" fill="white"/>'
+        '<g data-role="context"><circle cx="75" cy="85" r="50"/></g>'
+        '<path d="M165 85H265" stroke="black" stroke-width="12"/>'
+        '<g data-role="score"><text x="320" y="40">0.90</text><text x="320" y="90">0.36</text>'
+        '<text x="320" y="140">0.16</text></g>'
+        '<rect data-role="table" x="470" y="10" width="80" height="120"/>'
+        '<g data-role="formula"><text x="620" y="80">s + t</text></g>'
+        '<text data-role="calculation" x="776" y="80">1 + 2</text></svg>', encoding="utf-8")
+    before = src.read_bytes()
+    run(node, SCRIPTS / "svg-check.cjs", src, OUT / "check", "178", "7", "940")
+    report = json.loads((OUT / "check/review-probe.qa.json").read_text(encoding="utf-8"))
+    require(src.read_bytes() == before and report["formulaGroups"] == 1, "Changed SVG or formula count")
+    require(report["reviewScoreColumns"][0]["rows"] == 3, "Missed a column of scores")
+    for suffix, expected in [("png", (1, 1, 1, 1, 1, 1)), ("detail.png", (0, 1, 1, 1, 1, 1)),
+                             ("flow.png", (1, 1, 0, 0, 0, 0))]:
+        with Image.open(OUT / "check" / ("review-probe." + suffix)) as im:
+            require(im.size == (940, 170), "Unexpected reflow")
+            areas = ((0, 150), (150, 300), (300, 450), (450, 600), (600, 750), (750, 940))
+            seen = tuple(im.convert("L").crop((a, 0, b, 170)).getextrema()[0] < 125 for a, b in areas)
+            require(seen == expected, f"Wrong hidden layers for {suffix}: {seen}")
+
     src = ROOT / "demo/nms-flow/selection.svg"
+    check_detections(src)
     before = src.read_bytes()
     run(node, SCRIPTS / "svg-check.cjs", src, OUT / "check", "178", "7", "1800")
     require(before == src.read_bytes(), "Preview changed the SVG")
     info = json.loads((OUT / "check/selection.qa.json").read_text(encoding="utf-8"))
-    require(set(info["typography"]["mainFonts"]) == {"Times New Roman"}
-            and info["typography"]["specialFonts"] == {"formula: Times New Roman": 1},
-            "Expected a separate entry for the NMS score rule")
-    require(info["formulaGroups"] == 1 and info["flowPreview"] == "selection.flow.png",
-            "Missing separate preview with formula hidden")
+    require(set(info["typography"]["mainFonts"]) == {"Times New Roman"}, "NMS typeface changed")
+    require(info["detailPreview"] == "selection.detail.png" and info["flowPreview"] is None
+            and not info["reviewScoreColumns"], "Recheck the suppression mechanism")
     with Image.open(OUT / "check/selection.png") as original, Image.open(
-        OUT / "check/selection.flow.png"
+        OUT / "check/selection.detail.png"
     ) as masked:
-        require(original.size == masked.size == (1800, 862), "Layout changed")
-        region = ImageChops.difference(original.convert("RGB"), masked.convert("RGB")).getbbox()
-        require(region and region[0] >= 990 and region[1] >= 400
-                and region[2] <= 1300 and region[3] <= 468,
-                f"Changes outside the score rule: {region}")
-        require(masked.convert("RGB").crop(region).getextrema() == ((255, 255),) * 3,
-                "The equation is still visible")
+        require(original.size == masked.size, "Layout changed")
+        delta = ImageChops.difference(original.convert("RGB"), masked.convert("RGB"))
+        w, h = original.size
+        require(not delta.crop((int(w * .31), 0, int(w * .72), h)).getbbox(),
+                "The context mask removed part of the mechanism")
+        for region in [(0, 0, w//4, h//2), (w*3//4, 0, w, h//2), (w*3//4, h//2, w, h)]:
+            require(delta.crop(region).getbbox(), "Expected a hidden input or result")
 
 
 def check_type_roles(node):
@@ -90,6 +147,13 @@ def main():
     )
     check_flow_preview(node)
     check_type_roles(node)
+    for key in ("nerf", "swin", "moco", "rag", "mae"):
+        svg = ROOT / "demo/ablation" / key / "figmaster-3.5.svg"
+        run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check" / key, "178", "7", "1800")
+        report = json.loads((OUT / "check" / key / "figmaster-3.5.qa.json").read_text(encoding="utf-8"))
+        require(not report["typography"]["reviewMixedFonts"], f"Review main typefaces for {key}")
+        require(not report["reviewScoreColumns"] and not report["reviewLayers"]["table"],
+                f"Review numerical annotations for {key}")
     layouts = {ROOT / "demo/layouts/swin-pipeline.svg": "Arial",
                ROOT / "demo/layouts/mae-path.svg": "Arial",
                ROOT / "demo/layouts/moco-pair.svg": "Comic Sans MS"}

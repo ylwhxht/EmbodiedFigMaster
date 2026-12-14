@@ -1,7 +1,7 @@
 {
   "name": "method-figure",
-  "version": "3.4.0",
-  "description": "Draw editable method figures with ten principles distilled from fourteen rounds of paper figure revisions.",
+  "version": "3.5.0",
+  "description": "Draw editable paper figures that show how a method changes a concrete example at the point of intervention.",
   "author": {
     "name": "Method Figure contributors"
   },
@@ -22,6 +22,6 @@
     "capabilities": [
       "skills"
     ],
-    "defaultPrompt": "Use $method-figure to draw an editable English method diagram. Choose a layout that fits the method. Use one typeface, mostly black labels and an illustrated example that works with equations hidden."
+    "defaultPrompt": "Use $method-figure to draw an editable English method figure. Show the change on the object itself, explain the cause in a short label and trace the result without relying on tables or equations."
   }
 }
