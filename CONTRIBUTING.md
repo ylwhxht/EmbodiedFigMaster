@@ -21,7 +21,7 @@ npx playwright install chromium
 python tools/check_demo.py
 ```
 
-最后一条命令在 `build/nerf` 不存在时生成示例，核对投影、合成颜色和位图来源，再渲染两幅图并在浏览器中测试修改、另存、撤销、重开。若要验证建模源变更，先把旧的 `build/nerf` 移到工作区外，或在空白副本中复测。检查器会使用本机已安装的浏览器，编辑器自动化默认使用 Playwright Chromium，也可设置 `CHROME_PATH`。修改图形规则后另做一次[独立评测](evaluation/README.md)。
+最后一条命令在 `build/nerf` 不存在时生成示例，核对投影、合成颜色和位图来源。它还渲染各示例，检查遮式预览是否只隐藏了指定算式，以及浏览器中的修改、另存、撤销和重开。若要验证建模源变更，可在空白副本中复测。检查器会使用本机已安装的浏览器，编辑器自动化默认使用 Playwright Chromium，也可设置 `CHROME_PATH`。修改绘图规则后另做一次[独立评测](evaluation/README.md)。
 
 ## 生成发布包
 

@@ -12,6 +12,24 @@ from pen import Fig
 
 
 class DrawingTest(unittest.TestCase):
+    def test_optional_math_keeps_context_and_identifiers_visible(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "labels.svg"
+            f = Fig()
+            with f.group("action"):
+                f.t(240, 80, "Select the closest point", name="verb")
+                f.eq(240, 130, "p_{1}", name="point")
+                with f.group("distance", formula=True):
+                    f.eq(240, 180, "d = ‖p_{1} − q‖", name="expression")
+                f.arrow([(150, 240), (330, 240)], name="next")
+            f.save(out)
+            tree = ET.parse(out)
+            hidden = tree.findall(".//*[@data-role='formula']")
+            self.assertEqual([e.get("id") for e in hidden], ["distance"])
+            self.assertEqual([e.get("id") for e in hidden[0]], ["expression"])
+            self.assertEqual([e.get("id") for e in tree.find(".//*[@id='action']")],
+                             ["verb", "point", "distance", "next"])
+
     def test_layers_are_editable_and_lossless(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "figure.svg"

@@ -4,6 +4,26 @@
 
 [五组论文方法图 · 仅提供方法文字](../demo/text-only/README.md)
 
+## 同样是热气球，为什么得分更高的那个是负例？
+
+![沿星形标记找回原图，再追踪队列里保留和替换的键](../method-figure/references/plates/moco-flow.png)
+
+沿着红气球上的星形标记，可以找到同一张图的裁剪和灰度视图。另一只气球的示意分数更高，但来自另一张图。队列里存的是特征向量，缩略图用来标识来源。图中取四个旧键和一个新键，展示先比较再更新的顺序。分数为构造示例。技术依据见 [MoCo 第 3 节和算法 1](https://arxiv.org/pdf/1911.05722#page=3)。
+
+[可编辑 SVG](../demo/moco-flow/overview.svg) · [此前使用同一组插画的算式版](../demo/ablation/moco/figmaster.png)
+
+## 两段话如何共同支持一个答案？
+
+![第一段给出颜色，第二段给出车型，整句与逐词两种打分共用相同的输入](../method-figure/references/plates/rag-flow.png)
+
+第一段只说明颜色，第二段只说明车的种类。以 “red car” 为候选，整句打分时两段各有一个弱项。逐词混合时，“red” 主要得到 A 的支持，“car” 主要得到 B 的支持。两段都参与每个位置的打分。图中概率仅演示计算顺序。参见 [RAG 第 2 节](https://arxiv.org/pdf/2005.11401#page=3) 和[可编辑 SVG](../demo/rag-flow/evidence.svg)。
+
+## 降分之后，第二只企鹅还能被检测到吗？
+
+![硬抑制会删除 B，线性软抑制下 B 仍能进入输出](../method-figure/references/plates/nms-flow.png)
+
+在这组构造数据中，A 入选后，B 的分数从 0.90 降到 0.36，依然高于 0.20 的保留线。它排到 C 之后，仍然进入最终输出。D 降到 0.16 后被剔除。[可编辑 SVG](../demo/nms-flow/selection.svg) 将降分公式单独分组，可用[预检工具](../method-figure/references/svg-check.md)导出隐藏公式的预览。
+
 ## 带图片输入的流程示例 · 75% 遮挡，编码器看到了哪几块？
 
 ![MAE 的可见输入与遮挡目标](../demo/mae/figmaster.png)

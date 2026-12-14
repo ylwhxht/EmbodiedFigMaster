@@ -1,5 +1,11 @@
 # 更新记录
 
+## 3.3.0 · 2026-12-14
+
+- 方法图先用动作短句和同一个实例讲清输入、变化和后果，再决定是否保留辅助公式。图内默认英文，可按需指定其他语言。
+- 用[两次增强和队列变化](demo/moco-flow/overview.svg)、[同一答案的两条证据](demo/rag-flow/evidence.svg)和[重叠检测框的不同去向](demo/nms-flow/selection.svg)示范三种画法，均带可编辑 SVG。已有五组历史对照保持原样。
+- [SVG 预检工具](method-figure/references/svg-check.md)可将显式标记的辅助公式临时隐藏，另存流程预览，供读者检查。
+
 ## 3.2.0 · 2026-12-14
 
 仓库改名为 FigMaster-Skill。技能目录与调用名保留 `method-figure`，历史标签和 v3.1.0 附件保持原样。

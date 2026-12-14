@@ -49,6 +49,9 @@ demo/mae/input.png
 demo/mae/naive.png
 demo/mae/README.md
 demo/mae/trace.json
+demo/moco-flow/overview.svg
+demo/nms-flow/selection.svg
+demo/rag-flow/evidence.svg
 demo/nerf/build.py
 demo/nerf/engine.cjs
 demo/nerf/README.md
@@ -92,8 +95,11 @@ method-figure/references/composition.md
 method-figure/references/examples.md
 method-figure/references/fresh.md
 method-figure/references/pen.md
+method-figure/references/plates/moco-flow.png
 method-figure/references/plates/moco.png
 method-figure/references/plates/nerf.png
+method-figure/references/plates/nms-flow.png
+method-figure/references/plates/rag-flow.png
 method-figure/references/plates/rag.png
 method-figure/references/plates/rag2.png
 method-figure/references/plates/swin.png

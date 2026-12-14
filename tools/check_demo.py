@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build"
@@ -20,6 +20,27 @@ def run(*args):
 def require(ok, detail):
     if not ok:
         raise ValueError(detail)
+
+
+def check_flow_preview(node):
+    """Only the auxiliary equation may disappear. Check the original stays intact."""
+    src = ROOT / "demo/nms-flow/selection.svg"
+    before = src.read_bytes()
+    run(node, SCRIPTS / "svg-check.cjs", src, OUT / "check", "178", "7", "1800")
+    require(before == src.read_bytes(), "Preview changed the SVG")
+    info = json.loads((OUT / "check/selection.qa.json").read_text(encoding="utf-8"))
+    require(info["formulaGroups"] == 1 and info["flowPreview"] == "selection.flow.png",
+            "Missing separate preview with formula hidden")
+    with Image.open(OUT / "check/selection.png") as original, Image.open(
+        OUT / "check/selection.flow.png"
+    ) as masked:
+        require(original.size == masked.size == (1800, 862), "Layout changed")
+        region = ImageChops.difference(original.convert("RGB"), masked.convert("RGB")).getbbox()
+        require(region and region[0] >= 990 and region[1] >= 400
+                and region[2] <= 1300 and region[3] <= 468,
+                f"Changes outside the score rule: {region}")
+        require(masked.convert("RGB").crop(region).getextrema() == ((255, 255),) * 3,
+                "The equation is still visible")
 
 
 def main():
@@ -44,9 +65,13 @@ def main():
     require(
         (record["imagePlacements"], record["uniqueRasterAssets"]) == (6, 4), "Image count changed"
     )
-    for svg in [data / "final.svg", ROOT / "demo/decoder-mask/decoder-mask.svg"]:
+    check_flow_preview(node)
+    for svg in [data / "final.svg", ROOT / "demo/decoder-mask/decoder-mask.svg",
+                ROOT / "demo/moco-flow/overview.svg", ROOT / "demo/rag-flow/evidence.svg"]:
         run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check", "178", "7", "1800")
         png = OUT / "check" / (svg.stem + ".png")
+        qa = json.loads(png.with_suffix(".qa.json").read_text(encoding="utf-8"))
+        require(qa["flowPreview"] is None, "Unexpected formula preview for unmarked SVG")
         with Image.open(png) as im:
             width = im.width * 25.4 / im.info["dpi"][0]
             require(abs(width - 178) < 0.05, f"Unexpected print width {width}")

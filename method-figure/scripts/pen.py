@@ -93,8 +93,10 @@ class Fig:
         return ' id="' + key + '"'
 
     @contextmanager
-    def group(self, name):
-        self.nodes.append("<g" + self._id(name) + ">")
+    def group(self, name, *, formula=False):
+        """Flag only optional notation for the separate reading preview."""
+        role = ' data-role="formula"' if formula else ""
+        self.nodes.append("<g" + self._id(name) + role + ">")
         try:
             yield self
         finally:

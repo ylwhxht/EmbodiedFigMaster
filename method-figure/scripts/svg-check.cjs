@@ -144,6 +144,24 @@ async function run(){
     const rendered=printSize(png,+mm);
     fs.writeFileSync(stem+'.png',rendered.data);
     report.pngPpi=rendered.ppi;
+    // The author marks optional equations. Preserve spacing and the normal proof.
+    // An identifier, a dimension or a threshold alone is not an equation.
+    const count=await page.evaluate(()=>{
+      const tags=[...document.querySelectorAll('body > svg [data-role="formula"]')]
+        .filter(e=>!e.closest('defs,marker,clipPath,symbol,mask') &&
+          !e.parentElement.closest('[data-role="formula"]'));
+      for(const node of tags)node.style.setProperty('opacity','0','important');
+      return tags.length;
+    });
+    report.formulaGroups=count;
+    report.flowPreview=null;
+    if(count){
+      const proof=await page.locator('body > svg').screenshot({animations:'disabled',omitBackground:false});
+      if(!proof.equals(png)){
+        fs.writeFileSync(stem+'.flow.png',printSize(proof,+mm).data);
+        report.flowPreview=file.name+'.flow.png';
+      }
+    }
     fs.writeFileSync(stem+'.qa.json',JSON.stringify(report,null,2));
     console.log(JSON.stringify(report));
     if(report.offCanvasText.length||report.duplicateIds.length||report.missingIds.length)process.exitCode=1;
