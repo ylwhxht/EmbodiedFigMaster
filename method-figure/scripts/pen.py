@@ -25,7 +25,26 @@ SAND = "#fff0d9"
 PINK = "#ffebe8"
 FOG = "#f5f6f8"
 GRAY = "#d1d9e4"
-PEN = os.getenv("PEN_FAMILY", "Comic Sans MS") + ", Comic Sans, Chalkboard SE, Comic Neue, cursive"
+EDGE = "#9daeba"
+# The first entry is the family written into the SVG. Metrics use the same
+# installed face, or a compatible fallback when the primary face is missing.
+_FACES = {
+    "Arial": ("Liberation Sans, sans-serif", ("arial.ttf", "arialbd.ttf"), "LiberationSans"),
+    "Times New Roman": ("Liberation Serif, serif", ("times.ttf", "timesbd.ttf"), "LiberationSerif"),
+    "Comic Sans MS": ("Comic Sans, Chalkboard SE, Comic Neue, cursive", ("comic.ttf", "comicbd.ttf"), "ComicNeue"),
+    "Consolas": ("Liberation Mono, monospace", ("consola.ttf", "consolab.ttf"), "LiberationMono"),
+}
+_PRIMARY = os.getenv("PEN_FAMILY") or "Arial"
+
+
+def _family(name):
+    if not name or not name.strip():
+        raise ValueError("Choose a nonempty font family")
+    fallback = _FACES[name][0] if name in _FACES else "sans-serif"
+    return name + ", " + fallback
+
+
+PEN = _family(_PRIMARY)
 MATH = os.getenv("PEN_MATH_FAMILY", "Cambria Math") + ", Cambria, Times New Roman, serif"
 ASSETS = (
     Path(os.environ["METHOD_FIGURE_ASSETS"]) if os.environ.get("METHOD_FIGURE_ASSETS") else None
@@ -37,16 +56,20 @@ def fmt(n):
     return ("%.3f" % n).rstrip("0").rstrip(".")
 
 
-@lru_cache(maxsize=96)
-def _font(size, bold, math):
+@lru_cache(maxsize=128)
+def _font(size, bold, math, family):
     if not ImageFont:
         return None
-    name = "cambria.ttc" if math else ("comicbd.ttf" if bold else "comic.ttf")
-    names = [
-        os.getenv("PEN_MATH" if math else "PEN_BOLD" if bold else "PEN_REGULAR"),
-        "C:/Windows/Fonts/" + name,
-        name,
-    ]
+    names = []
+    if math:
+        names.extend([os.getenv("PEN_MATH"), "cambria.ttc", "Cambria Math.ttf", "Cambria.ttc"])
+    else:
+        if family == _PRIMARY:
+            names.append(os.getenv("PEN_BOLD" if bold else "PEN_REGULAR"))
+        if family in _FACES:
+            _, files, substitute = _FACES[family]
+            names.extend([files[int(bool(bold))], family + (" Bold" if bold else "") + ".ttf",
+                          substitute + ("-Bold.ttf" if bold else "-Regular.ttf")])
     for n in names:
         if not n:
             continue
@@ -56,8 +79,8 @@ def _font(size, bold, math):
             pass
 
 
-def width(s, size=29, bold=False, eq=False):
-    f = _font(round(size * 4), bold, eq)
+def width(s, size=29, bold=False, eq=False, *, font=None):
+    f = _font(round(size * 4), bold, eq, font or _PRIMARY)
     return (
         f.getlength(str(s)) / 4 if f else sum((1 if ord(c) > 255 else 0.63) for c in str(s)) * size
     )
@@ -68,13 +91,15 @@ def _points(ps):
 
 
 class Fig:
-    def __init__(self, w=1800, h=820, title="", mm=178):
+    def __init__(self, w=1800, h=820, title="", mm=178, *, font=None):
         if not all(math.isfinite(n) and n > 0 for n in (w, h, mm)):
             raise ValueError("Canvas and print dimensions must be positive and finite")
         self.w = w
         self.h = h
         self.mm = mm
         self.title = title
+        self.font = _PRIMARY if font is None else font.strip()
+        self.family = _family(self.font)
         self.nodes = []
         self.defs = []
         self.ids = set()
@@ -105,9 +130,13 @@ class Fig:
     def raw(self, s):
         self.nodes.append(s)
 
-    def t(self, x, y, s, z=29, c=K, b=False, a="m", limit=None, eq=False, name=None, rot=0):
+    def t(self, x, y, s, z=29, c=K, b=False, a="m", limit=None, eq=False, name=None, rot=0, *, role=None):
         """Text centered vertically at y. Anchor l,m,r. TeX-like _{...} and ^{...} in eq mode."""
         s = str(s)
+        if role not in (None, "prompt", "code") or (role and eq):
+            raise ValueError("Only a literal prompt or code may override the text face")
+        face = "Consolas" if role else self.font
+        kind = ' data-role="math"' if eq else (f' data-role="{role}"' if role else "")
         parts = re.split(r"([_^]\{[^{}]*\})", s) if eq else [s]
 
         def sub(p):
@@ -116,7 +145,7 @@ class Fig:
         def body(p):
             return p[2:-1] if sub(p) else p
 
-        actual = sum(width(body(p), z * (0.74 if sub(p) else 1), b, eq) for p in parts)
+        actual = sum(width(body(p), z * (0.74 if sub(p) else 1), b, eq, font=face) for p in parts)
         if limit and actual > limit:
             z *= limit / actual
         if z * self.mm * 72 / (25.4 * self.w) < 6.55:
@@ -130,15 +159,15 @@ class Fig:
                 content += f'<tspan dy="{fmt(dy)}" font-size="{fmt(z * 0.74)}">{esc(body(p))}</tspan><tspan dy="{fmt(-dy)}">&#8203;</tspan>'
             else:
                 content += esc(p)
-        fam = MATH if eq else PEN
+        fam = MATH if eq else (_family(face) if role else self.family)
         self.raw(
-            f'<text{self._id(name)} x="{x}" y="{fmt(y + z * (0.31 if eq else 0.325))}" font-family="{esc(fam)}" font-size="{fmt(z)}" font-weight="{700 if b else 400}" fill="{c}" text-anchor="{anchor}"{trans}>{content}</text>'
+            f'<text{self._id(name)}{kind} x="{x}" y="{fmt(y + z * (0.31 if eq else 0.325))}" font-family="{esc(fam)}" font-size="{fmt(z)}" font-weight="{700 if b else 400}" fill="{c}" text-anchor="{anchor}"{trans}>{content}</text>'
         )
 
     def eq(self, x, y, s, z=34, c=K, a="m", limit=None, name=None):
         self.t(x, y, s, z, c, False, a, limit, True, name)
 
-    def rect(self, x, y, w, h, fill=W, stroke=K, r=12, lw=2.5, dash="", name=None):
+    def rect(self, x, y, w, h, fill=W, stroke=EDGE, r=8, lw=2, dash="", name=None):
         ds = f' stroke-dasharray="{dash}"' if dash else ""
         self.raw(
             f'<rect{self._id(name)} x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill or "none"}" stroke="{stroke or "none"}" stroke-width="{lw}"{ds}/>'
@@ -172,19 +201,19 @@ class Fig:
             self.line(ps, c, lw, dash)
             self.line([tips[0], ps[-1], tips[1]], c, lw)
 
-    def card(self, x, y, w, h, stroke=K, fill=W, r=16, shadow=True, lw=3, name="callout"):
+    def card(self, x, y, w, h, stroke=EDGE, fill=FOG, r=12, shadow=False, lw=2, name="callout"):
         with self.group(name):
             if shadow:
                 self.rect(x + 6, y + 7, w, h, "#e4e5e9", None, r)
                 self.rect(x + 3, y + 4, w, h, "#d3d6db", None, r)
             self.rect(x, y, w, h, fill, stroke, r, lw)
 
-    def tab(self, x, y, s, c=B, bg=ICE, z=30, w=None, h=None, name="tab"):
+    def tab(self, x, y, s, c=K, bg=W, z=30, w=None, h=None, name="tab", *, stroke=EDGE):
         """A centered, outlined tab. Align y with the upper edge of its parent frame."""
         h = h or z * 1.55
-        w = w or width(s, z, True) + 38
+        w = w or width(s, z, True, font=self.font) + 38
         with self.group(name):
-            self.rect(x - w / 2, y - h / 2, w, h, bg, c, 11, 3)
+            self.rect(x - w / 2, y - h / 2, w, h, bg, stroke, 9, 2)
             self.t(x, y, s, z, c, True, limit=w - 15)
 
     def badge(self, x, y, s, c=B, r=21):

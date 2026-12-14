@@ -43,6 +43,9 @@ demo/ablation/swin/figmaster.svg
 demo/ablation/swin/figmaster.txt
 demo/ablation/swin/method.txt
 demo/decoder-mask/decoder-mask.svg
+demo/layouts/mae-path.svg
+demo/layouts/moco-pair.svg
+demo/layouts/swin-pipeline.svg
 demo/mae/figmaster.png
 demo/mae/figmaster.svg
 demo/mae/input.png
@@ -95,13 +98,16 @@ method-figure/references/composition.md
 method-figure/references/examples.md
 method-figure/references/fresh.md
 method-figure/references/pen.md
+method-figure/references/plates/mae-path.png
 method-figure/references/plates/moco-flow.png
+method-figure/references/plates/moco-pair.png
 method-figure/references/plates/moco.png
 method-figure/references/plates/nerf.png
 method-figure/references/plates/nms-flow.png
 method-figure/references/plates/rag-flow.png
 method-figure/references/plates/rag.png
 method-figure/references/plates/rag2.png
+method-figure/references/plates/swin-pipeline.png
 method-figure/references/plates/swin.png
 method-figure/references/principles.md
 method-figure/references/review.md

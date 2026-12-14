@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 862" width="1800" height="862" font-family="Segoe UI,Arial,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 862" width="1800" height="862" font-family="Times New Roman, Liberation Serif, serif" stroke-linejoin="round" stroke-linecap="round">
 <title>Hard and linear Soft-NMS for overlapping penguin detections</title>
 <desc>Constructed example. For each class, select the current highest score and add that box to the output. Compare remaining candidates to that box using IoU, the intersection area divided by the union area. Hard NMS deletes high-overlap boxes. Linear Soft-NMS rescales their scores. Filter at 0.20 and sort again. A and C are selected in both methods, while B is also selected in the soft variant.</desc>
 <defs>
-<marker id="tip" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M.7 .7L5.5 3 .7 5.3" fill="none" stroke="#405569" stroke-width="1.05"/></marker>
+<marker id="tip" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M.7 .7L5.5 3 .7 5.3" fill="none" stroke="#404c56" stroke-width="1.05"/></marker>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bad9e9"/><stop offset="1" stop-color="#f5fcff"/></linearGradient>
 <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#8ebacc"/><stop offset="1" stop-color="#c9e2ec"/></linearGradient>
 <linearGradient id="feathers" x2="1" y2=".25"><stop stop-color="#162337"/><stop offset=".6" stop-color="#344c62"/><stop offset="1" stop-color="#152637"/></linearGradient>
@@ -43,202 +43,202 @@
 </defs>
 <rect x="0" y="0" width="1800" height="862" fill="#fff" />
 <g id="input" >
-<text x="22" y="44" font-size="36" font-weight="650" fill="#142235" text-anchor="start" >After the detection head</text>
-<text x="22" y="84" font-size="28" font-weight="400" fill="#405569" text-anchor="start" >One class (penguins) · illustrative scores</text>
+<text x="22" y="44" font-size="36" font-weight="700" fill="#181b1e" text-anchor="start" >After the detection head</text>
+<text x="22" y="84" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >One class (penguins), illustrative scores</text>
 <g id="input-picture" transform="translate(22 107) scale(1.2)">
 <use href="#penguins" transform="translate(0 0) scale(1)"/>
 <g id="input-picture-box-A" >
 <rect x="27" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="27" y="35" width="160" height="252" fill="none" stroke="#1553ad" stroke-width="3.4" />
+<rect x="27" y="35" width="160" height="252" fill="none" stroke="#315e7b" stroke-width="3.4" />
 </g>
 <g id="input-picture-box-B" >
 <rect x="67" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="67" y="35" width="160" height="252" fill="none" stroke="#b34606" stroke-width="3.4" />
+<rect x="67" y="35" width="160" height="252" fill="none" stroke="#a55c26" stroke-width="3.4" />
 </g>
 <g id="input-picture-box-D" >
 <rect x="35" y="49" width="144" height="224" fill="none" stroke="white" stroke-width="6" stroke-dasharray="9 6"/>
-<rect x="35" y="49" width="144" height="224" fill="none" stroke="#754583" stroke-width="3.4" stroke-dasharray="9 6"/>
+<rect x="35" y="49" width="144" height="224" fill="none" stroke="#525a64" stroke-width="3.4" stroke-dasharray="9 6"/>
 </g>
 <g id="input-picture-box-C" >
 <rect x="270" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="270" y="35" width="160" height="252" fill="none" stroke="#006b61" stroke-width="3.4" />
+<rect x="270" y="35" width="160" height="252" fill="none" stroke="#4a6a7f" stroke-width="3.4" />
 </g>
 <g id="input-picture-tag-A" >
-<rect x="27" y="3" width="91" height="32" fill="#1553ad" />
+<rect x="27" y="3" width="91" height="32" fill="#315e7b" />
 <text x="72.5" y="28" font-size="23" font-weight="700" fill="#fff" text-anchor="middle" >A 0.95</text>
 </g>
 <g id="input-picture-tag-B" >
-<rect x="136" y="3" width="91" height="32" fill="#b34606" />
+<rect x="136" y="3" width="91" height="32" fill="#a55c26" />
 <text x="181.5" y="28" font-size="23" font-weight="700" fill="#fff" text-anchor="middle" >B 0.90</text>
 </g>
 <g id="input-picture-tag-D" >
-<rect x="88" y="273" width="91" height="32" fill="#754583" />
+<rect x="88" y="273" width="91" height="32" fill="#525a64" />
 <text x="133.5" y="297" font-size="23" font-weight="700" fill="#fff" text-anchor="middle" >D 0.80</text>
 </g>
 <g id="input-picture-tag-C" >
-<rect x="339" y="3" width="91" height="32" fill="#006b61" />
+<rect x="339" y="3" width="91" height="32" fill="#4a6a7f" />
 <text x="384.5" y="28" font-size="23" font-weight="700" fill="#fff" text-anchor="middle" >C 0.65</text>
 </g>
 </g>
-<text x="22" y="537" font-size="34" font-weight="700" fill="#1553ad" text-anchor="start" >Select A first</text>
-<text x="242" y="537" font-size="30" font-weight="400" fill="#405569" text-anchor="start" >(highest score)</text>
-<text x="22" y="577" font-size="28" font-weight="400" fill="#142235" text-anchor="start" >Check each remaining box’s IoU with A.</text>
+<text x="22" y="537" font-size="34" font-weight="700" fill="#181b1e" text-anchor="start" >Select A first</text>
+<text x="242" y="537" font-size="30" font-weight="400" fill="#181b1e" text-anchor="start" >(highest score)</text>
+<text x="22" y="577" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Check each remaining box’s IoU with A.</text>
 <g id="overlap-B" >
-<rect x="60" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#1553ad" stroke-width="2.7"/>
-<rect x="74.8" y="603" width="59.2" height="93.24" fill="#b34606" fill-opacity="0.14" stroke="#b34606" stroke-width="2.7" />
-<rect x="74.8" y="603" width="44.4" height="93.24" fill="#b34606" fill-opacity=".46"/>
-<text x="97" y="738" font-size="30" font-weight="650" fill="#b34606" text-anchor="middle" >B   0.60</text>
+<rect x="60" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#315e7b" stroke-width="2.7"/>
+<rect x="74.8" y="603" width="59.2" height="93.24" fill="#a55c26" fill-opacity="0.14" stroke="#a55c26" stroke-width="2.7" />
+<rect x="74.8" y="603" width="44.4" height="93.24" fill="#a55c26" fill-opacity=".46"/>
+<text x="97" y="738" font-size="30" font-weight="700" fill="#181b1e" text-anchor="middle" >B   0.60</text>
 </g>
 <g id="overlap-D" >
-<rect x="241.88" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#1553ad" stroke-width="2.7"/>
-<rect x="244.84" y="608.18" width="53.28" height="82.88" fill="#754583" fill-opacity="0.14" stroke="#754583" stroke-width="2.7" stroke-dasharray="6 4"/>
-<rect x="244.84" y="608.18" width="53.28" height="82.88" fill="#754583" fill-opacity=".46"/>
-<text x="270" y="738" font-size="30" font-weight="650" fill="#754583" text-anchor="middle" >D   0.80</text>
+<rect x="241.88" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#315e7b" stroke-width="2.7"/>
+<rect x="244.84" y="608.18" width="53.28" height="82.88" fill="#525a64" fill-opacity="0.14" stroke="#525a64" stroke-width="2.7" stroke-dasharray="6 4"/>
+<rect x="244.84" y="608.18" width="53.28" height="82.88" fill="#525a64" fill-opacity=".46"/>
+<text x="270" y="738" font-size="30" font-weight="700" fill="#181b1e" text-anchor="middle" >D   0.80</text>
 </g>
 <g id="overlap-C" >
-<rect x="396.445" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#1553ad" stroke-width="2.7"/>
-<rect x="486.355" y="603" width="59.2" height="93.24" fill="#006b61" fill-opacity="0.14" stroke="#006b61" stroke-width="2.7" />
-<text x="471" y="738" font-size="30" font-weight="650" fill="#006b61" text-anchor="middle" >C   0.00</text>
+<rect x="396.445" y="603" width="59.2" height="93.24" fill="#e3edff" stroke="#315e7b" stroke-width="2.7"/>
+<rect x="486.355" y="603" width="59.2" height="93.24" fill="#4a6a7f" fill-opacity="0.14" stroke="#4a6a7f" stroke-width="2.7" />
+<text x="471" y="738" font-size="30" font-weight="700" fill="#181b1e" text-anchor="middle" >C   0.00</text>
 </g>
-<text x="296" y="779" font-size="27" font-weight="500" fill="#405569" text-anchor="middle" >At IoU ≤ 0.50, keep the score unchanged.</text>
+<text x="296" y="779" font-size="27" font-weight="500" fill="#181b1e" text-anchor="middle" >At IoU ≤ 0.50, keep the score unchanged.</text>
 </g>
 <g id="alternatives" >
-<path d="M574 297H602V179H631 M602 297V581H631" fill="none" stroke="#405569" stroke-width="3" />
-<path d="M609 179H636" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<path d="M609 581H636" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M574 297H602V179H631 M602 297V581H631" fill="none" stroke="#404c56" stroke-width="3" />
+<path d="M609 179H636" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M609 581H636" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
 </g>
 <g id="hard" transform="translate(0 0)">
-<text x="658" y="44" font-size="36" font-weight="700" fill="#142235" text-anchor="start" >Hard NMS</text>
-<text x="658" y="88" font-size="30" font-weight="500" fill="#142235" text-anchor="start" >Delete boxes when IoU > 0.50.</text>
-<text x="669" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >ID</text>
-<text x="741" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="middle" >Score</text>
-<text x="818" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >After selecting A</text>
-<text x="1126" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >Action</text>
+<text x="658" y="44" font-size="36" font-weight="700" fill="#184866" text-anchor="start" >Hard NMS</text>
+<text x="658" y="88" font-size="30" font-weight="500" fill="#181b1e" text-anchor="start" >Delete boxes when IoU > 0.50.</text>
+<text x="669" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >ID</text>
+<text x="741" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="middle" >Score</text>
+<text x="818" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >After selecting A</text>
+<text x="1126" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >Action</text>
 <path d="M657 155H1262" fill="none" stroke="#c1cdd5" stroke-width="2" />
 <g id="hard-score-B" >
-<text x="680" y="204" font-size="31" font-weight="700" fill="#b34606" text-anchor="middle" >B</text>
-<text x="741" y="204" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.90</text>
+<text x="680" y="204" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >B</text>
+<text x="741" y="204" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.90</text>
 <rect x="817" y="183" width="247.5" height="22" fill="#e1e8ec" />
-<path d="M817 194h247.5" fill="none" stroke="#a52737" stroke-width="3" />
-<text x="1126" y="204" font-size="28" font-weight="550" fill="#a52737" text-anchor="start" >Delete</text>
+<path d="M817 194h247.5" fill="none" stroke="#775437" stroke-width="3" />
+<text x="1126" y="204" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Delete</text>
 </g>
 <g id="hard-score-D" >
-<text x="680" y="264" font-size="31" font-weight="700" fill="#754583" text-anchor="middle" >D</text>
-<text x="741" y="264" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.80</text>
+<text x="680" y="264" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >D</text>
+<text x="741" y="264" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.80</text>
 <rect x="817" y="243" width="220" height="22" fill="#e1e8ec" />
-<path d="M817 254h220" fill="none" stroke="#a52737" stroke-width="3" />
-<text x="1126" y="264" font-size="28" font-weight="550" fill="#a52737" text-anchor="start" >Delete</text>
+<path d="M817 254h220" fill="none" stroke="#775437" stroke-width="3" />
+<text x="1126" y="264" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Delete</text>
 </g>
 <g id="hard-score-C" >
-<text x="680" y="324" font-size="31" font-weight="700" fill="#006b61" text-anchor="middle" >C</text>
-<text x="741" y="324" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.65</text>
+<text x="680" y="324" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >C</text>
+<text x="741" y="324" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.65</text>
 <rect x="817" y="303" width="178.75" height="22" fill="#e1e8ec" />
-<rect x="817" y="303" width="178.75" height="22" fill="#006b61" />
-<text x="1006.75" y="324" font-size="28" font-weight="650" fill="#006b61" text-anchor="start" >0.65</text>
-<text x="1126" y="324" font-size="28" font-weight="550" fill="#006b61" text-anchor="start" >Unchanged</text>
+<rect x="817" y="303" width="178.75" height="22" fill="#4a6a7f" />
+<text x="1006.75" y="324" font-size="28" font-weight="700" fill="#181b1e" text-anchor="start" >0.65</text>
+<text x="1126" y="324" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Unchanged</text>
 </g>
-<text x="658" y="371" font-size="28" font-weight="500" fill="#405569" text-anchor="start" >Only C remains. B and D were deleted.</text>
-<path d="M1293 218H1343" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<text x="1371" y="44" font-size="32" font-weight="650" fill="#142235" text-anchor="start" >Selection order</text>
-<text x="1372" y="92" font-size="30" font-weight="650" fill="#1553ad" text-anchor="start" >A 0.95</text>
-<path d="M1476 82h28" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<text x="1517" y="92" font-size="30" font-weight="650" fill="#006b61" text-anchor="start" >C 0.65</text>
+<text x="658" y="371" font-size="28" font-weight="500" fill="#181b1e" text-anchor="start" >Only C remains. B and D were deleted.</text>
+<path d="M1293 218H1343" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<text x="1371" y="44" font-size="32" font-weight="700" fill="#181b1e" text-anchor="start" >Selection order</text>
+<text x="1372" y="92" font-size="30" font-weight="700" fill="#181b1e" text-anchor="start" >A 0.95</text>
+<path d="M1476 82h28" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<text x="1517" y="92" font-size="30" font-weight="700" fill="#181b1e" text-anchor="start" >C 0.65</text>
 <g id="hard-output" transform="translate(1369 111) scale(0.8543478260869565)">
 <use href="#penguins" transform="translate(0 0) scale(1)"/>
 <g id="hard-output-box-A" >
 <rect x="27" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="27" y="35" width="160" height="252" fill="none" stroke="#1553ad" stroke-width="3.4" />
+<rect x="27" y="35" width="160" height="252" fill="none" stroke="#315e7b" stroke-width="3.4" />
 </g>
 <g id="hard-output-box-C" >
 <rect x="270" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="270" y="35" width="160" height="252" fill="none" stroke="#006b61" stroke-width="3.4" />
+<rect x="270" y="35" width="160" height="252" fill="none" stroke="#4a6a7f" stroke-width="3.4" />
 </g>
 <g id="hard-output-tag-A" >
-<rect x="27" y="3" width="40" height="32" fill="#1553ad" />
+<rect x="27" y="3" width="40" height="32" fill="#315e7b" />
 <text x="47" y="28" font-size="31" font-weight="700" fill="#fff" text-anchor="middle" >A</text>
 </g>
 <g id="hard-output-tag-C" >
-<rect x="390" y="3" width="40" height="32" fill="#006b61" />
+<rect x="390" y="3" width="40" height="32" fill="#4a6a7f" />
 <text x="410" y="28" font-size="31" font-weight="700" fill="#fff" text-anchor="middle" >C</text>
 </g>
 </g>
 </g>
-<path d="M657 405H1776" fill="none" stroke="#b7c6d0" stroke-width="2.4" />
+<path d="M657 405H1776" fill="none" stroke="#b4c1c9" stroke-width="2.4" />
 <g id="soft" transform="translate(0 405)">
-<text x="658" y="44" font-size="36" font-weight="700" fill="#142235" text-anchor="start" >Linear Soft-NMS</text>
-<text x="658" y="88" font-size="30" font-weight="500" fill="#142235" text-anchor="start" >Lower scores when IoU > 0.50.</text>
+<text x="658" y="44" font-size="36" font-weight="700" fill="#184866" text-anchor="start" >Linear Soft-NMS</text>
+<text x="658" y="88" font-size="30" font-weight="500" fill="#181b1e" text-anchor="start" >Lower scores when IoU > 0.50.</text>
 <g id="score-rule" data-role="formula">
-<text x="1281" y="44" font-size="30" font-weight="400" fill="#405569" text-anchor="end" font-family="Cambria Math,serif">s′ = s · (1 − IoU)</text>
+<text x="1281" y="44" font-size="30" font-weight="400" fill="#181b1e" text-anchor="end">s′ = s · (1 − IoU)</text>
 </g>
-<text x="669" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >ID</text>
-<text x="741" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="middle" >Score</text>
-<text x="818" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >After selecting A</text>
-<text x="1126" y="142" font-size="27" font-weight="550" fill="#405569" text-anchor="start" >Action</text>
+<text x="669" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >ID</text>
+<text x="741" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="middle" >Score</text>
+<text x="818" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >After selecting A</text>
+<text x="1126" y="142" font-size="27" font-weight="400" fill="#181b1e" text-anchor="start" >Action</text>
 <path d="M657 155H1262" fill="none" stroke="#c1cdd5" stroke-width="2" />
 <g id="soft-score-B" >
-<text x="680" y="204" font-size="31" font-weight="700" fill="#b34606" text-anchor="middle" >B</text>
-<text x="741" y="204" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.90</text>
+<text x="680" y="204" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >B</text>
+<text x="741" y="204" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.90</text>
 <rect x="817" y="183" width="247.5" height="22" fill="#e1e8ec" />
-<rect x="817" y="183" width="99.00000000000001" height="22" fill="#b34606" />
-<text x="927" y="204" font-size="28" font-weight="650" fill="#b34606" text-anchor="start" >0.36</text>
-<text x="1126" y="204" font-size="28" font-weight="550" fill="#b34606" text-anchor="start" >Keep</text>
+<rect x="817" y="183" width="99.00000000000001" height="22" fill="#a55c26" />
+<text x="927" y="204" font-size="28" font-weight="700" fill="#181b1e" text-anchor="start" >0.36</text>
+<text x="1126" y="204" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Keep</text>
 </g>
 <g id="soft-score-D" >
-<text x="680" y="264" font-size="31" font-weight="700" fill="#754583" text-anchor="middle" >D</text>
-<text x="741" y="264" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.80</text>
+<text x="680" y="264" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >D</text>
+<text x="741" y="264" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.80</text>
 <rect x="817" y="243" width="220" height="22" fill="#e1e8ec" />
-<rect x="817" y="243" width="43.99999999999999" height="22" fill="#754583" />
-<text x="892" y="264" font-size="28" font-weight="650" fill="#754583" text-anchor="start" >0.16</text>
-<text x="1126" y="264" font-size="28" font-weight="550" fill="#a52737" text-anchor="start" >Drop</text>
+<rect x="817" y="243" width="43.99999999999999" height="22" fill="#525a64" />
+<text x="892" y="264" font-size="28" font-weight="700" fill="#181b1e" text-anchor="start" >0.16</text>
+<text x="1126" y="264" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Drop</text>
 </g>
 <g id="soft-score-C" >
-<text x="680" y="324" font-size="31" font-weight="700" fill="#006b61" text-anchor="middle" >C</text>
-<text x="741" y="324" font-size="29" font-weight="500" fill="#142235" text-anchor="middle" >0.65</text>
+<text x="680" y="324" font-size="31" font-weight="700" fill="#181b1e" text-anchor="middle" >C</text>
+<text x="741" y="324" font-size="29" font-weight="500" fill="#181b1e" text-anchor="middle" >0.65</text>
 <rect x="817" y="303" width="178.75" height="22" fill="#e1e8ec" />
-<rect x="817" y="303" width="178.75" height="22" fill="#006b61" />
-<text x="1006.75" y="324" font-size="28" font-weight="650" fill="#006b61" text-anchor="start" >0.65</text>
-<text x="1126" y="324" font-size="28" font-weight="550" fill="#006b61" text-anchor="start" >Unchanged</text>
+<rect x="817" y="303" width="178.75" height="22" fill="#4a6a7f" />
+<text x="1006.75" y="324" font-size="28" font-weight="700" fill="#181b1e" text-anchor="start" >0.65</text>
+<text x="1126" y="324" font-size="28" font-weight="400" fill="#181b1e" text-anchor="start" >Unchanged</text>
 </g>
 <path d="M872 164V337" fill="none" stroke="#142235" stroke-width="2.5" stroke-dasharray="5 6"/>
-<text x="872" y="371" font-size="27" font-weight="500" fill="#142235" text-anchor="middle" >0.20 cutoff</text>
-<text x="1066" y="371" font-size="28" font-weight="600" fill="#142235" text-anchor="start" >C now outranks B.</text>
-<path d="M1293 218H1343" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<text x="1371" y="44" font-size="32" font-weight="650" fill="#142235" text-anchor="start" >Selection order</text>
-<text x="1372" y="92" font-size="30" font-weight="650" fill="#1553ad" text-anchor="start" >A 0.95</text>
-<path d="M1476 82h28" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<text x="1517" y="92" font-size="30" font-weight="650" fill="#006b61" text-anchor="start" >C 0.65</text>
-<path d="M1621 82h28" fill="none" stroke="#405569" stroke-width="3" marker-end="url(#tip)"/>
-<text x="1662" y="92" font-size="30" font-weight="650" fill="#b34606" text-anchor="start" >B 0.36</text>
+<text x="872" y="371" font-size="27" font-weight="500" fill="#181b1e" text-anchor="middle" >0.20 cutoff</text>
+<text x="1066" y="371" font-size="28" font-weight="600" fill="#181b1e" text-anchor="start" >C now outranks B.</text>
+<path d="M1293 218H1343" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<text x="1371" y="44" font-size="32" font-weight="700" fill="#181b1e" text-anchor="start" >Selection order</text>
+<text x="1372" y="92" font-size="30" font-weight="700" fill="#181b1e" text-anchor="start" >A 0.95</text>
+<path d="M1476 82h28" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<text x="1517" y="92" font-size="30" font-weight="700" fill="#181b1e" text-anchor="start" >C 0.65</text>
+<path d="M1621 82h28" fill="none" stroke="#404c56" stroke-width="3" marker-end="url(#tip)"/>
+<text x="1662" y="92" font-size="30" font-weight="700" fill="#181b1e" text-anchor="start" >B 0.36</text>
 <g id="soft-output" transform="translate(1369 111) scale(0.8543478260869565)">
 <use href="#penguins" transform="translate(0 0) scale(1)"/>
 <g id="soft-output-box-A" >
 <rect x="27" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="27" y="35" width="160" height="252" fill="none" stroke="#1553ad" stroke-width="3.4" />
+<rect x="27" y="35" width="160" height="252" fill="none" stroke="#315e7b" stroke-width="3.4" />
 </g>
 <g id="soft-output-box-C" >
 <rect x="270" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="270" y="35" width="160" height="252" fill="none" stroke="#006b61" stroke-width="3.4" />
+<rect x="270" y="35" width="160" height="252" fill="none" stroke="#4a6a7f" stroke-width="3.4" />
 </g>
 <g id="soft-output-box-B" >
 <rect x="67" y="35" width="160" height="252" fill="none" stroke="white" stroke-width="6" />
-<rect x="67" y="35" width="160" height="252" fill="none" stroke="#b34606" stroke-width="3.4" />
+<rect x="67" y="35" width="160" height="252" fill="none" stroke="#a55c26" stroke-width="3.4" />
 </g>
 <g id="soft-output-tag-A" >
-<rect x="27" y="3" width="40" height="32" fill="#1553ad" />
+<rect x="27" y="3" width="40" height="32" fill="#315e7b" />
 <text x="47" y="28" font-size="31" font-weight="700" fill="#fff" text-anchor="middle" >A</text>
 </g>
 <g id="soft-output-tag-C" >
-<rect x="390" y="3" width="40" height="32" fill="#006b61" />
+<rect x="390" y="3" width="40" height="32" fill="#4a6a7f" />
 <text x="410" y="28" font-size="31" font-weight="700" fill="#fff" text-anchor="middle" >C</text>
 </g>
 <g id="soft-output-tag-B" >
-<rect x="187" y="3" width="40" height="32" fill="#b34606" />
+<rect x="187" y="3" width="40" height="32" fill="#a55c26" />
 <text x="207" y="28" font-size="31" font-weight="700" fill="#fff" text-anchor="middle" >B</text>
 </g>
 </g>
 </g>
 <path d="M22 799H1776" fill="none" stroke="#90a7b6" stroke-width="2" />
 <g id="repeat" >
-<text x="899" y="841" font-size="28" font-weight="500" fill="#142235" text-anchor="middle" >After each update, drop boxes scoring below 0.20. Re-sort and add the top box to the output. Repeat until none remain.</text>
+<text x="899" y="841" font-size="28" font-weight="500" fill="#181b1e" text-anchor="middle" >After each update, drop boxes scoring below 0.20. Re-sort and add the top box to the output. Repeat until none remain.</text>
 </g>
 </svg>

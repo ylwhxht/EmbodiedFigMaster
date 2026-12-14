@@ -1,8 +1,40 @@
-# 从同一对象读出变化
+# 论文方法图的不同画法
 
 [返回首页](../README.md) · [复核记录](../evaluation/README.md) · [绘图规则](../method-figure/SKILL.md)
 
 [五组论文方法图 · 仅提供方法文字](../demo/text-only/README.md)
+
+## Swin-T 如何把局部操作放回整条主线？
+
+![四个阶段沿上方排列，下方依次展开相邻图块合并、窗口注意力和移位窗口注意力](../method-figure/references/plates/swin-pipeline.png)
+
+沿上方先看四个阶段的分辨率和通道数，再通过 (a)–(c) 找到需要细看的操作。下方的 A、B 固定在翠鸟身上，移位后才进入同一窗口。最右侧留给另一个问题，循环移位把本来相距很远的 P、Q 拼到了一起，如何阻止它们相互注意？
+
+图中用 Arial 排密集的短名和尺寸。照片叠片指示空间位置，输出为示意。[Swin Transformer 第 3 节](https://arxiv.org/pdf/2103.14030#page=3) · [可编辑 SVG](../demo/layouts/swin-pipeline.svg)
+
+## MAE 中，被遮住的第 11 块去了哪里？
+
+![上方只有四块进入编码器，右侧补齐掩码并恢复顺序，下方逐块对照预测和目标](../method-figure/references/plates/mae-path.png)
+
+同一幅帆船图有两条去路。可见的四块经过编码器，解码器补上掩码并按空间顺序还原位置。原图像素沿左侧直接送到下方，与预测结果并排。第 11 块没有进入编码器，却参与了重建损失。
+
+图中用 4 × 4 网格说明数据流，重建画面为示意。[MAE 第 3 节](https://arxiv.org/pdf/2111.06377#page=3) · [可编辑 SVG](../demo/layouts/mae-path.svg)
+
+## MoCo 中的两个视图来自同一张照片吗？
+
+![星形标记出现在同一张图的两种增强里，另一张图的气球则有折线装饰](../method-figure/references/plates/moco-pair.png)
+
+只看气球上的星星，就能认出裁剪和灰度翻转后的两个正样本视图。另一只气球与它同类，却来自另一张图。这张局部图只需几个词，采用 Comic Sans MS，只有 “Positive pair” 用深蓝色强调。[MoCo 第 3 节](https://arxiv.org/pdf/1911.05722#page=3) · [可编辑 SVG](../demo/layouts/moco-pair.svg)
+
+## 降分之后，第二只企鹅还能被检测到吗？
+
+![硬抑制会删除 B，线性软抑制下 B 仍能进入输出](../method-figure/references/plates/nms-flow.png)
+
+两种算法共用输入，分数和动作逐列对齐，标题与正文统一用 Times New Roman。在这组构造数据中，A 入选后，B 的分数从 0.90 降到 0.36，依然高于 0.20 的保留线。它排到 C 之后，仍然进入最终输出。D 降到 0.16 后被剔除。[可编辑 SVG](../demo/nms-flow/selection.svg) 将降分公式单独分组，可用[预检工具](../method-figure/references/svg-check.md)导出隐藏公式的预览。
+
+---
+
+下方保留历次改稿中的图例，方便查阅同一个问题的其他画法。
 
 ## 同样是热气球，为什么得分更高的那个是负例？
 
@@ -17,12 +49,6 @@
 ![第一段给出颜色，第二段给出车型，整句与逐词两种打分共用相同的输入](../method-figure/references/plates/rag-flow.png)
 
 第一段只说明颜色，第二段只说明车的种类。以 “red car” 为候选，整句打分时两段各有一个弱项。逐词混合时，“red” 主要得到 A 的支持，“car” 主要得到 B 的支持。两段都参与每个位置的打分。图中概率仅演示计算顺序。参见 [RAG 第 2 节](https://arxiv.org/pdf/2005.11401#page=3) 和[可编辑 SVG](../demo/rag-flow/evidence.svg)。
-
-## 降分之后，第二只企鹅还能被检测到吗？
-
-![硬抑制会删除 B，线性软抑制下 B 仍能进入输出](../method-figure/references/plates/nms-flow.png)
-
-在这组构造数据中，A 入选后，B 的分数从 0.90 降到 0.36，依然高于 0.20 的保留线。它排到 C 之后，仍然进入最终输出。D 降到 0.16 后被剔除。[可编辑 SVG](../demo/nms-flow/selection.svg) 将降分公式单独分组，可用[预检工具](../method-figure/references/svg-check.md)导出隐藏公式的预览。
 
 ## 带图片输入的流程示例 · 75% 遮挡，编码器看到了哪几块？
 

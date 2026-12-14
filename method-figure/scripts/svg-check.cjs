@@ -93,6 +93,30 @@ async function run(){
       const needReview=[],oob=[],small=[],points=[];
       const label=e=>(e.id?e.id+' / ':'')+e.textContent.trim().slice(0,72);
       const rects=labels.map(e=>e.getBoundingClientRect());
+      // Inventory only. A font stack can fall back, and the author still
+      // decides whether a color or a typographic exception carries meaning.
+      const fonts=new Map(), exceptions=new Map(), fills=new Map(), borders=new Map();
+      const bump=(map,key)=>map.set(key,(map.get(key)||0)+1);
+      for(const text of labels){
+        for(const span of [text,...text.querySelectorAll('tspan,textPath')]){
+          if(![...span.childNodes].some(n=>n.nodeType===3 && n.data.replace(/[\s\u200B]/g,'')))continue;
+          const style=getComputedStyle(span);
+          if(style.display==='none'||style.visibility==='hidden'||!span.getBoundingClientRect().width)continue;
+          const role=span.closest('[data-role="formula"],[data-role="math"],[data-role="prompt"],[data-role="code"]');
+          const family=style.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g,'');
+          if(role)bump(exceptions,role.getAttribute('data-role')+': '+family);
+          else bump(fonts,family);
+          bump(fills,style.fill);
+        }
+      }
+      for(const box of svg.querySelectorAll('rect')){
+        if(box.closest('defs,mask,clipPath,marker,symbol'))continue;
+        const b=box.getBoundingClientRect(),style=getComputedStyle(box);
+        if(b.width>=r.width*.08 && b.height>=r.height*.08 && style.visibility!=='hidden')
+          bump(borders,style.stroke);
+      }
+      const typography={mainFonts:Object.fromEntries(fonts),specialFonts:Object.fromEntries(exceptions),
+        textFills:Object.fromEntries(fills),largeRectStrokes:Object.fromEntries(borders),reviewMixedFonts:fonts.size>1};
       const tol=r.width/1400;
       for(let i=0;i<labels.length;i++){
         const e=labels[i],b=rects[i],m=e.getScreenCTM();
@@ -133,7 +157,7 @@ async function run(){
             note:'Verify this outgoing edge. A peer action needs its own branch from the decision, not from a terminal label.'});
         }
       }
-      return {previewPx:[px,H],printWidthMm:mm,numberOfTexts:labels.length,groups:svg.querySelectorAll('g').length,checkActionExits,
+      return {previewPx:[px,H],printWidthMm:mm,numberOfTexts:labels.length,groups:svg.querySelectorAll('g').length,checkActionExits,typography,
         minimumBaseFontPt:points.length?+Math.min(...points).toFixed(2):null,underPt:threshold,smallText:small,
         offCanvasText:oob,possibleTextOverlaps:needReview,duplicateIds:[...dup],missingIds:[...refs].filter(s=>!ids.has(s)),
         embeddedImages:svg.querySelectorAll('image').length};

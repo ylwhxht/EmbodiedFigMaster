@@ -8,10 +8,36 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "method-figure" / "scripts"))
-from pen import Fig
+from pen import EDGE, K, Fig, width
 
 
 class DrawingTest(unittest.TestCase):
+    def test_typeface_is_scoped_to_the_figure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            art = [Fig(font=face) for face in ("Arial", "Times New Roman", "Comic Sans MS")]
+            for f in art:
+                f.t(100, 40, "Read this")
+                f.tab(300, 100, "Candidate")
+                f.badge(90, 90, "A")
+                f.t(300, 190, "Find the red car", role="prompt")
+                f.eq(500, 200, "p_{1}")
+                f.card(90, 220, 220, 130)
+                output = Path(folder) / "figure.svg"
+                f.save(output)
+                root = ET.parse(output)
+                labels = root.findall(".//{*}text")
+                self.assertEqual([t.get("font-family").split(",")[0] for t in labels[:3]], [f.font]*3)
+                self.assertEqual(labels[1].get("fill"), K)
+                tab = root.find(".//*[@id='tab']/{*}rect")
+                self.assertAlmostEqual(float(tab.get("width")), width("Candidate", 30, True, font=f.font) + 38)
+                self.assertEqual(tab.get("stroke"), EDGE)
+                self.assertEqual(labels[3].get("data-role"), "prompt")
+                self.assertIn("monospace", labels[3].get("font-family"))
+                self.assertEqual(labels[4].get("data-role"), "math")
+                card = root.find(".//*[@id='callout']")
+                self.assertEqual(len(card), 1)
+                self.assertEqual(card[0].get("stroke"), EDGE)
+
     def test_optional_math_keeps_context_and_identifiers_visible(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "labels.svg"

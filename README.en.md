@@ -2,7 +2,7 @@
 
 ## Why use FigMaster?
 
-**Bring a first draft to your next research discussion.** We turned our most useful revision requests into a skill that follows one example through a key change. Short action labels and visible changes let readers follow the method even with equations hidden. Edit the labels, shapes and arrows directly in the SVG. [See three new examples](docs/GALLERY.md)
+**Bring a first draft to your next research discussion.** We turned our most useful revision requests into a skill that follows one example through a key change. Short action labels and visible changes let readers follow the method even with equations hidden. Edit the labels, shapes and arrows directly in the SVG. [Explore different figure layouts](docs/GALLERY.md)
 
 ## How we teach AI to draw
 

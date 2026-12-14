@@ -29,7 +29,7 @@ def blend(weights, colors):
 def draw(out):
     images = out / "images"
     geo = json.loads((out / "geometry.json").read_text(encoding="utf-8"))
-    f = Fig(1800, 902, "NeRF — From posed photographs to a novel view")
+    f = Fig(1800, 902, "NeRF — From posed photographs to a novel view", font="Comic Sans MS")
     observed = rgb(geo["A"]["rgb"])
     berry = "#fbf2f6"
 
@@ -325,8 +325,8 @@ def draw(out):
         f.arrow([(1329, 679), (1329, 731), (1187, 731), (1187, 793)], M, 3.1, name="fine-supervision")
 
     with f.group("joint-optimization"):
-        f.card(552, 793, 785, 88, M, berry, lw=3, name="training-loss")
-        f.tab(868, 792, "Train both networks", M, "#f9e7f0", 30)
+        f.card(552, 793, 785, 88, M, berry, shadow=True, lw=3, name="training-loss")
+        f.tab(868, 792, "Train both networks", M, "#f9e7f0", 30, stroke=M)
         f.eq(947, 849, "ℒ = ∑_{r}  ( ‖Ĉ_{c}(r) − C(r)‖² + ‖Ĉ_{f}(r) − C(r)‖² )", 32, K)
         f.arrow(
             [(552, 817), (515, 817), (515, 266), (545, 266)], M, 3.4, "8 7", name="update-field-parameters"

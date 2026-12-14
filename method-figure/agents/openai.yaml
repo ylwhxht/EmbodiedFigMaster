@@ -2,4 +2,4 @@ interface:
   display_name: "FigMaster-Skill · 论文方法图"
   short_description: "用动作短句和具体案例画清方法流程，交付可编辑矢量图和印刷预览"
   brand_color: "#056D65"
-  default_prompt: "用 $method-figure 画这篇论文的英文方法图。用短句和具体示意讲清关键步骤如何改变结果，遮住公式也能看懂。交付可编辑 SVG 和高清 PNG。"
+  default_prompt: "用 $method-figure 画英文论文方法图，按流程选版式，统一图内字体，以黑字为主。用具体例子和动作短句讲清关键变化，交付 SVG 和 PNG。"

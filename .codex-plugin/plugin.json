@@ -1,6 +1,6 @@
 {
   "name": "method-figure",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Draw editable method figures with ten principles distilled from fourteen rounds of paper figure revisions.",
   "author": {
     "name": "Method Figure contributors"
@@ -22,6 +22,6 @@
     "capabilities": [
       "skills"
     ],
-    "defaultPrompt": "Use $method-figure to draw an editable English method diagram. Follow a concrete example through the key change. Use short action labels and check that the flow remains clear with equations hidden."
+    "defaultPrompt": "Use $method-figure to draw an editable English method diagram. Choose a layout that fits the method. Use one typeface, mostly black labels and an illustrated example that works with equations hidden."
   }
 }
