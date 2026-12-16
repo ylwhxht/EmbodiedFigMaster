@@ -23,7 +23,7 @@ python tools/check_demo.py
 
 ```sh
 python embodied-figmaster/scripts/illustrated.py docs/clearance.svg
-node embodied-figmaster/scripts/svg-check.cjs docs/clearance.svg build/preview 178 7 2460
+node embodied-figmaster/scripts/svg-check.cjs docs/clearance.svg build/preview 178 7 2460 --embodied
 ```
 
 用生成的 `build/preview/clearance.png` 更新首页预览。图件级改动用独立上下文做完整出图测试。仅做文案检查时请明确测试范围。

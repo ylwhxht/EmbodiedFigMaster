@@ -125,7 +125,8 @@ class Fig:
             raise ValueError("Choose one review role per group")
         if formula:
             role = "formula"
-        if role not in (None, "formula", "score", "table", "calculation", "context", "explanation"):
+        if role not in (None, "formula", "score", "table", "calculation", "context", "explanation",
+                        "mechanism", "evidence", "feedback", "receiver"):
             raise ValueError("Unknown review role")
         attr = f' data-role="{role}"' if role else ""
         self.nodes.append("<g" + self._id(name) + attr + ">")

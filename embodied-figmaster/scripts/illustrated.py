@@ -74,7 +74,7 @@ class Diagram(Fig):
 
 def cart(f,name,x,y,s,loaded=True):
     # Cart centered at x with its floor at y. Widths 78 (cart) and 132 (parcel).
-    with f.group(name):
+    with f.group(name,role='evidence'):
         f.raw(f'<g transform="translate({x} {y}) scale({s})">')
         f.raw('<ellipse cx="0" cy="-2" rx="48" ry="6" fill="#26384c" opacity=".14"/>')
         for side in (-1,1):
@@ -110,7 +110,7 @@ def opening(f,name,x,y,gap,tone):
     a=TONES[tone][0]
     scale=1.33
     d=gap*scale/2
-    with f.group(name):
+    with f.group(name,role='mechanism'):
         f.rect(x-204,y,408,226,W,'#A9BEDD',12,1.8)
         f.line([(x-192,y+205),(x+192,y+205)],'#93a5b7',2)
         cart(f,'load-'+name,x,y+204,scale)
@@ -141,7 +141,7 @@ def demo(out):
     with f.group('task'):
         f.rect(12,9,122,57,'#8f1f32',None,25)
         f.t(73,36,'Goal',36,W,True)
-        f.t(159,36,'Deliver the parcel by the shortest safe route.',37,K,True,'l')
+        f.t(159,36,'Deliver the parcel by the shortest safe route.',37,K,False,'l')
     with f.group('map'):
         f.t(244,129,'Routes to the dock',35,K,True)
         f.rect(13,167,469,414,'#fbf9f4','#a8b5bf',16,2)
@@ -158,36 +158,36 @@ def demo(out):
         f.stage('plan-a',119,298,'A','amber')
         f.stage('plan-b',364,298,'B','green')
         f.rect(67,186,104,52,'#f3fbf9',T,7,2.5)
-        f.t(119,210,'Dock',29,K,True)
+        f.t(119,210,'Dock',29,K)
         f.rect(86,477,66,44,'#e7b579','#754619',3,2)
         f.line([(119,480),(119,518)],'#ffedc8',9)
-        f.t(119,549,'Start',29,K,True)
-        f.t(240,619,'A is shorter than B.',30,K,True)
+        f.t(119,549,'Start',29,K)
+        f.t(240,619,'A is shorter than B.',30,K)
     f.arrow([(486,367),(573,367)],D,3.3)
     with f.region('clearance',580,94,916,546,'blue',strong=True):
         f.t(1038,133,'(a) Clearance check',38,B,True)
-        f.t(1038,186,'Compare each gap with the loaded width.',33,K,True)
+        f.t(1038,186,'Compare each gap with the loaded width.',33,K)
         for name,x,tone,gap,caption,sub in [('A',814,'amber',96,'Narrow opening','The parcel hits both sides.'),('B',1262,'green',164,'Wide opening','The parcel clears both sides.')]:
             f.stage('passage-'+name,x-154,248,name,tone)
-            f.t(x+23,248,caption,32,K,True)
+            f.t(x+23,248,caption,32,K)
             opening(f,name,x,292,gap,tone)
             f.t(x,560,sub,29)
         f.line([(1038,225),(1038,590)],'#a9bedd',1.8)
         f.t(1038,608,'Only B leaves room for the load.',31,K,True)
     f.arrow([(1496,422),(1614,422)],B,3.4)
-    f.t(1556,391,'Safe',29,K,True)
-    f.t(1556,454,'routes',29,K,True)
+    f.t(1556,391,'Safe',29,K)
+    f.t(1556,454,'routes',29,K)
     with f.region('choose',1620,143,420,394,'green',strong=True):
         f.t(1830,184,'(b) Route choice',36,T,True)
-        f.t(1830,235,'Take the shortest',31,K,True)
-        f.t(1830,280,'feasible route.',31,K,True)
+        f.t(1830,235,'Take the shortest',31,K)
+        f.t(1830,280,'feasible route.',31,K)
         f.rect(1669,309,322,205,'#fcfdfb','#96b9b0',9,1.8)
         for x,w in [(1680,44),(1764,105),(1940,38)]:
             rack(f,x,389,w,55)
         f.arrow([(1770,476),(1904,476),(1904,345),(1797,345)],T,5,head=14,halo=4)
         f.stage('chosen-route',1904,415,'B','green',24)
         f.rect(1696,322,92,48,MINT,T,6,2)
-        f.t(1742,345,'Dock',29,K,True)
+        f.t(1742,345,'Dock',29,K)
         f.rect(1715,458,57,36,'#e7b579','#754619',3,2)
         f.line([(1743,462),(1743,490)],'#ffedc8',9)
     f.arrow([(1830,537),(1830,585)],T,3.3)

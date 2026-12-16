@@ -14,7 +14,8 @@ from pen import EDGE, K, Fig, width
 class DrawingTest(unittest.TestCase):
     def test_review_layers_are_explicit(self):
         art = Fig()
-        roles = ("score", "table", "calculation", "context", "formula")
+        roles = ("score", "table", "calculation", "context", "formula",
+                 "mechanism", "evidence", "feedback", "receiver")
         for index, role in enumerate(roles):
             with art.group(role, role=role):
                 art.t(100, 50 + index * 50, "Illustration")

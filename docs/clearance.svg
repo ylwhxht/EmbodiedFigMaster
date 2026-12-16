@@ -3,7 +3,7 @@
 <g id="task">
 <rect x="12" y="9" width="122" height="57" rx="25" fill="#8f1f32" stroke="none" stroke-width="2"/>
 <text x="73" y="47.7" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">Goal</text>
-<text x="159" y="48.025" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="37" font-weight="700" fill="#0B1016" text-anchor="start">Deliver the parcel by the shortest safe route.</text>
+<text x="159" y="48.025" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="37" font-weight="400" fill="#0B1016" text-anchor="start">Deliver the parcel by the shortest safe route.</text>
 </g>
 <g id="map">
 <text x="244" y="140.375" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="35" font-weight="700" fill="#0B1016" text-anchor="middle">Routes to the dock</text>
@@ -68,11 +68,11 @@
 <text x="364" y="308.062" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30.96" font-weight="700" fill="#0B1016" text-anchor="middle">B</text>
 </g>
 <rect x="67" y="186" width="104" height="52" rx="7" fill="#f3fbf9" stroke="#006F66" stroke-width="2.5"/>
-<text x="119" y="219.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="700" fill="#0B1016" text-anchor="middle">Dock</text>
+<text x="119" y="219.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="400" fill="#0B1016" text-anchor="middle">Dock</text>
 <rect x="86" y="477" width="66" height="44" rx="3" fill="#e7b579" stroke="#754619" stroke-width="2"/>
 <path d="M119 480 L119 518" fill="none" stroke="#ffedc8" stroke-width="9" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="119" y="558.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="700" fill="#0B1016" text-anchor="middle">Start</text>
-<text x="240" y="628.75" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30" font-weight="700" fill="#0B1016" text-anchor="middle">A is shorter than B.</text>
+<text x="119" y="558.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="400" fill="#0B1016" text-anchor="middle">Start</text>
+<text x="240" y="628.75" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30" font-weight="400" fill="#0B1016" text-anchor="middle">A is shorter than B.</text>
 </g>
 <g id="flow-3">
 <path d="M486 367 L562.34 367" fill="none" stroke="#465464" stroke-width="3.3" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -81,16 +81,16 @@
 <g id="clearance">
 <rect x="580" y="94" width="916" height="546" rx="19" fill="#e3ecfc" stroke="#2456A1" stroke-width="2.4"/>
 <text x="1038" y="145.35" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="38" font-weight="700" fill="#2456A1" text-anchor="middle">(a) Clearance check</text>
-<text x="1038" y="196.725" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="33" font-weight="700" fill="#0B1016" text-anchor="middle">Compare each gap with the loaded width.</text>
+<text x="1038" y="196.725" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="33" font-weight="400" fill="#0B1016" text-anchor="middle">Compare each gap with the loaded width.</text>
 <g id="passage-A">
 <circle cx="660" cy="248" r="24" fill="#fff0d9" stroke="#B85000" stroke-width="2.3"/>
 <text x="660" y="258.062" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30.96" font-weight="700" fill="#0B1016" text-anchor="middle">A</text>
 </g>
-<text x="837" y="258.4" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="32" font-weight="700" fill="#0B1016" text-anchor="middle">Narrow opening</text>
-<g id="A">
+<text x="837" y="258.4" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="32" font-weight="400" fill="#0B1016" text-anchor="middle">Narrow opening</text>
+<g id="A" data-role="mechanism">
 <rect x="610" y="292" width="408" height="226" rx="12" fill="#ffffff" stroke="#A9BEDD" stroke-width="1.8"/>
 <path d="M622 497 L1006 497" fill="none" stroke="#93a5b7" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="load-A">
+<g id="load-A" data-role="evidence">
 <g transform="translate(814 496) scale(1.33)">
 <ellipse cx="0" cy="-2" rx="48" ry="6" fill="#26384c" opacity=".14"/>
 <rect x="-39" y="-33" width="16" height="32" rx="6" fill="#172638" stroke="#13253d" stroke-width="2"/>
@@ -158,11 +158,11 @@
 <circle cx="1108" cy="248" r="24" fill="#DCF4EF" stroke="#006F66" stroke-width="2.3"/>
 <text x="1108" y="258.062" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30.96" font-weight="700" fill="#0B1016" text-anchor="middle">B</text>
 </g>
-<text x="1285" y="258.4" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="32" font-weight="700" fill="#0B1016" text-anchor="middle">Wide opening</text>
-<g id="B">
+<text x="1285" y="258.4" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="32" font-weight="400" fill="#0B1016" text-anchor="middle">Wide opening</text>
+<g id="B" data-role="mechanism">
 <rect x="1058" y="292" width="408" height="226" rx="12" fill="#ffffff" stroke="#A9BEDD" stroke-width="1.8"/>
 <path d="M1070 497 L1454 497" fill="none" stroke="#93a5b7" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="load-B">
+<g id="load-B" data-role="evidence">
 <g transform="translate(1262 496) scale(1.33)">
 <ellipse cx="0" cy="-2" rx="48" ry="6" fill="#26384c" opacity=".14"/>
 <rect x="-39" y="-33" width="16" height="32" rx="6" fill="#172638" stroke="#13253d" stroke-width="2"/>
@@ -239,13 +239,13 @@
 <path d="M1496 422 L1603.34 422" fill="none" stroke="#2456A1" stroke-width="3.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1614 422 L1601.0 415.76 L1601.0 428.24 Z" fill="#2456A1" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="1556" y="400.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="700" fill="#0B1016" text-anchor="middle">Safe</text>
-<text x="1556" y="463.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="700" fill="#0B1016" text-anchor="middle">routes</text>
+<text x="1556" y="400.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="400" fill="#0B1016" text-anchor="middle">Safe</text>
+<text x="1556" y="463.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="400" fill="#0B1016" text-anchor="middle">routes</text>
 <g id="choose">
 <rect x="1620" y="143" width="420" height="394" rx="19" fill="#DCF4EF" stroke="#006F66" stroke-width="2.4"/>
 <text x="1830" y="195.7" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="36" font-weight="700" fill="#006F66" text-anchor="middle">(b) Route choice</text>
-<text x="1830" y="245.075" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="31" font-weight="700" fill="#0B1016" text-anchor="middle">Take the shortest</text>
-<text x="1830" y="290.075" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="31" font-weight="700" fill="#0B1016" text-anchor="middle">feasible route.</text>
+<text x="1830" y="245.075" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="31" font-weight="400" fill="#0B1016" text-anchor="middle">Take the shortest</text>
+<text x="1830" y="290.075" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="31" font-weight="400" fill="#0B1016" text-anchor="middle">feasible route.</text>
 <rect x="1669" y="309" width="322" height="205" rx="9" fill="#fcfdfb" stroke="#96b9b0" stroke-width="1.8"/>
 <rect x="1680" y="389" width="44" height="55" rx="5" fill="#adc2d3" stroke="#39566f" stroke-width="2"/>
 <rect x="1685" y="394" width="34" height="45" rx="2" fill="#ccdae5" stroke="none" stroke-width="2"/>
@@ -277,7 +277,7 @@
 <text x="1904" y="425.062" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="30.96" font-weight="700" fill="#0B1016" text-anchor="middle">B</text>
 </g>
 <rect x="1696" y="322" width="92" height="48" rx="6" fill="#DCF4EF" stroke="#006F66" stroke-width="2"/>
-<text x="1742" y="354.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="700" fill="#0B1016" text-anchor="middle">Dock</text>
+<text x="1742" y="354.425" font-family="Comic Sans MS, Comic Sans, Chalkboard SE, Comic Neue, cursive" font-size="29" font-weight="400" fill="#0B1016" text-anchor="middle">Dock</text>
 <rect x="1715" y="458" width="57" height="36" rx="3" fill="#e7b579" stroke="#754619" stroke-width="2"/>
 <path d="M1743 462 L1743 490" fill="none" stroke="#ffedc8" stroke-width="9" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
 </g>

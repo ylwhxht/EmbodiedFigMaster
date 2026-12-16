@@ -1,6 +1,6 @@
 # EmbodiedFigMaster
 
-[中文](README.md) · [Prompt examples](#prompt-examples) · [Compare figures](#method-figure-comparison) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
+[中文](README.md) · [Download 1.4.0](https://github.com/ylwhxht/EmbodiedFigMaster/releases/download/v1.4.0/embodied-figmaster-1.4.0.zip) · [Prompt examples](#prompt-examples) · [Compare figures](#method-figure-comparison) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
 
 **Turn an embodied AI paper into an editable system figure that shows what the robot observed, why it acted and what changed next.**
 
@@ -73,13 +73,15 @@ The figure needs to be accurate and show what the paper contributes. Then we con
 
 ## Getting started
 
-Extract the [current source](https://github.com/ylwhxht/EmbodiedFigMaster/archive/refs/heads/main.zip) and run the installer from its root with Python 3.10 or newer. Omit `--apply` for a preview.
+[Download EmbodiedFigMaster 1.4.0](https://github.com/ylwhxht/EmbodiedFigMaster/releases/download/v1.4.0/embodied-figmaster-1.4.0.zip). Extract the archive and place the entire `embodied-figmaster` folder in `~/.agents/skills/`. Start a new chat, attach the paper and use `$embodied-figmaster` with a [drawing prompt](#prompt-examples).
+
+**Upgrading an existing installation?** Extract the [current source](https://github.com/ylwhxht/EmbodiedFigMaster/archive/refs/heads/main.zip) and run this command from the repository root with Python 3.10 or newer. Use the directory that holds your existing skill. The installer backs up the previous version before replacing it.
 
 ```sh
-python tools/install.py --dest "~/.agents/skills" --apply
+python tools/install.py --dest "~/.agents/skills" --upgrade --apply
 ```
 
-Alternatively, copy the entire [embodied-figmaster](embodied-figmaster/SKILL.md) folder into your skills directory, including `references` and `scripts`. See [installation instructions](docs/INSTALL.md) for other locations and optional dependencies.
+If the style looks different, check that the agent loaded version 1.4.0 and opened both studies linked below. Copying just `SKILL.md` leaves out the studies, drawing guides and export tools. See the [installation guide](docs/INSTALL.md) for other locations, fonts and export dependencies.
 
 ## Prompt examples
 
@@ -145,7 +147,7 @@ illustrative example.
 <details>
 <summary>What prompt did the three runs actually use?</summary>
 
-We tested OpenVLA, ACT and SuperNav in separate fresh sessions with a local 1.4.0 test build. Each folder initially contained the complete `embodied-figmaster/` directory and `method.txt` with the paper text stripped of figures and captions. Each agent chose its own task and layout. Here is an English translation of the [original Chinese prompt](README.md#prompt-示例), with a placeholder for the working directory.
+We tested OpenVLA, ACT and SuperNav in separate fresh sessions. The main skill instructions, both teaching images and drawing scripts match the public 1.4.0 release. Each folder initially contained the complete `embodied-figmaster/` directory and `method.txt` with the paper text stripped of figures and captions. Each agent chose its own task and layout. Here is an English translation of the [original Chinese prompt](README.md#prompt-示例), with a placeholder for the working directory.
 
 ```text
 Use $embodied-figmaster to draw an English method overview for the paper in method.txt.
@@ -157,7 +159,7 @@ delegate. You may use local runtimes and built-in tools and read or write assets
 generated for this task. Report the output paths and any checks you could not complete.
 ```
 
-The 1.4.0 test build explicitly asks the agent to open both studies before drawing. The 1.2.2 version in the repository includes the same images but leaves that step implicit in its main instructions. The general prompt above makes that step, asset creation and visual checks explicit. Layouts and details can still vary between runs.
+Version 1.4.0 asks the agent to open the studies, create individual assets and inspect the finished figure. In the three runs, each agent worked from paper text and used image tools to create scenes and robot poses. Available tools, fonts and the example chosen can affect the result.
 
 </details>
 

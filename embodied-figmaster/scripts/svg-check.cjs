@@ -22,11 +22,11 @@ function printSize(png,mm){
   }
   return {data:Buffer.concat(chunks),ppi:Math.round(ppm*2.54)/100};
 }
-const args=process.argv.slice(2), publish=args.includes('--paper');
-const [input,out,mm='178',threshold='7',px='2200']=args.filter(x=>x!=='--paper');
+const args=process.argv.slice(2), publish=args.includes('--paper'), embodied=args.includes('--embodied');
+const [input,out,mm='178',threshold='7',px='2200']=args.filter(x=>!['--paper','--embodied'].includes(x));
 if(!input||!out||!String(input).toLowerCase().endsWith('.svg')||
    ![mm,threshold,px].every(n=>Number.isFinite(Number(n))&&Number(n)>0)||!Number.isInteger(+px)){
-  console.error('node svg-check.cjs input.svg output-dir [width-mm=178] [warn-pt=7] [png-width=2200] [--paper]');
+  console.error('node svg-check.cjs input.svg output-dir [width-mm=178] [warn-pt=7] [png-width=2200] [--paper] [--embodied]');
   process.exit(2);
 }
 const search=[process.cwd(), __dirname, path.join(os.homedir(),'.cache','codex-runtimes','codex-primary-runtime','dependencies','node')];
@@ -190,6 +190,83 @@ async function run(){
         offCanvasText:oob,possibleTextOverlaps:needReview,duplicateIds:[...dup],missingIds:[...refs].filter(s=>!ids.has(s)),
         embeddedImages:svg.querySelectorAll('image').length};
     },{xml,px:+px,threshold:+threshold,mm:+mm});
+    // Inspect the drawn geometry. Never infer causal correctness from object counts.
+    report.design=await page.evaluate(()=>{
+      const svg=document.querySelector('body > svg'), bounds=svg.getBoundingClientRect();
+      const visible=el=>{
+        if(el.closest('defs,mask,clipPath,symbol,marker'))return false;
+        for(let n=el;n&&n!==svg;n=n.parentElement){
+          const s=getComputedStyle(n);
+          if(s.display==='none'||s.visibility==='hidden'||Number(s.opacity)===0)return false;
+        }
+        const b=el.getBoundingClientRect();
+        return b.width+b.height>0&&b.right>=bounds.left&&b.bottom>=bounds.top&&b.left<=bounds.right&&b.top<=bounds.bottom;
+      };
+      const find=(el,sel)=>[...el.querySelectorAll(sel)].filter(visible);
+      const labels=find(svg,'text').filter(e=>!e.closest('[data-role="code"],[data-role="math"],[data-role="prompt"],[data-role="formula"]'));
+      const heavy=labels.filter(e=>Number(getComputedStyle(e).fontWeight)>=600).length;
+      const colored=labels.filter(e=>{
+        const rgb=getComputedStyle(e).fill.match(/[\d.]+/g)?.slice(0,3).map(Number);
+        return rgb?.length===3&&Math.max(...rgb)-Math.min(...rgb)>55;
+      }).length;
+      const roles=k=>find(svg,'[data-role="'+k+'"]');
+      const core=roles('mechanism'), returns=roles('feedback'), receivers=roles('receiver');
+      const drawing='image,path,line,polygon,polyline,ellipse,circle,rect,use';
+      const ignored='[data-role="context"],[data-role="score"],[data-role="formula"],[data-role="table"],[data-role="explanation"],[data-role="calculation"]';
+      const painted=e=>{
+        if(e.matches('image,use'))return true;
+        const s=getComputedStyle(e);
+        return (s.stroke!=='none'&&Number(s.strokeOpacity)>0&&parseFloat(s.strokeWidth)>0)||
+          (e.localName!=='line'&&s.fill!=='none'&&Number(s.fillOpacity)>0);
+      };
+      const graphics=g=>find(g,drawing).filter(e=>!e.closest(ignored)&&painted(e));
+      const issues=[], review=[];
+      // Flag a pattern across labels, independently of the validity of any one quantity.
+      const countHeadings=labels.filter(e=>/^(?:one|two|three|four|single|dual)\s+[a-z]/i.test(e.textContent.trim()));
+      if(countHeadings.length>=2)review.push('repeated-count-headings');
+      if(labels.length>=8&&heavy>labels.length*.60)review.push('bold-dominates');
+      if(labels.length>=8&&colored>labels.length*.30)review.push('color-dominates');
+      if(!core.length)issues.push('missing-mechanism');
+      const regions=core.map(g=>{
+        const parts=graphics(g);
+        const evidence=find(g,'[data-role="evidence"]').filter(e=>!e.closest(ignored)&&
+          ((e.matches(drawing)&&painted(e))||graphics(e).length));
+        if(!evidence.length)issues.push('missing-evidence:'+g.id);
+        if(!parts.some(el=>!el.closest('[data-role="evidence"]')&&!el.matches('rect,image')))
+          issues.push('missing-operation:'+g.id);
+        return {id:g.id,evidence:evidence.length,graphics:parts.length,images:parts.filter(el=>el.matches('image')).length};
+      });
+      if(find(svg,'image').length&&!regions.some(region=>region.images))
+        review.push('inspect-scene-to-mechanism-link');
+      // Flag dense word/box grids even in legacy SVGs without review markup.
+      const boxGroups=find(svg,'g[id]').filter(g=>{
+        if(find(g,'image').length||find(g,'text').length<4)return false;
+        const parts=graphics(g);
+        return parts.length>=10&&parts.filter(x=>x.localName==='rect').length>=parts.length*.58;
+      }).map(g=>g.id);
+      if(boxGroups.length)review.push('inspect-box-grids');
+      const loopClaim=labels.some(t=>/closed[-\s]?loop|repeat with a new|re[- ]?observe|闭环|重新观测/i.test(t.textContent));
+      if(loopClaim&&!returns.length)issues.push('loop-without-return');
+      const near=(p,b)=>Math.hypot(Math.max(0,b.left-p.x,p.x-b.right),Math.max(0,b.top-p.y,p.y-b.bottom))<=bounds.width*.018;
+      for(const group of returns){
+        const candidates=find(group,'path,line,polyline');
+        if(group.matches('path,line,polyline'))candidates.push(group);
+        const hit=candidates.some(p=>{
+          if(getComputedStyle(p).stroke==='none'||!painted(p)||p.closest(ignored))return false;
+          const length=p.getTotalLength(),matrix=p.getScreenCTM();
+          const end=p.getPointAtLength(length).matrixTransform(matrix);
+          const start=p.getPointAtLength(0).matrixTransform(matrix);
+          return receivers.some(v=>{
+            if(v.matches('text,tspan')||(!v.matches(drawing)&&!find(v,drawing).some(painted)))return false;
+            const b=v.getBoundingClientRect();
+            return near(end,b)&&!near(start,b);
+          });
+        });
+        if(!hit)issues.push('check-feedback-end:'+group.id);
+      }
+      return {labels:labels.length,heavy,colored,regions,boxGroups,loopClaim,returns:returns.length,
+        receivers:receivers.length,issues,review};
+    });
     fs.mkdirSync(out,{recursive:true});
     const stem=path.join(out,file.name);
     const png=await page.locator('body > svg').screenshot({animations:'disabled',omitBackground:false});
@@ -217,6 +294,13 @@ async function run(){
     }
     report.detailPreview=await proof(['context'],'.detail.png');
     report.flowPreview=await proof(quantitative,'.flow.png');
+    if(embodied){
+      const hide=['text',...quantitative.concat('context').map(role=>'[data-role="'+role+'"]')];
+      const style=hide.map(s=>'body > svg '+s).join(',')+'{opacity:0!important}';
+      const proof=await page.locator('body > svg').screenshot({style,animations:'disabled'});
+      fs.writeFileSync(stem+'.mechanism.png',printSize(proof,+mm).data);
+      report.mechanismPreview=file.name+'.mechanism.png';
+    }
     if(publish){
       const {PDFDocument}=require(require.resolve('pdf-lib',{paths:search}));
       const [w,h]=report.viewBoxSize;
@@ -244,7 +328,8 @@ async function run(){
     }
     fs.writeFileSync(stem+'.qa.json',JSON.stringify(report,null,2));
     console.log(JSON.stringify(report));
-    if(report.offCanvasText.length||report.duplicateIds.length||report.missingIds.length)process.exitCode=1;
+    if(report.offCanvasText.length||report.duplicateIds.length||report.missingIds.length||
+       (embodied&&report.design.issues.length))process.exitCode=1;
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e.message);process.exitCode=2});

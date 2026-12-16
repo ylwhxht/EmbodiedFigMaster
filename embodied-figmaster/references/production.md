@@ -6,6 +6,14 @@
 
 ## 先做局部
 
+先打开[织物特写](landmark.png)和[抓握接触](contact.png)校准局部表现。完整系统图先读[按方法选择证据](decisions.md)。把真实操作画在独立组中，供去字预览和复核。以 Python 的 Diagram 为例，沿用原有 group 接口。在其他 SVG 工具中等价地在 `<g>` 写 `data-role`。角色只标原有画面，不改变绘制顺序，也不要求套框。
+
+- `with f.group('local',role='mechanism'):` 包住体现方法差异的局部。其内部用 `with f.group('support',role='evidence'):` 单独包住实际用于判断的场景、物件、图数据或轨迹。在 evidence 组外、mechanism 组内独立画操作的矢量图形，如对齐线、投影、前后轮廓或指向具体动作的箭头。整张画布、纯文字、空边框不能当作机制。
+- 只将可暂时移除的外围输入与结局标为 `context`。证据即使是照片也要留在机制里。不要把唯一的技术细节放在标题中。
+- 有回路时，用 `role='receiver'` 包住下一步的具体输入。用 `role='feedback'` 单独包住从新观测或状态回到该输入的一条完整有向折线，如在组内调用 `f.arrow([...])`。让线从实际来源出发，末端接近接收对象边缘。避免指到分区标题、画布或留白。多条反馈分组。纯前向方法不添加这些标记。
+- `--embodied` 在报告的 `design.issues` 记录缺失机制、缺少局部证据、缺少独立操作图形及回线落点问题，返回非零退出码。根据上下文修复，不用空组、虚构路径或删除标签规避。对于不受控的旧 SVG、整页海报、仅做局部修改等，可用普通预检，再人工复核。
+- `design.review` 提醒复查粗体占比过高、彩色正文过密和矩形集中的区域。它们是排查线索，不是设计配额。若强调彼此抢夺注意力，恢复次要文字的常规字重。保留短标题、必要的嵌套和颜色编码。程序只检查几何与声明，不能证明因果关系、真实性与美观。
+
 1. 记录论文依据、读者问题、任务案例、最重要的差异与上下游。固定尺寸、保留区和反馈通道。新图默认 2048 × 1152。印刷宽度用实际版心乘排版比例。若未提供，先按 178 mm 估算并注明。用户指定的其他尺寸或已认可的改稿优先。
 2. 复杂素材按[取景和动作](art-direction.md)制作。先查看最关键的两帧和动作在实际大小下是否足以解释判断。技术示意可以由匹配的分镜组成。精确测量和数据图只用可验证材料。保留原片与生成条件，分别保存透明物件和取景。
 3. 用矢量工具组装。普通内容先靠距离和对齐分组。框仅在范围不清或需要强调时出现。按技术归属为取景、标记、动作、关系边和反馈线分组。图片不能烘焙图内标签。文字、公式、算子、箭头、节点与数据图可分别修改，复杂素材可以独立替换。箭头要有实际接收点。
@@ -19,13 +27,13 @@
 node scripts/sheets.cjs project/cuts.json project/art
 python scripts/check_sources.py project/frame.svg --new-dir project/art --out project/trace.json
 python scripts/inspect_layers.py project/frame.svg
-node scripts/svg-check.cjs project/frame.svg project/print 178 7 4205 --paper
+node scripts/svg-check.cjs project/frame.svg project/print 178 7 4205 --paper --embodied
 node scripts/editor.cjs project/editor.html project/frame.svg
 ```
 
-第一行仅用于分镜素材，清单见素材指南。第二、三行检查自包含性与图层。新项目位图在 inspect_layers 中可能显示未登记，需用 check_sources 对照本次真实文件。第四行参数分别为印刷宽度 mm、字号警戒 pt 和 PNG 像素宽度。按 600 ppi 导出时像素宽约为 mm × 600 ÷ 25.4。去掉 `--paper` 仅导出 PNG 和常规检查。最后一行可打包离线编辑器。
+第一行仅用于分镜素材，清单见素材指南。第二、三行检查自包含性与图层。新项目位图在 inspect_layers 中可能显示未登记，需用 check_sources 对照本次真实文件。第四行参数分别为印刷宽度 mm、字号警戒 pt 和 PNG 像素宽度。按 600 ppi 导出时像素宽约为 mm × 600 ÷ 25.4。去掉 `--paper` 会跳过 PDF、缩图和灰度导出，`--embodied` 仍可独立使用。最后一行可打包离线编辑器。
 
-用 Python 组装时将技能 scripts 目录加入 sys.path。从 `illustrated` 导入 `Diagram`。使用 `Diagram(2048,1152,'Title',178,font='Comic Sans MS')`，或按信息量选 Arial、Comic Neue、Times New Roman。PEN_REGULAR 与 PEN_BOLD 可指向实际字体文件。文字超过可用区域时先缩短标签。示例片段如下。
+用 Python 组装时将技能 scripts 目录加入 sys.path。从 `illustrated` 导入 `Diagram`。使用 `Diagram(2048,1152,'Title',178,font='Comic Sans MS')`，或使用 Comic Neue。PEN_REGULAR 与 PEN_BOLD 可指向实际字体文件。文字超过可用区域时先缩短标签。示例片段如下。
 
 ```python
 with f.group('candidate-a'):
@@ -40,7 +48,11 @@ with f.group('candidate-a'):
 
 对照原文读一遍分支和反馈。若标签仍靠读者猜动作、对象或判断依据，按[图内短句](grammar.md)改写，必要时删去重复说明。用 svg-check.cjs 时，查看 `.qa.json` 的 `reviewWording`，逐项确认数量是否影响决策、并列词是否交代了具体关系。提示仅用于定位英文句式，允许必要的技术用语。脚本不会改写文字，也不能判定图意。没有提示也要核对图文，改完重新检查排版。
 
+打开 `.mechanism.png`，对照原图看隐藏文字、外围场景和演算后，关键差异是否仍能定位。问“哪条线把哪个量落实在物体的哪处？”只能指向照片顺序或图外说明时，重做证据和操作的对应，再检查下一版。技术上必须保留的符号和说明在正式图中照常显示。
+
 ## 五轮目视复核
+
+先读 `reviewWording`。同一图里多个 “One …” 可能各自为真，但一起读只剩点数。标题交代作用，数量靠近真正受其约束的对象。检查 `design.review` 中的 `repeated-count-headings` 时，优先删改无信息增量的计数，不改原始用户指令、真实单位、科学术语和必要的维度。
 
 - **缩读** 打开 `.quarter.png`（设计宽度的 25%）。读者能先找到贡献，顺着主标题与箭头说明任务、改变及后果。核对报告中 wide16by9，非默认比例应有实际依据。
 - **局部与归属** 单看每个核心局部，输入、证据、动作、结果都能定位。遮掉底框后，靠距离仍能分辨归属。沿出口反查来源，尤其检查互斥出口、训练支路、并行条件和回写时刻。

@@ -82,14 +82,69 @@ def check_embodied_labels(node):
         '<text x="10" y="105">4 cm shift</text>'
         '<text data-role="prompt" x="10" y="140">Two cups on the tray</text>'
         '<g data-role="code"><text x="10" y="175">state, reward, done = step()</text></g>'
-        '<text x="10" y="210">Recheck the grip before lifting</text></svg>',
+        '<text x="10" y="210">Recheck the grip before lifting</text>'
+        '<text id="count" x="375" y="210">Single target</text></svg>',
         encoding="utf-8",
     )
     before = probe.read_bytes()
     run(node, SCRIPTS / "svg-check.cjs", probe, OUT / "check", "178", "7", "900")
     qa = json.loads((OUT / "check/embodied-labels.qa.json").read_text(encoding="utf-8"))
-    require({x["id"] for x in qa["reviewWording"]} == {"summary", "list"}, "Review label flags")
-    require(probe.read_bytes() == before and qa["numberOfTexts"] == 6, "Labels were modified")
+    require({x["id"] for x in qa["reviewWording"]} == {"summary", "list", "count"}, "Review label flags")
+    require("repeated-count-headings" in qa["design"]["review"], "Repeated counts need a second read")
+    require(probe.read_bytes() == before and qa["numberOfTexts"] == 7, "Labels were modified")
+    without = OUT / "literal-count.svg"
+    without.write_text(probe.read_text(encoding="utf-8").replace("Single target", "Chosen target"), encoding="utf-8")
+    run(node, SCRIPTS / "svg-check.cjs", without, OUT / "check", "178", "7", "900")
+    clean = json.loads((OUT / "check/literal-count.qa.json").read_text(encoding="utf-8"))
+    require("repeated-count-headings" not in clean["design"]["review"], "Do not count literal prompts")
+
+
+def check_mechanism(node):
+    """Check what survives masking and what makes a return line actionable."""
+    src = OUT / "mechanism.svg"
+    dest = OUT / "check"
+
+    def check(svg, issue=None):
+        before = svg.encode("utf-8")
+        src.write_bytes(before)
+        result = subprocess.run([node, SCRIPTS / "svg-check.cjs", src, dest,
+                                 "178", "7", "800", "--embodied"],
+                                capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+        require(result.returncode == int(issue is not None), result.stdout + result.stderr)
+        require(src.read_bytes() == before, "Proof modified the authoring file")
+        qa = json.loads(result.stdout)
+        require(qa["design"]["issues"] == ([issue] if issue else []), qa["design"])
+        return qa
+
+    scene = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">'
+        '<rect width="800" height="400" fill="white"/>'
+        '<g data-role="context"><rect x="10" y="10" width="120" height="50"/></g>'
+        '<text x="5" y="340" font-size="32">Closed-loop execution</text>'
+        '<g data-role="receiver" transform="translate(60,100)"><circle r="30"/></g>'
+        '<g id="move" data-role="mechanism">'
+        '<g data-role="evidence"><circle cx="520" cy="150" r="50"/></g>'
+        '<path d="M430 200L480 170" stroke="black" stroke-width="3"/></g>'
+        '<g id="return" data-role="feedback" transform="translate(10,10)">'
+        '<path d="M620 180V250H50V125" fill="none" stroke="green" stroke-width="3"/>'
+        '<path d="M50 125L44 140H56Z" fill="green"/></g></svg>'
+    )
+    result = check(scene)
+    with Image.open(dest / result["mechanismPreview"]) as proof:
+        gray = proof.convert("L")
+        require(gray.getpixel((520, 150)) < 10, "Missing core evidence")
+        require(gray.getpixel((50, 30)) > 245, "Peripheral context still visible")
+        require(gray.crop((0, 300, 800, 390)).getextrema()[0] > 245, "Text still visible")
+    check(scene.replace('role="evidence"', 'role="context"'), "missing-evidence:move")
+    check(scene.replace('d="M430 200L480 170"', 'opacity="0" d="M430 200L480 170"'),
+          "missing-operation:move")
+    check(scene.replace("H50V125", "H260V125"), "check-feedback-end:return")
+    check(scene.replace('data-role="feedback"', ''), "loop-without-return")
+    check(scene.replace('data-role="mechanism"', ''), "missing-mechanism")
+    extra = ''.join(f'<text x="220" y="{i*25+32}" fill="blue" font-weight="700">{i}</text>'
+                    for i in range(10))
+    warnings = check(scene.replace('</svg>', extra + '</svg>'))["design"]["review"]
+    require(set(warnings) == {"bold-dominates", "color-dominates"}, warnings)
 
 
 def check_clearance(node):
@@ -116,8 +171,10 @@ def check_clearance(node):
     chosen = root.find(".//*[@id='chosen-route']/{*}text").text
     require(feasible == [chosen] == ["B"], "Route choice does not fit the load")
     before = svg.read_bytes()
-    run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check", "178", "7", "1800", "--paper")
+    run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check", "178", "7", "1800", "--paper", "--embodied")
     qa = json.loads((OUT / "check/clearance.qa.json").read_text(encoding="utf-8"))
+    require(len(qa["design"]["regions"]) == 2 and not qa["design"]["review"],
+            "Inspect the example's visual hierarchy and clearance evidence")
     require(before == svg.read_bytes(), "Preview changed the SVG")
     for key in ("reviewWording", "offCanvasText", "duplicateIds", "missingIds", "smallText"):
         require(not qa[key], f"Review clearance demo {key}: {qa[key]}")
@@ -134,6 +191,7 @@ def main():
     for script in SCRIPTS.glob("*.cjs"):
         run(node, "--check", script)
     check_embodied_labels(node)
+    check_mechanism(node)
     check_clearance(node)
     check_flow_preview(node)
     check_type_roles(node)

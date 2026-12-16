@@ -33,6 +33,14 @@ class PackageTests(unittest.TestCase):
                     prefixes.add(prefix)
                     with zipfile.ZipFile(path) as archive:
                         files = archive.namelist()
+                        home = prefix + "embodied-figmaster/"
+                        entry = archive.read(home + "SKILL.md").decode("utf-8")
+                        for plate in ("landmark.png", "contact.png"):
+                            study = "references/" + plate
+                            self.assertIn("(" + study + ")", entry)
+                            self.assertEqual(archive.read(home + study), (ROOT / "embodied-figmaster" / study).read_bytes())
+                        self.assertFalse(any(p.startswith(home + "references/slide") for p in files))
+                        self.assertNotIn(home + "references/private-plates.md", files)
                         self.assertEqual(
                             [p for p in files if p.endswith("/SKILL.md")],
                             [prefix + "embodied-figmaster/SKILL.md"],

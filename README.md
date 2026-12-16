@@ -1,6 +1,6 @@
 # EmbodiedFigMaster
 
-[English](README.en.md) · [Prompt 示例](#prompt-示例) · [方法图对比](#方法图对比) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
+[English](README.en.md) · [下载 Skill 1.4.0](https://github.com/ylwhxht/EmbodiedFigMaster/releases/download/v1.4.0/embodied-figmaster-1.4.0.zip) · [Prompt 示例](#prompt-示例) · [方法图对比](#方法图对比) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
 
 **把具身智能论文画成可编辑的英文方法图，让读者看清机器人观察到了什么、为什么行动、行动后有什么变化。**
 
@@ -73,13 +73,15 @@
 
 ## 开始使用
 
-从[当前源码](https://github.com/ylwhxht/EmbodiedFigMaster/archive/refs/heads/main.zip)解压后的仓库根目录运行以下命令。
+[下载 EmbodiedFigMaster 1.4.0 安装包](https://github.com/ylwhxht/EmbodiedFigMaster/releases/download/v1.4.0/embodied-figmaster-1.4.0.zip)。解压后把整个 `embodied-figmaster` 文件夹放进 `~/.agents/skills/`。打开新会话，附上论文，输入 `$embodied-figmaster` 和[绘图要求](#prompt-示例)。
+
+**已经装过旧版？** 从[当前源码](https://github.com/ylwhxht/EmbodiedFigMaster/archive/refs/heads/main.zip)解压后的仓库根目录运行下面的命令。把路径换成原来安装 Skill 的目录，安装器会先备份旧版。
 
 ```sh
-python tools/install.py --dest "~/.agents/skills" --apply
+python tools/install.py --dest "~/.agents/skills" --upgrade --apply
 ```
 
-也可以把 [embodied-figmaster](embodied-figmaster/SKILL.md) 整个文件夹复制到技能目录，保留里面的 `references` 和 `scripts`。其他安装位置和可选依赖见[安装说明](docs/INSTALL.md)。
+如果画风和示例相差很大，可以先确认 Agent 读到的是 1.4.0，并且真的打开了下面两张小样。只有 `SKILL.md` 一个文件会缺少小样、画法说明和导出工具。其他安装位置、字体和导出环境见[安装说明](docs/INSTALL.md)。
 
 ## Prompt 示例
 
@@ -131,7 +133,7 @@ python tools/install.py --dest "~/.agents/skills" --apply
 <details>
 <summary>这三张图当时实际用了什么 Prompt？</summary>
 
-OpenVLA、ACT 和 SuperNav 的复测各用一个新会话，使用本地 1.4.0 测试版。每个工作目录起初只有完整的 `embodied-figmaster/` 文件夹和去掉原图、图注的论文文字 `method.txt`。三个 Agent 收到的指令相同，任务示例和构图由它们各自选择。下面将路径换成了占位符，并分行显示。
+OpenVLA、ACT 和 SuperNav 分别在新会话里绘制。三次复测所用的 Skill 入口、两幅教学小样和绘图脚本都与 1.4.0 公开版一致。每个工作目录起初只有完整的 `embodied-figmaster/` 文件夹和去掉原图、图注的论文文字 `method.txt`。三个 Agent 收到的指令相同，任务示例和构图由它们各自选择。下面将路径换成了占位符，并分行显示。
 
 ```text
 用 $embodied-figmaster 给 method.txt 里的论文绘制一张英文方法总图，交付完整图件。
@@ -143,7 +145,7 @@ OpenVLA、ACT 和 SuperNav 的复测各用一个新会话，使用本地 1.4.0 �
 完成后告知交付路径和实际未完成的检查。
 ```
 
-1.4.0 测试版要求 Agent 动笔前先打开两幅小样。仓库的 1.2.2 版也有这两张图，入口文档里却没有明确写出这一步。上面的通用 Prompt 把看小样、分开制作素材和检查成稿都写了进去。不同会话里的构图和细节仍会有差异。
+1.4.0 已经把看小样、单独制作素材和检查成稿写进绘图流程。三次复测只提供了论文文字，场景和机器人姿态由 Agent 用图像工具另行制作。可用工具、字体和选取的案例都会影响成图。
 
 </details>
 
