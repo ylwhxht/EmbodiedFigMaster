@@ -1,27 +1,44 @@
 # EmbodiedFigMaster
 
-[中文](README.md) · [Prompt examples](#prompt-examples) · [Five papers](#five-papers-two-ways-to-draw-each-method) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
+[中文](README.md) · [Prompt examples](#prompt-examples) · [Compare figures](#method-figure-comparison) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
 
 **Turn an embodied AI paper into an editable system figure that shows what the robot observed, why it acted and what changed next.**
 
-## Five papers, two ways to draw each method
+## Method figure comparison
 
-Each pair uses the same task and scene assets. The upper figure uses [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills) (`ccf-figure-table`) to show the model architecture and computations. The lower figure uses **EmbodiedFigMaster** to show what the robot observes, decides and does. Click any poster to view the full-resolution PNG.
+Each pair uses the same task and scene assets. The first figure comes from the **EmbodiedFigMaster 1.4.0** test run. The second was drawn with `ccf-figure-table` from [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills). Click either figure for the full-resolution PNG.
 
-<p align="center">
-  <a href="docs/comparison/00-Cover.png"><img src="docs/comparison/00-Cover.png" width="400" alt="Cover · OpenVLA action decoding in detail"></a>
-  <a href="docs/comparison/01-pi05.png"><img src="docs/comparison/01-pi05.png" width="400" alt="π0.5 · From choosing a subtask to picking up the cup"></a>
-</p>
+[SuperNav](#supernav)　·　[ACT](#act)　·　[OpenVLA](#openvla)
 
-<p align="center">
-  <a href="docs/comparison/02-OpenVLA.png"><img src="docs/comparison/02-OpenVLA.png" width="400" alt="OpenVLA · From action tokens to lowering the gripper"></a>
-  <a href="docs/comparison/03-GR00T-N1.png"><img src="docs/comparison/03-GR00T-N1.png" width="400" alt="GR00T N1 · Four updates and a sixteen-step grasp"></a>
-</p>
+### SuperNav
 
-<p align="center">
-  <a href="docs/comparison/04-Diffusion-Policy.png"><img src="docs/comparison/04-Diffusion-Policy.png" width="400" alt="Diffusion Policy · Predict sixteen steps and execute eight before observing again"></a>
-  <a href="docs/comparison/05-VoxPoser.png"><img src="docs/comparison/05-VoxPoser.png" width="400" alt="VoxPoser · Plan a path around the vase to the drawer handle"></a>
-</p>
+**EmbodiedFigMaster** Glass blocks the direct route. In the center panel, the target moves from the orange point on the sofa to the green point in the doorway.
+
+[![SuperNav · EmbodiedFigMaster · Two views mark the red sofa behind glass and the doorway](docs/comparison/supernav/embodiedfigmaster.png)](docs/comparison/supernav/embodiedfigmaster.png)
+
+**CCF-A-Skills** The bottom row traces how feedback from a blocked move leads to a new navigation command.
+
+[![SuperNav · CCF-A-Skills · View selection, motion execution and feedback after a blocked move](docs/comparison/supernav/ccf-a-skills.png)](docs/comparison/supernav/ccf-a-skills.png)
+
+### ACT
+
+**EmbodiedFigMaster** Read across the orange row. Three predictions for time *t* show slightly different wrist poses as the right arm presses the battery into the remote.
+
+[![ACT · EmbodiedFigMaster · Right wrist poses aligned across the orange row during battery insertion](docs/comparison/act/embodiedfigmaster.png)](docs/comparison/act/embodiedfigmaster.png)
+
+**CCF-A-Skills** Read down the orange column. For the three predictions at time *t*, the weights on the right give earlier predictions more influence.
+
+[![ACT · CCF-A-Skills · An orange column of overlapping predictions and the temporal ensemble weights](docs/comparison/act/ccf-a-skills.png)](docs/comparison/act/ccf-a-skills.png)
+
+### OpenVLA
+
+**EmbodiedFigMaster** The tabletop and initial gripper pose stay the same. The gripper reaches left for the eggplant and right for the red bottle.
+
+[![OpenVLA · EmbodiedFigMaster · The gripper reaches left for the eggplant or right for the red bottle](docs/comparison/openvla/embodiedfigmaster.png)](docs/comparison/openvla/embodiedfigmaster.png)
+
+**CCF-A-Skills** Both instructions share the same visual features. Follow action tokens *k* and *m* through the lateral bins to see how each reach is decoded.
+
+[![OpenVLA · CCF-A-Skills · Shared visual encoding and lateral action decoding for two instructions](docs/comparison/openvla/ccf-a-skills.png)](docs/comparison/openvla/ccf-a-skills.png)
 
 ## What sets it apart
 

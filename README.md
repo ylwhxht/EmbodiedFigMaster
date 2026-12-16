@@ -1,27 +1,44 @@
 # EmbodiedFigMaster
 
-[English](README.en.md) · [Prompt 示例](#prompt-示例) · [五篇论文对比](#五篇论文两种画法) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
+[English](README.en.md) · [Prompt 示例](#prompt-示例) · [方法图对比](#方法图对比) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
 
 **把具身智能论文画成可编辑的英文方法图，让读者看清机器人观察到了什么、为什么行动、行动后有什么变化。**
 
-## 五篇论文，两种画法
+## 方法图对比
 
-每组共用同一任务和场景素材。上图用 [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills) 的 `ccf-figure-table` 展开模型架构与计算过程，下图用 **EmbodiedFigMaster** 展示机器人如何感知、决策和行动。点击图片查看高清原图。
+每组用同一个任务和同一组场景素材。上图为 **EmbodiedFigMaster 1.4.0** 的复测原图，下图用 [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills) 的 `ccf-figure-table` 绘制。点击图片查看高清原图。
 
-<p align="center">
-  <a href="docs/comparison/00-Cover.png"><img src="docs/comparison/00-Cover.png" width="400" alt="封面 · OpenVLA 动作解码局部对照"></a>
-  <a href="docs/comparison/01-pi05.png"><img src="docs/comparison/01-pi05.png" width="400" alt="π0.5 · 从选择子任务到拿起杯子"></a>
-</p>
+[SuperNav](#supernav)　·　[ACT](#act)　·　[OpenVLA](#openvla)
 
-<p align="center">
-  <a href="docs/comparison/02-OpenVLA.png"><img src="docs/comparison/02-OpenVLA.png" width="400" alt="OpenVLA · 从动作词元到夹爪下降"></a>
-  <a href="docs/comparison/03-GR00T-N1.png"><img src="docs/comparison/03-GR00T-N1.png" width="400" alt="GR00T N1 · 区分四次更新与十六步抓取动作"></a>
-</p>
+### SuperNav
 
-<p align="center">
-  <a href="docs/comparison/04-Diffusion-Policy.png"><img src="docs/comparison/04-Diffusion-Policy.png" width="400" alt="Diffusion Policy · 预测十六步，执行八步再观察"></a>
-  <a href="docs/comparison/05-VoxPoser.png"><img src="docs/comparison/05-VoxPoser.png" width="400" alt="VoxPoser · 规划绕开花瓶、靠近抽屉把手的路径"></a>
-</p>
+**EmbodiedFigMaster**　机器人先选中红沙发上的橙点。玻璃挡住了去路，它又选了门口的绿点。
+
+[![SuperNav · EmbodiedFigMaster · 玻璃后的红沙发和门口的两个导航落点](docs/comparison/supernav/embodiedfigmaster.png)](docs/comparison/supernav/embodiedfigmaster.png)
+
+**CCF-A-Skills**　下方的反馈回路展示了机器人受阻后如何重新选择视图和落点。
+
+[![SuperNav · CCF-A-Skills · 视图选择、运动执行与受阻反馈](docs/comparison/supernav/ccf-a-skills.png)](docs/comparison/supernav/ccf-a-skills.png)
+
+### ACT
+
+**EmbodiedFigMaster**　橙色行里，三次预测的右腕姿态都对应时刻 *t*。右图中，左手扶稳遥控器，右手压入电池。
+
+[![ACT · EmbodiedFigMaster · 双臂安装电池，橙色行对齐同一时刻的右腕姿态](docs/comparison/act/embodiedfigmaster.png)](docs/comparison/act/embodiedfigmaster.png)
+
+**CCF-A-Skills**　橙色列里是对时刻 *t* 的三次预测。对照右侧的权重可以看到，越早做出的预测，权重越大。
+
+[![ACT · CCF-A-Skills · 动作序列中的橙色列与时间集成权重](docs/comparison/act/ccf-a-skills.png)](docs/comparison/act/ccf-a-skills.png)
+
+### OpenVLA
+
+**EmbodiedFigMaster**　桌面和夹爪的起点相同。指令要求拿茄子时，夹爪往左移。换成红瓶，夹爪就往右移。
+
+[![OpenVLA · EmbodiedFigMaster · 同一桌面上，夹爪向左取茄子或向右取红瓶](docs/comparison/openvla/embodiedfigmaster.png)](docs/comparison/openvla/embodiedfigmaster.png)
+
+**CCF-A-Skills**　两条指令共用同一组视觉特征。在这个例子里，横向动作词元 *k* 对应向左移，*m* 对应向右移。
+
+[![OpenVLA · CCF-A-Skills · 共享视觉编码和两条指令的横向动作解码](docs/comparison/openvla/ccf-a-skills.png)](docs/comparison/openvla/ccf-a-skills.png)
 
 ## 我们的优点
 
