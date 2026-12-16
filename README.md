@@ -1,8 +1,27 @@
 # EmbodiedFigMaster
 
-[English](README.en.md) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
+[English](README.en.md) · [五篇论文对比](#五篇论文两种画法) · [我们的优点](#我们的优点) · [十二条绘图原则](#我们怎么教-ai-画图) · [安装](docs/INSTALL.md) · [可编辑示例](#可编辑示例) · [Skill 原文](embodied-figmaster/SKILL.md)
 
 **把具身智能论文画成可编辑的英文方法图，让读者看清机器人观察到了什么、为什么行动、行动后有什么变化。**
+
+## 五篇论文，两种画法
+
+每组共用同一任务和场景素材。上图用 [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills) 的 `ccf-figure-table` 展开模型架构与计算过程，下图用 **EmbodiedFigMaster** 展示机器人如何感知、决策和行动。点击图片查看高清原图。
+
+<p align="center">
+  <a href="docs/comparison/00-Cover.png"><img src="docs/comparison/00-Cover.png" width="400" alt="封面 · OpenVLA 动作解码局部对照"></a>
+  <a href="docs/comparison/01-pi05.png"><img src="docs/comparison/01-pi05.png" width="400" alt="π0.5 · 从选择子任务到拿起杯子"></a>
+</p>
+
+<p align="center">
+  <a href="docs/comparison/02-OpenVLA.png"><img src="docs/comparison/02-OpenVLA.png" width="400" alt="OpenVLA · 从动作词元到夹爪下降"></a>
+  <a href="docs/comparison/03-GR00T-N1.png"><img src="docs/comparison/03-GR00T-N1.png" width="400" alt="GR00T N1 · 区分四次更新与十六步抓取动作"></a>
+</p>
+
+<p align="center">
+  <a href="docs/comparison/04-Diffusion-Policy.png"><img src="docs/comparison/04-Diffusion-Policy.png" width="400" alt="Diffusion Policy · 预测十六步，执行八步再观察"></a>
+  <a href="docs/comparison/05-VoxPoser.png"><img src="docs/comparison/05-VoxPoser.png" width="400" alt="VoxPoser · 规划绕开花瓶、靠近抽屉把手的路径"></a>
+</p>
 
 ## 我们的优点
 

@@ -11,6 +11,12 @@ README.md
 docs/INSTALL.md
 docs/clearance.png
 docs/clearance.svg
+docs/comparison/00-Cover.png
+docs/comparison/01-pi05.png
+docs/comparison/02-OpenVLA.png
+docs/comparison/03-GR00T-N1.png
+docs/comparison/04-Diffusion-Policy.png
+docs/comparison/05-VoxPoser.png
 embodied-figmaster/LICENSE
 embodied-figmaster/SKILL.md
 embodied-figmaster/agents/openai.yaml

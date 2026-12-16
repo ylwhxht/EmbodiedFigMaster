@@ -1,8 +1,27 @@
 # EmbodiedFigMaster
 
-[中文](README.md) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
+[中文](README.md) · [Five papers](#five-papers-two-ways-to-draw-each-method) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
 
 **Turn an embodied AI paper into an editable system figure that shows what the robot observed, why it acted and what changed next.**
+
+## Five papers, two ways to draw each method
+
+Each pair uses the same task and scene assets. The upper figure uses [CCF-A-Skills](https://github.com/mikubaka88/CCFA-Skills) (`ccf-figure-table`) to show the model architecture and computations. The lower figure uses **EmbodiedFigMaster** to show what the robot observes, decides and does. Click any poster to view the full-resolution PNG.
+
+<p align="center">
+  <a href="docs/comparison/00-Cover.png"><img src="docs/comparison/00-Cover.png" width="400" alt="Cover · OpenVLA action decoding in detail"></a>
+  <a href="docs/comparison/01-pi05.png"><img src="docs/comparison/01-pi05.png" width="400" alt="π0.5 · From choosing a subtask to picking up the cup"></a>
+</p>
+
+<p align="center">
+  <a href="docs/comparison/02-OpenVLA.png"><img src="docs/comparison/02-OpenVLA.png" width="400" alt="OpenVLA · From action tokens to lowering the gripper"></a>
+  <a href="docs/comparison/03-GR00T-N1.png"><img src="docs/comparison/03-GR00T-N1.png" width="400" alt="GR00T N1 · Four updates and a sixteen-step grasp"></a>
+</p>
+
+<p align="center">
+  <a href="docs/comparison/04-Diffusion-Policy.png"><img src="docs/comparison/04-Diffusion-Policy.png" width="400" alt="Diffusion Policy · Predict sixteen steps and execute eight before observing again"></a>
+  <a href="docs/comparison/05-VoxPoser.png"><img src="docs/comparison/05-VoxPoser.png" width="400" alt="VoxPoser · Plan a path around the vase to the drawer handle"></a>
+</p>
 
 ## What sets it apart
 
