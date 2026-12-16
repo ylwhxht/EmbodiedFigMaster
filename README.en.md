@@ -1,6 +1,6 @@
 # EmbodiedFigMaster
 
-[中文](README.md) · [Five papers](#five-papers-two-ways-to-draw-each-method) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
+[中文](README.md) · [Prompt examples](#prompt-examples) · [Five papers](#five-papers-two-ways-to-draw-each-method) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
 
 **Turn an embodied AI paper into an editable system figure that shows what the robot observed, why it acted and what changed next.**
 
@@ -62,14 +62,87 @@ Extract the [current source](https://github.com/ylwhxht/EmbodiedFigMaster/archiv
 python tools/install.py --dest "~/.agents/skills" --apply
 ```
 
-Alternatively, copy the entire `embodied-figmaster` folder to your skills directory. Open a new session and supply the paper or method text.
+Alternatively, copy the entire [embodied-figmaster](embodied-figmaster/SKILL.md) folder into your skills directory, including `references` and `scripts`. See [installation instructions](docs/INSTALL.md) for other locations and optional dependencies.
+
+## Prompt examples
+
+Start a new chat, attach one paper as a PDF or paste its text, then copy the prompt below. For detailed scenes and poses, the agent needs tools to view images, create individual assets and export vector artwork. The two studies, [appearance and identity](embodied-figmaster/references/landmark.png) and [contact and correction](embodied-figmaster/references/contact.png), come with the skill.
 
 ```text
-Use $embodied-figmaster to draw an English system figure for the following paper.
-Use only the text. Exclude the original figures and their captions.
-Show the observation that changes the robot's decision and what happens next.
-Deliver an editable SVG, a PDF and a high-resolution PNG.
+Use $embodied-figmaster to draw a 16∶9 landscape method overview in English for the
+paper I supplied. Read the title, abstract, introduction and method text. Skip the
+paper’s figures and captions.
+
+Before drawing, open references/landmark.png and references/contact.png in the skill
+with an image viewer. Study how the scenes, close-ups, actions and annotations fit
+together. Match the type, colors, line work and level of detail. Choose the layout and
+modules to suit this paper. Do not reuse the artwork from the studies.
+
+Choose a concrete task from the paper. Readers should be able to follow the method from
+the module names and a short description of each. Draw the hardest step first. Check
+whether a reader can see why the robot acts as it does before assembling the rest of the
+figure. Inside each relevant module, show what the robot can observe, what it compares
+or computes and the resulting action. Familiar networks can be named briefly. Separate
+training from execution. Identify synthetic scenes and actions as illustrations in the
+caption.
+
+Use image tools to create the scene first. Use it as a reference for transparent cutouts
+of the objects and robot poses. Assemble the figure with vector tools. Use one typeface
+throughout, such as Comic Sans MS or Comic Neue for an illustrated figure. Keep text
+near black and reserve color for a few headings. Keep labels, arrows, paths and nodes
+individually editable. Do not generate the whole figure as a bitmap. Open the exported
+figure. Is the key change clear with equations and scores hidden? Can readers follow the
+arrows at reduced size? Fix any issues before delivering a high-resolution PNG, a vector
+PDF, a grouped editable SVG and a short caption.
 ```
+
+**If you have a specific question in mind, add a sentence about it.** The following examples were written after looking at the finished drawings. Pick the one that fits your paper.
+
+**OpenVLA**
+
+```text
+Keep the initial gripper pose and the tabletop scene fixed. Show an eggplant, a red
+bottle and a pot. Compare instructions to put either the eggplant or the bottle in the
+pot. Trace the lateral action token to its bin and show which way the gripper moves in
+each trial.
+```
+
+**ACT**
+
+```text
+Use two arms inserting a battery into a remote. Pick an execution time and align the
+right wrist poses predicted for that instant by successive queries. Show how the
+weighted predictions determine the current joint target, with the left arm steadying the
+remote and the right pressing the battery in.
+```
+
+**SuperNav**
+
+```text
+A robot sees a red sofa through glass but cannot approach it directly. Mark the initial
+target point and the revised point in the doorway. Show how feedback from the blocked
+move informs the next decision. Connect the new point to the executor. The detour is an
+illustrative example.
+```
+
+<details>
+<summary>What prompt did the three runs actually use?</summary>
+
+We tested OpenVLA, ACT and SuperNav in separate fresh sessions with a local 1.4.0 test build. Each folder initially contained the complete `embodied-figmaster/` directory and `method.txt` with the paper text stripped of figures and captions. Each agent chose its own task and layout. Here is an English translation of the [original Chinese prompt](README.md#prompt-示例), with a placeholder for the working directory.
+
+```text
+Use $embodied-figmaster to draw an English method overview for the paper in method.txt.
+Deliver the complete figure package. Your working directory is {working directory}. Use
+only embodied-figmaster/SKILL.md, its bundled resources and method.txt in that
+directory. Work and save outputs there. Do not access other projects, conversations,
+external papers, web resources, previous images or other drawing skills. Do not
+delegate. You may use local runtimes and built-in tools and read or write assets newly
+generated for this task. Report the output paths and any checks you could not complete.
+```
+
+The 1.4.0 test build explicitly asks the agent to open both studies before drawing. The 1.2.2 version in the repository includes the same images but leaves that step implicit in its main instructions. The general prompt above makes that step, asset creation and visual checks explicit. Layouts and details can still vary between runs.
+
+</details>
 
 ## Editable example
 
