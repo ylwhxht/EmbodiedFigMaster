@@ -1,0 +1,5 @@
+interface:
+  display_name: "EmbodiedFigMaster"
+  short_description: "用精致场景、机器人动作和可编辑图解讲清具身系统与决策机制"
+  brand_color: "#2456A1"
+  default_prompt: "用 $embodied-figmaster 为以下具身智能方法画英文论文系统图。用具体场景解释关键决策，按需制作独立素材，交付可编辑 SVG、PDF 和高清 PNG。"

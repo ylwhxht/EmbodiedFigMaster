@@ -4,6 +4,8 @@
 
 **Turn a method description into an editable draft for your next research discussion.** Why does one suppression rule miss the penguin behind its neighbor? [Follow the overlapping boxes](demo/nms-flow/selection.svg) to see which disappear and which change order. Edit each label, outline or arrow in the SVG. [More examples](docs/GALLERY.md)
 
+For embodied AI papers, [`$embodied-figmaster`](embodied-figmaster/SKILL.md) connects what a robot observes to decisions such as taking a detour or retrying a grasp. [Install it independently](docs/INSTALL.md) or keep using `$method-figure` for general method diagrams.
+
 ## How we teach AI to draw
 
 These ten instructions grew out of our figure revisions. You can copy this updated version into a prompt without installing the skill.

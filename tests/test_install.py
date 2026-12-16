@@ -48,6 +48,21 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(self.dest.exists())
         self.assertEqual(list(self.base.iterdir()), [self.repo])
 
+    def test_embodied_is_an_independent_install(self):
+        name = "embodied-figmaster"
+        shutil.copytree(ROOT / name, self.repo / name)
+        args = ("--dest", self.dest, "--skill", name)
+        self.cli(*args)
+        self.assertFalse(self.dest.exists())
+        self.cli(*args, "--apply")
+        self.assertFalse(self.target.exists())
+        self.cli("--dest", self.dest, "--apply")
+        self.assertIn("up to date", self.cli(*args, "--apply"))
+        for rel in ("SKILL.md", "references/both.jpg", "scripts/svg-check.cjs"):
+            self.assertEqual((self.dest / name / rel).read_bytes(), (ROOT / name / rel).read_bytes())
+        self.assertEqual((self.target / "SKILL.md").read_bytes(), (self.source / "SKILL.md").read_bytes())
+        self.cli("--dest", self.dest, "--skill", "../other", "--apply", ok=False)
+
     def test_complete_install_ignores_cache_and_repeat_is_a_noop(self):
         cache = self.source / "scripts" / "__pycache__"
         cache.mkdir(exist_ok=True)

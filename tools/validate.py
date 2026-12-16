@@ -7,9 +7,11 @@ from pathlib import Path
 
 import yaml
 from PIL import Image
+from install import SKILLS
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = "method-figure"
+SKILL = SKILLS[0]
+IMAGE_FORMATS = {".png": "PNG", ".jpg": "JPEG"}
 NAME = "FigMaster-Skill"
 MAINTAINER = "Method Figure contributors"
 
@@ -47,14 +49,19 @@ def release_files():
 def validate():
     files = release_files()
     include = set(files)
-    skill = ROOT / SKILL
-    for p in skill.rglob("*"):
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
-            require(p in include, f"Unlisted skill file: {p.name}")
+    skills = [ROOT / name for name in SKILLS]
+    for skill in skills:
+        for p in skill.rglob("*"):
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+                require(p in include, f"Unlisted skill file: {p.name}")
     for p in files:
-        if p.suffix == ".png":
+        if p.suffix in IMAGE_FORMATS:
             with Image.open(p) as im:
-                require(im.format == "PNG" and im.width >= 1200, f"Invalid plate: {p}")
+                require(im.format == IMAGE_FORMATS[p.suffix], f"Invalid image: {p}")
+                if ROOT / "embodied-figmaster" in p.parents:
+                    require(min(im.size) >= 300, f"Invalid reference cutout: {p}")
+                else:
+                    require(im.width >= 1200, f"Invalid plate: {p}")
                 im.verify()
             continue
         content = text(p)
@@ -70,8 +77,9 @@ def validate():
                 if rel and not rel.startswith(("https://", "http://")):
                     link = (p.parent / rel).resolve()
                     require(link in include, f"Broken link: {p.name} -> {rel}")
-                    if skill in p.parents:
-                        require(skill in link.parents, f"Outside standalone skill: {rel}")
+                    for skill in skills:
+                        if skill in p.parents:
+                            require(skill in link.parents, f"Outside standalone skill: {rel}")
         elif p.suffix == ".py":
             compile(content, str(p), "exec")
         elif p.suffix in {".yaml", ".yml"}:
@@ -79,41 +87,47 @@ def validate():
         elif p.suffix == ".json":
             json.loads(content)
 
+    versions = {skill.name: validate_skill(skill) for skill in skills}
+    for folder, path in [(".claude-plugin", [f"./{name}/" for name in SKILLS]), (".codex-plugin", "./")]:
+        plugin = json.loads(text(folder + "/plugin.json"))
+        require(
+            plugin["skills"] == path
+            and plugin["version"] == versions[SKILL]
+            and plugin["author"]["name"] == MAINTAINER
+            and plugin["name"] == SKILL
+            and plugin["license"] == "MIT",
+            f"Check {folder} metadata",
+        )
+    return versions, files
+
+
+def validate_skill(skill):
     doc = text(skill / "SKILL.md")
     parts = doc.split("---\n", 2)
     require(len(parts) == 3 and not parts[0] and parts[2].strip(), "Missing skill body or metadata")
     meta = yaml.safe_load(parts[1])
-    require(meta["name"] == SKILL and meta["license"] == "MIT", "Wrong skill name or license")
+    require(meta["name"] == skill.name and meta["license"] == "MIT", "Wrong skill name or license")
     require(1 <= len(meta["description"].strip()) <= 1024, "Check description length")
     version = meta["metadata"]["version"]
     require(re.fullmatch(r"\d+\.\d+\.\d+", version), "Expected a stable semantic version")
     require(meta["metadata"]["author"] == MAINTAINER, "Author mismatch")
-    require(f"## {version} " in text("CHANGELOG.md"), "Missing changelog entry")
+    heading = version if skill.name == SKILL else f"{skill.name} {version}"
+    require(f"## {heading} " in text("CHANGELOG.md"), "Missing changelog entry")
     require(
         text("LICENSE") == text(skill / "LICENSE") and MAINTAINER in text("LICENSE"),
         "Repository and standalone licenses must match",
     )
     ui = yaml.safe_load(text(skill / "agents/openai.yaml"))["interface"]
     require(
-        "$" + SKILL in ui["default_prompt"] and 25 <= len(ui["short_description"]) <= 64,
+        "$" + skill.name in ui["default_prompt"] and 25 <= len(ui["short_description"]) <= 64,
         "Check Codex UI metadata",
     )
-    for folder, path in [(".claude-plugin", ["./method-figure/"]), (".codex-plugin", "./")]:
-        plugin = json.loads(text(folder + "/plugin.json"))
-        require(
-            plugin["skills"] == path
-            and plugin["version"] == version
-            and plugin["author"]["name"] == MAINTAINER
-            and plugin["name"] == SKILL
-            and plugin["license"] == "MIT",
-            f"Check {folder} metadata",
-        )
-    return version, files
+    return version
 
 
 if __name__ == "__main__":
     try:
-        version, files = validate()
+        versions, files = validate()
     except (ValueError, OSError, KeyError, TypeError, yaml.YAMLError) as exc:
         sys.exit(f"Validation failed: {exc}")
-    print(f"Validated {SKILL} {version}: {len(files)} release files")
+    print(f"Validated {versions}: {len(files)} release files")

@@ -1,5 +1,11 @@
 # 更新记录
 
+## embodied-figmaster 1.2.2 · 2026-12-16
+
+- 新增可独立安装的 [EmbodiedFigMaster](embodied-figmaster/SKILL.md)，用于具身智能系统、空间记忆、导航和操作决策图。通过场景证据、角色动作和可编辑标注说明决策变化。
+- 在排版前校对英文标签，把触发条件、动作和反馈放到各自的位置。SVG 预检会提示复核数量开头的标题和并列清单，保留方法需要的技术数值。
+- 安装器新增 `--skill embodied-figmaster`，默认仍安装 `method-figure`。构建时为两套技能各生成独立安装包。
+
 ## 3.5.0 · 2026-12-14
 
 - 从真实改稿重写[十条原则](method-figure/references/principles.md)。先画关键操作，再接回方法主线。去掉用筛选表、逐行读分和算式链解释机制的建议。将旧版参考图移出安装包。

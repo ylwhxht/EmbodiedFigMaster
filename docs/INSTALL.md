@@ -2,7 +2,16 @@
 
 [返回首页](../README.md) · [开发与打包](../CONTRIBUTING.md)
 
-FigMaster-Skill 是仓库名，技能入口仍是 `method-figure`。要使用本次更新，请下载[当前源码](https://github.com/ylwhxht/FigMaster-Skill/archive/refs/heads/main.zip)。[v3.1.0](https://github.com/ylwhxht/FigMaster-Skill/releases/tag/v3.1.0) 保留改名前的版本和包名。此前用 Git 克隆的用户可在对应仓库内运行 `git remote set-url origin https://github.com/ylwhxht/FigMaster-Skill.git`。
+下载并解压[当前源码](https://github.com/ylwhxht/FigMaster-Skill/archive/refs/heads/main.zip)后，在仓库根目录运行安装器。通用方法图默认使用 [`$method-figure`](../method-figure/SKILL.md)。画机器人感知、导航与操作决策图时，可单独安装 [`$embodied-figmaster`](../embodied-figmaster/SKILL.md)。[v3.1.0](https://github.com/ylwhxht/FigMaster-Skill/releases/tag/v3.1.0) 保留改名前的版本和包名。
+
+## 安装 EmbodiedFigMaster
+
+```sh
+python tools/install.py --skill embodied-figmaster --dest "~/.agents/skills"
+python tools/install.py --skill embodied-figmaster --dest "~/.agents/skills" --apply
+```
+
+首行预览，第二行安装。在新会话中输入 `$embodied-figmaster` 并附论文方法。升级时也要指定 `--skill embodied-figmaster`，备份文件以对应的技能名开头。用独立安装包时直接复制整个 `embodied-figmaster` 文件夹。切分素材时需要 `sharp`，导出论文 PDF 时需要 `pdf-lib`，详见[制作与验收](../embodied-figmaster/references/production.md)。
 
 ## 选择一个安装位置
 
@@ -15,7 +24,9 @@ FigMaster-Skill 是仓库名，技能入口仍是 `method-figure`。要使用本
 | Claude Code 当前用户 | `~/.claude/skills` |
 | Claude Code 指定项目 | 目标项目的 `.claude/skills` 绝对路径 |
 
-如果现有客户端已经从另一个路径发现了 `method-figure`，请使用那个技能父目录原地升级，避免加载两份同名技能。不要把末尾的 `method-figure` 重复加到参数中。
+如果现有客户端已经从另一个路径发现了同名技能，请使用那个技能父目录原地升级，避免加载两份同名技能。不要把技能名重复加到参数中。
+
+## 安装通用版 method-figure
 
 **技能单包**　解压后，把唯一的 `method-figure` 文件夹整个复制到上表选定的位置。确认最终路径是 `技能父目录/method-figure/SKILL.md`，并且 `references`、`agents`、`scripts` 仍相邻。已有自定义版本时先备份，或使用下面的升级命令。
 

@@ -12,6 +12,7 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build"
 SCRIPTS = ROOT / "method-figure" / "scripts"
+EMBODIED = ROOT / "embodied-figmaster" / "scripts"
 
 
 def run(*args):
@@ -123,11 +124,33 @@ def check_type_roles(node):
                 "Missing text colors or strokes")
 
 
+def check_embodied_labels(node):
+    """Wording reminders must leave technical labels and the original SVG intact."""
+    probe = OUT / "embodied-labels.svg"
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    probe.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240">'
+        '<text id="summary" x="10" y="35">One camera, two routes</text>'
+        '<text id="list" x="10" y="70">Verify, report and close</text>'
+        '<text x="10" y="105">4 cm shift</text>'
+        '<text data-role="prompt" x="10" y="140">Two cups on the tray</text>'
+        '<g data-role="code"><text x="10" y="175">state, reward, done = step()</text></g>'
+        '<text x="10" y="210">Recheck the grip before lifting</text></svg>',
+        encoding="utf-8",
+    )
+    before = probe.read_bytes()
+    run(node, EMBODIED / "svg-check.cjs", probe, OUT / "check", "178", "7", "900")
+    qa = json.loads((OUT / "check/embodied-labels.qa.json").read_text(encoding="utf-8"))
+    require({x["id"] for x in qa["reviewWording"]} == {"summary", "list"}, "Review label flags")
+    require(probe.read_bytes() == before and qa["numberOfTexts"] == 6, "Labels were modified")
+
+
 def main():
     node = shutil.which("node")
     require(node, "Install Node.js 22.15 or newer")
-    for f in [*SCRIPTS.glob("*.cjs"), ROOT / "demo/nerf/engine.cjs"]:
+    for f in [*SCRIPTS.glob("*.cjs"), *EMBODIED.glob("*.cjs"), ROOT / "demo/nerf/engine.cjs"]:
         run(node, "--check", f)
+    check_embodied_labels(node)
     data = OUT / "nerf"
     if not data.exists():
         run(sys.executable, "demo/nerf/build.py")
