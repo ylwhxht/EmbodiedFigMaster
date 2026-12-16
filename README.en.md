@@ -1,33 +1,39 @@
 # EmbodiedFigMaster
 
-[中文](README.md) · [Installation](docs/INSTALL.md) · [Skill](embodied-figmaster/SKILL.md) · [Drawing principles](#how-we-teach-ai-to-draw)
+[中文](README.md) · [What sets it apart](#what-sets-it-apart) · [Drawing principles](#how-we-teach-ai-to-draw) · [Installation](docs/INSTALL.md) · [Editable example](#editable-example) · [Skill](embodied-figmaster/SKILL.md)
 
-**Turn an embodied AI method into an editable figure that shows what a robot observed, why it acted and what changed next.**
+**Turn an embodied AI paper into an editable system figure that shows what the robot observed, why it acted and what changed next.**
 
-Route A is shorter. Why does the delivery robot take route B after picking up the parcel?
+## What sets it apart
 
-[![The parcel blocks passage A but fits through B](docs/clearance.png)](docs/clearance.svg)
+We distilled lessons from successive revisions of research figures into a drawing process that different agents can follow independently.
 
-[Editable SVG](docs/clearance.svg) · [Drawing code](embodied-figmaster/scripts/illustrated.py)
+- **Teach visual style through examples.** The agent studies two illustrated modules to see how typography, color and nested frames organize detailed artwork, scene images and technical annotations. [See the visual studies](embodied-figmaster/references/visual-design.md)
+- **Give each mechanism a visual form.** Viewing cones and projections explain spatial relationships. Aligned patches and stacked features show fusion. Poses and trajectories illustrate actions, while timelines and before-and-after views reveal predictions and state updates. [Explore the drawing techniques](embodied-figmaster/references/decisions.md)
+- **Make each core module readable on its own.** Names, short descriptions and main arrows tell the overall story. A closer look at any core module reveals its input, the evidence behind a decision, the operation and its result.
+- **Keep the style consistent and the layout flexible.** The paper’s dependencies determine the main path, branches, close-ups and feedback loops. The contribution determines what gets space. No fixed task banner, module count or column layout is required.
+- **Test finished figures with independent readers.** We give a fresh agent only the skill and paper text. We compare the result with references at equal width, inspect individual modules, hide labels and check grayscale. Another agent reads the figure without seeing the paper. When readers misinterpret a step, we revise the general guidance and repeat the test in a fresh session. [Read the validation procedure](CONTRIBUTING.md#独立出图验证)
+
+Each figure comes with a grouped SVG, a vector PDF and a high-resolution PNG so collaborators can revise the artwork directly.
 
 ## How we teach AI to draw
 
-These twelve principles grew out of actual figure revisions. You can copy them into a prompt even without installing the skill.
+These twelve instructions draw on repeated figure revisions and two rounds of independent blind testing. You can send them to an AI along with your paper, even without installing the skill.
 
 **Design priorities**　Technical accuracy › clarity of the contribution › layout and page fit › artwork and visual hierarchy › secondary details
 
-1. **Identify the change.** Read the title, abstract, introduction and method. Locate the original limitation, where the new component intervenes, what it changes and which step uses its output. Distinguish training from inference and current reads from later updates. Omit unsupported details.
-2. **Design for two reading depths.** Use module names to orient readers and put a short verb–object phrase beside each name to explain its function. Connect the main steps with brief labels. Expand the harder steps in place or below the main path. Carry a concrete example through the relevant modules so readers can track how the same object changes.
-3. **Let the method determine the layout.** Start with a 16∶9 landscape canvas unless a publication format or approved draft calls for another size. Choose a close-up, parallel comparison, branching path, sequence or feedback loop to fit the dependencies. Study references for visual emphasis, density, artwork and labeling. Choose the columns and module count afresh.
-4. **Group by proximity.** Align related parts, use common baselines and leave room between groups for connections. Add a light background or outline where it clarifies ownership. Use nested frames only when the inner operation belongs to the enclosing one.
-5. **Give the contribution visual priority.** Compress routine operations into familiar shapes and short names. Reserve space for the comparisons that require reasoning. Equal widths help direct comparisons, but routine steps need less visual emphasis.
-6. **Show a complete decision where the innovation occurs.** Draw the input state, evidence, operation, change and downstream consequence. Compare the same object under different conditions to explain occlusion, filtering, aggregation or reordering. A highlighted winner alone leaves the reason unclear.
-7. **Refine the views and poses that matter.** Establish the scene, then use it as a reference for isolated objects and robot poses. Keep lighting, materials, proportions and spatial relationships consistent. Use verified data for calibrated projections, measured results and exact geometry.
-8. **Match the graphic to the information.** Use stacked planes for features, strips for tokens, nodes and edges for relations, and projections or viewing cones for spatial evidence. Keep operators compact. Readers should be able to follow the mechanism without deciphering long equations or rows of scores.
-9. **Explain dependencies with connections.** Label branch conditions and show which inputs meet. Give each direction of an exchange its own label. Show where feedback returns and when it takes effect. Use leaders or matching identifiers for close-ups and keep labels beside what they explain.
-10. **Keep the visual language consistent.** Use English by default. Choose one main typeface, such as Comic Sans MS or Comic Neue for short illustrated labels, or Arial or Times New Roman for dense diagrams. Keep most text near black and reserve color for emphasis. Check that the hierarchy survives in grayscale.
-11. **Inspect the rendered figure.** At 25% scale, find the main contribution. Inspect the local operation alone, then cover formulas, scores and long explanations. Compare with references at equal width and check the final print size for cropping, crossings, overlaps and missing glyphs.
-12. **Deliver editable parts and revise locally.** Supply a high-resolution PNG, a PDF with vector lines and text, and a source file with editable labels, equations, frames, arrows, nodes and charts. Keep complex artwork replaceable. Edit a label, move a node, save and reopen. Preserve approved elements and recheck affected connectors and crops.
+1. **Locate the change the paper introduces.** Read the title, abstract, introduction and method. Identify when the previous approach struggles, where the new mechanism intervenes, what changes and which step uses the result. Distinguish training from inference and current reads from later updates. Omit unsupported details.
+2. **Design for a quick read and a closer look.** Pair each module name with a short phrase describing its action. Readers should be able to follow the method from headings and main arrows alone, then inspect any core module to see the evidence behind the decision. Carry a revealing example through related modules.
+3. **Learn the style from references and the layout from the paper.** Inspect the lettering, palette, line work, nested frames, artwork and balance of images and text. Let dependencies determine close-ups, comparisons, branches and loops. Choose the placement of the task, module count and columns afresh. Start in 16∶9 landscape unless a specified format or approved draft takes precedence.
+4. **Show which elements belong together.** Align related objects, operations and labels. Leave space between groups for connections. Use light fills and outlines where a boundary helps, and nest each operation within the module it belongs to. The grouping should still be clear without the fills.
+5. **Give space to the hardest inference.** Condense routine networks and preprocessing into familiar shapes or brief names. Enlarge the intermediate operation readers would otherwise have to infer. Use close-ups and matched comparisons. Keep directly comparable views at the same scale and size other steps by importance.
+6. **Make each core module readable on its own.** Draw the object, its initial state, the evidence, the operation and the result. Connect the result to its next use. Try changing the example. If only the opening and closing photos need to change, check whether the middle omits the evidence that drove the decision.
+7. **Create the views and poses the figure needs.** Establish a view that reveals the key relationship, then use it to create transparent cutouts and poses. Match shape, materials, lighting and scale. Show actions through gaze, joint positions and contact points. Keep paths, callouts and labels on vector layers. Identify synthetic scenes and substantiate measurements and calibration with data.
+8. **Choose a visual form for each mechanism.** Use plans, viewing cones or projections for spatial relationships, aligned patches and stacked features for fusion, and ghost outlines and paths for motion. Align predictions by execution time. Show state changes in a shared frame. Keep equations local to operations so readers can follow the method without studying tables of scores.
+9. **Trace each action back to its inputs.** Start a connector at a shared bracket when the whole group contributes, or at the specific item when only that item matters. Label branch conditions and identify what travels in each direction. Return feedback to the step that reads it next. Use plain leaders for close-ups and distinguish illustrative crops from model detections or attention maps.
+10. **Use consistent type and resolve ambiguity early.** Default to English and one primary typeface. Try Comic Sans MS or Comic Neue for illustrated figures, or Arial or Times New Roman for dense text. Keep body text near black and color a few headings. Avoid repeated “One …” and “Two …” titles. Identify action components, query times, execution times and weight order where they first appear.
+11. **Test the rendered figure with a fresh reader.** At 25% scale, trace the main path. Compare references at equal width and inspect each core module in isolation. Hide labels, formulas and scores to see if the change and its cause remain visible. Check hierarchy in grayscale, then inspect cropping, overlaps, crossings and glyphs at print size. Ask a reader or independent agent who has not seen the paper to explain the figure. Record the first misreading.
+12. **Revise locally and deliver editable parts.** Preserve approved design choices. Fix the source of the misreading and recheck nearby connections, labels and crops. Supply a high-resolution PNG, a PDF with selectable text and vector lines, and a grouped source file. Keep text, equations, frames, arrows, nodes and charts independently editable and artwork replaceable. Change a label, move a node, save and reopen.
 
 ## Getting started
 
@@ -46,6 +52,12 @@ Show the observation that changes the robot's decision and what happens next.
 Deliver an editable SVG, a PDF and a high-resolution PNG.
 ```
 
+## Editable example
+
+[![The parcel blocks passage A but fits through B](docs/clearance.png)](docs/clearance.svg)
+
+[Editable SVG](docs/clearance.svg) · [Drawing code](embodied-figmaster/scripts/illustrated.py)
+
 ## Scenes and robot poses
 
 <p align="center">
@@ -54,5 +66,7 @@ Deliver an editable SVG, a PDF and a high-resolution PNG.
   <img src="embodied-figmaster/references/explore.png" height="135" alt="Searching for the target">
   <img src="embodied-figmaster/references/move.png" height="135" alt="Moving toward the target">
 </p>
+
+Choose the spatial relationship or action to explain, then create the views and transparent cutouts it needs. Keep labels, arrows, nodes and annotations editable, and make each illustration replaceable.
 
 [Art direction](embodied-figmaster/references/art-direction.md) · [Asset prompts](embodied-figmaster/references/asset-prompts.md) · [Production](embodied-figmaster/references/production.md) · [MIT](LICENSE)

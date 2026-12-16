@@ -18,13 +18,17 @@ embodied-figmaster/references/art-direction.md
 embodied-figmaster/references/asset-prompts.md
 embodied-figmaster/references/both.jpg
 embodied-figmaster/references/chair.png
+embodied-figmaster/references/contact.png
+embodied-figmaster/references/decisions.md
 embodied-figmaster/references/explore.png
 embodied-figmaster/references/grammar.md
+embodied-figmaster/references/landmark.png
 embodied-figmaster/references/move.png
 embodied-figmaster/references/plates.md
 embodied-figmaster/references/principles.md
 embodied-figmaster/references/production.md
 embodied-figmaster/references/style.md
+embodied-figmaster/references/visual-design.md
 embodied-figmaster/scripts/check_sources.py
 embodied-figmaster/scripts/editor.cjs
 embodied-figmaster/scripts/illustrated.py
