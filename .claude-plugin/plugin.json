@@ -1,19 +1,20 @@
 {
-  "name": "method-figure",
-  "version": "3.5.0",
-  "description": "Draw editable paper figures that show how a method changes a concrete example at the point of intervention.",
+  "name": "embodied-figmaster",
+  "version": "1.2.2",
+  "description": "Draw editable embodied AI figures that connect a robot’s observations to its decisions and actions.",
   "author": {
     "name": "Method Figure contributors"
   },
   "license": "MIT",
   "keywords": [
-    "research",
+    "embodied-ai",
+    "robotics",
+    "navigation",
+    "manipulation",
     "scientific-illustration",
-    "svg",
-    "method-figure"
+    "svg"
   ],
   "skills": [
-    "./method-figure/",
     "./embodied-figmaster/"
   ]
 }

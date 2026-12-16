@@ -13,7 +13,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "method-figure"
+NAME = "embodied-figmaster"
 
 
 class InstallerTests(unittest.TestCase):
@@ -48,19 +48,12 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(self.dest.exists())
         self.assertEqual(list(self.base.iterdir()), [self.repo])
 
-    def test_embodied_is_an_independent_install(self):
-        name = "embodied-figmaster"
-        shutil.copytree(ROOT / name, self.repo / name)
-        args = ("--dest", self.dest, "--skill", name)
-        self.cli(*args)
-        self.assertFalse(self.dest.exists())
-        self.cli(*args, "--apply")
-        self.assertFalse(self.target.exists())
+    def test_default_and_explicit_install_select_the_same_skill(self):
         self.cli("--dest", self.dest, "--apply")
-        self.assertIn("up to date", self.cli(*args, "--apply"))
+        self.assertEqual(list(self.dest.iterdir()), [self.target])
+        self.assertIn("up to date", self.cli("--dest", self.dest, "--skill", NAME, "--apply"))
         for rel in ("SKILL.md", "references/both.jpg", "scripts/svg-check.cjs"):
-            self.assertEqual((self.dest / name / rel).read_bytes(), (ROOT / name / rel).read_bytes())
-        self.assertEqual((self.target / "SKILL.md").read_bytes(), (self.source / "SKILL.md").read_bytes())
+            self.assertEqual((self.target / rel).read_bytes(), (self.source / rel).read_bytes())
         self.cli("--dest", self.dest, "--skill", "../other", "--apply", ok=False)
 
     def test_complete_install_ignores_cache_and_repeat_is_a_noop(self):
@@ -73,7 +66,7 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((self.target / "scripts" / "__pycache__").exists())
         self.assertFalse((self.target / "ignored.pyc").exists())
         self.assertTrue((self.target / "empty").is_dir())
-        for rel in ("SKILL.md", "agents/openai.yaml", "scripts/pen.py", "references/atelier.md"):
+        for rel in ("SKILL.md", "agents/openai.yaml", "scripts/pen.py", "references/grammar.md"):
             self.assertEqual((self.target / rel).read_bytes(), (self.source / rel).read_bytes())
         marker = self.target / "__pycache__"
         marker.mkdir()
@@ -93,7 +86,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(list(self.dest.iterdir()), [self.target])
         self.assertEqual(extra.read_bytes(), b"\x00\xff")
         result = self.cli("--dest", self.dest, "--apply", "--upgrade")
-        (backup,) = self.dest.glob("method-figure-backup-*.zip")
+        (backup,) = self.dest.glob("embodied-figmaster-backup-*.zip")
         self.assertIn(backup.name, result)
         self.assertFalse(extra.exists())
         self.assertEqual(

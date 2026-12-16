@@ -1,4 +1,4 @@
-"""Package each standalone skill and the complete public repository offline."""
+"""Build the EmbodiedFigMaster skill and source archives offline."""
 
 import argparse
 import hashlib
@@ -27,17 +27,16 @@ def write_zip(path, members, prefix):
 
 
 def build(out):
-    versions, files = validate()
+    version, files = validate()
     if out.exists() and any(out.iterdir()):
         raise ValueError(f"Choose a new or empty output directory: {out}")
-    for name in versions:
-        require(not out.resolve().is_relative_to(ROOT / name), "Keep releases outside the skills")
+    require(not out.resolve().is_relative_to(ROOT / SKILL), "Keep packages outside the skill")
     out.mkdir(parents=True, exist_ok=True)
-    entries = []
-    for name, version in versions.items():
-        members = [item for item in files if ROOT / name in item.parents]
-        entries.append((f"{name}-{version}.zip", members, ""))
-    entries.append((f"{NAME}-{versions[SKILL]}.zip", files, NAME + "/"))
+    members = [item for item in files if ROOT / SKILL in item.parents]
+    entries = [
+        (f"{SKILL}-{version}.zip", members, ""),
+        (f"{NAME}-{version}-source.zip", files, NAME + "/"),
+    ]
     lines = []
     for filename, members, prefix in entries:
         sha = write_zip(out / filename, members, prefix)

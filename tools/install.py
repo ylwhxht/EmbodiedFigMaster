@@ -1,4 +1,4 @@
-"""Preview or install a bundled figure skill. Requires Python 3.10+."""
+"""Preview or install EmbodiedFigMaster. Requires Python 3.10+."""
 
 import argparse
 import hashlib
@@ -9,7 +9,7 @@ import stat
 import tempfile
 
 
-SKILLS = ("method-figure", "embodied-figmaster")
+SKILL = "embodied-figmaster"
 ROOT = Path(os.path.abspath(__file__)).parents[1]
 SKIP = {
     ".git",
@@ -59,8 +59,8 @@ def snapshot(root: Path) -> dict:
     return entries
 
 
-def install(dest: str, apply: bool, upgrade: bool, skill: str = SKILLS[0]) -> str:
-    if skill not in SKILLS:
+def install(dest: str, apply: bool, upgrade: bool, skill: str = SKILL) -> str:
+    if skill != SKILL:
         raise ValueError(f"Unknown skill: {skill}")
     source = ROOT / skill
     parent = Path(dest).expanduser().absolute()
@@ -68,7 +68,7 @@ def install(dest: str, apply: bool, upgrade: bool, skill: str = SKILLS[0]) -> st
         not dest.strip()
         or ".." in parent.parts
         or parent == parent.parent
-        or parent.name.casefold() in SKILLS
+        or parent.name.casefold() == SKILL
         or not parent.is_absolute()
     ):
         raise ValueError("Choose a skills parent directory without '..' or a final skill name.")
@@ -131,7 +131,7 @@ def install(dest: str, apply: bool, upgrade: bool, skill: str = SKILLS[0]) -> st
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--skill", choices=SKILLS, default=SKILLS[0], help="default: method-figure")
+    parser.add_argument("--skill", choices=[SKILL], default=SKILL, help=argparse.SUPPRESS)
     parser.add_argument("--dest", required=True, help="skills parent directory")
     parser.add_argument("--apply", action="store_true", help="write changes (default: preview)")
     parser.add_argument("--upgrade", action="store_true", help="allow replacement after ZIP backup")

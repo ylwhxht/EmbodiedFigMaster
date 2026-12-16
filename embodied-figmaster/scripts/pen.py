@@ -48,7 +48,7 @@ def _family(name):
 PEN = _family(_PRIMARY)
 MATH = os.getenv("PEN_MATH_FAMILY", "Cambria Math") + ", Cambria, Times New Roman, serif"
 ASSETS = (
-    Path(os.environ["METHOD_FIGURE_ASSETS"]) if os.environ.get("METHOD_FIGURE_ASSETS") else None
+    Path(os.environ["EMBODIED_FIGMASTER_ASSETS"]) if os.environ.get("EMBODIED_FIGMASTER_ASSETS") else None
 )
 esc = lambda s: escape(str(s), quote=True)
 

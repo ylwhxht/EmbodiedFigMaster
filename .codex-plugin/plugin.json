@@ -1,27 +1,29 @@
 {
-  "name": "method-figure",
-  "version": "3.5.0",
-  "description": "Draw editable paper figures that show how a method changes a concrete example at the point of intervention.",
+  "name": "embodied-figmaster",
+  "version": "1.2.2",
+  "description": "Draw editable embodied AI figures that connect a robot’s observations to its decisions and actions.",
   "author": {
     "name": "Method Figure contributors"
   },
   "license": "MIT",
   "keywords": [
-    "research",
+    "embodied-ai",
+    "robotics",
+    "navigation",
+    "manipulation",
     "scientific-illustration",
-    "svg",
-    "method-figure"
+    "svg"
   ],
   "skills": "./",
   "interface": {
-    "displayName": "FigMaster-Skill",
-    "shortDescription": "Editable scientific method diagrams",
+    "displayName": "EmbodiedFigMaster",
+    "shortDescription": "Editable figures for embodied AI research",
     "developerName": "Method Figure contributors",
     "category": "Productivity",
-    "brandColor": "#056D65",
+    "brandColor": "#2456A1",
     "capabilities": [
       "skills"
     ],
-    "defaultPrompt": "Use $method-figure to draw an editable English method figure. Show the change on the object itself, explain the cause in a short label and trace the result without relying on tables or equations."
+    "defaultPrompt": "Use $embodied-figmaster to illustrate the following robot system. Draw the evidence behind each decision, show what changes after the robot acts, and deliver editable SVG, PDF and PNG files."
   }
 }

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "method-figure" / "scripts"))
+sys.path.insert(0, str(ROOT / "embodied-figmaster" / "scripts"))
 from pen import EDGE, K, Fig, width
 
 
@@ -77,7 +77,7 @@ class DrawingTest(unittest.TestCase):
     def test_layers_are_editable_and_lossless(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "figure.svg"
-            art = Fig(title="one & two", mm=89)
+            art = Fig(title="Goal & action", mm=89)
             art.t(180, 100, "A < B", name="test")
             art.eq(350, 150, "x_{1} + y^{2}", name="test")
             art.arrow([(10, 30), (100, 60)], name="read")
@@ -100,6 +100,6 @@ class DrawingTest(unittest.TestCase):
             Fig(0, 20)
 
     def test_example_is_not_a_clip_art_source(self):
-        sample = ROOT / "method-figure" / "references" / "plates" / "nms-flow.png"
+        sample = ROOT / "embodied-figmaster" / "references" / "chair.png"
         with self.assertRaises(ValueError):
             Fig().img(sample, 0, 0, 100, 100)

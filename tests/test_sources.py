@@ -12,7 +12,7 @@ import tempfile
 import unittest
 import zlib
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "method-figure" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "embodied-figmaster" / "scripts"
 PILLOW = importlib.util.find_spec("PIL") is not None
 
 

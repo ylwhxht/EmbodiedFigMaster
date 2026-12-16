@@ -21,30 +21,27 @@ class PackageTests(unittest.TestCase):
                     [sys.executable, ROOT / "tools/release.py", "--out", dest], check=True
                 )
                 checks = (dest / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
-                skills = ["embodied-figmaster", "method-figure"]
-                self.assertEqual(len(checks), len(skills) + 1)
-                packaged = set()
+                self.assertEqual(len(checks), 2)
+                prefixes = set()
                 for line in checks:
                     digest, name = line.split("  ")
                     path = dest / name
                     self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-                    single = next((s for s in skills if name.startswith(s + "-")), None)
-                    prefix = "" if single else "FigMaster-Skill/"
-                    expected = [single] if single else skills
-                    packaged.add(single)
+                    prefix = "" if name.startswith("embodied-figmaster-") else "EmbodiedFigMaster/"
+                    if prefix:
+                        self.assertRegex(name, r"^EmbodiedFigMaster-[0-9.]+-source\.zip$")
+                    prefixes.add(prefix)
                     with zipfile.ZipFile(path) as archive:
                         files = archive.namelist()
                         self.assertEqual(
                             [p for p in files if p.endswith("/SKILL.md")],
-                            [prefix + s + "/SKILL.md" for s in expected],
+                            [prefix + "embodied-figmaster/SKILL.md"],
                         )
-                        for skill in expected:
-                            self.assertIn(prefix + skill + "/LICENSE", files)
-                        if "embodied-figmaster" in expected:
-                            image = "embodied-figmaster/references/both.jpg"
-                            self.assertEqual(archive.read(prefix + image), (ROOT / image).read_bytes())
-                            self.assertNotIn(prefix + "embodied-figmaster/references/case.png", files)
-                        self.assertTrue(all(n.startswith(prefix or single + "/") for n in files))
+                        self.assertIn(prefix + "embodied-figmaster/LICENSE", files)
+                        image = "embodied-figmaster/references/both.jpg"
+                        self.assertEqual(archive.read(prefix + image), (ROOT / image).read_bytes())
+                        self.assertNotIn(prefix + "embodied-figmaster/references/case.png", files)
+                        self.assertTrue(all(n.startswith(prefix or "embodied-figmaster/") for n in files))
                         self.assertFalse(
                             any(
                                 set(n.split("/"))
@@ -52,7 +49,7 @@ class PackageTests(unittest.TestCase):
                                 for n in files
                             )
                         )
-                self.assertEqual(packaged, {*skills, None})
+                self.assertEqual(prefixes, {"", "EmbodiedFigMaster/"})
             self.assertEqual(
                 (work / "first" / "SHA256SUMS.txt").read_bytes(),
                 (work / "second" / "SHA256SUMS.txt").read_bytes(),

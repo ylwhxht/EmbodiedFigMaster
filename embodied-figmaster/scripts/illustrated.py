@@ -143,7 +143,7 @@ def demo(out):
         f.t(73,36,'Goal',36,W,True)
         f.t(159,36,'Deliver the parcel by the shortest safe route.',37,K,True,'l')
     with f.group('map'):
-        f.t(244,129,'Two routes to the dock',35,K,True)
+        f.t(244,129,'Routes to the dock',35,K,True)
         f.rect(13,167,469,414,'#fbf9f4','#a8b5bf',16,2)
         for i in range(1,10):
             x=13+47*i
@@ -191,7 +191,7 @@ def demo(out):
         f.rect(1715,458,57,36,'#e7b579','#754619',3,2)
         f.line([(1743,462),(1743,490)],'#ffedc8',9)
     f.arrow([(1830,537),(1830,585)],T,3.3)
-    f.t(1830,618,'Use the detour.',33,K,True)
+    f.t(1830,618,'Take route B.',33,K,True)
     f.line([(246,99),(246,81),(1525,81)],D,2.7)
     f.t(1653,80,'Route lengths',29)
     f.arrow([(1788,81),(1830,81),(1830,140)],D,2.7,head=12)

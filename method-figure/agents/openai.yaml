@@ -1,5 +1,0 @@
-interface:
-  display_name: "FigMaster-Skill · 论文方法图"
-  short_description: "把论文里的关键动作画在具体对象上，用英文短句解释变化与后果，交付可编辑图"
-  brand_color: "#056D65"
-  default_prompt: "用 $method-figure 画可编辑的英文论文方法图。在关键操作处画出同一对象怎样变化，用短句说明原因和后果。遮住分数、表格和公式检查主线，交付 SVG 和 PNG。"

@@ -7,12 +7,11 @@ from pathlib import Path
 
 import yaml
 from PIL import Image
-from install import SKILLS
+from install import SKILL
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = SKILLS[0]
 IMAGE_FORMATS = {".png": "PNG", ".jpg": "JPEG"}
-NAME = "FigMaster-Skill"
+NAME = "EmbodiedFigMaster"
 MAINTAINER = "Method Figure contributors"
 
 
@@ -49,16 +48,17 @@ def release_files():
 def validate():
     files = release_files()
     include = set(files)
-    skills = [ROOT / name for name in SKILLS]
-    for skill in skills:
-        for p in skill.rglob("*"):
-            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
-                require(p in include, f"Unlisted skill file: {p.name}")
+    skill = ROOT / SKILL
+    require({p for p in files if p.name == "SKILL.md"} == {skill / "SKILL.md"},
+            "Only the EmbodiedFigMaster entry point belongs in this package")
+    for p in skill.rglob("*"):
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+            require(p in include, f"Unlisted skill file: {p.name}")
     for p in files:
         if p.suffix in IMAGE_FORMATS:
             with Image.open(p) as im:
                 require(im.format == IMAGE_FORMATS[p.suffix], f"Invalid image: {p}")
-                if ROOT / "embodied-figmaster" in p.parents:
+                if skill in p.parents:
                     require(min(im.size) >= 300, f"Invalid reference cutout: {p}")
                 else:
                     require(im.width >= 1200, f"Invalid plate: {p}")
@@ -77,9 +77,8 @@ def validate():
                 if rel and not rel.startswith(("https://", "http://")):
                     link = (p.parent / rel).resolve()
                     require(link in include, f"Broken link: {p.name} -> {rel}")
-                    for skill in skills:
-                        if skill in p.parents:
-                            require(skill in link.parents, f"Outside standalone skill: {rel}")
+                    if skill in p.parents:
+                        require(skill in link.parents, f"Outside standalone skill: {rel}")
         elif p.suffix == ".py":
             compile(content, str(p), "exec")
         elif p.suffix in {".yaml", ".yml"}:
@@ -87,18 +86,21 @@ def validate():
         elif p.suffix == ".json":
             json.loads(content)
 
-    versions = {skill.name: validate_skill(skill) for skill in skills}
-    for folder, path in [(".claude-plugin", [f"./{name}/" for name in SKILLS]), (".codex-plugin", "./")]:
+    version = validate_skill(skill)
+    for folder, path in [(".claude-plugin", [f"./{SKILL}/"]), (".codex-plugin", "./")]:
         plugin = json.loads(text(folder + "/plugin.json"))
         require(
             plugin["skills"] == path
-            and plugin["version"] == versions[SKILL]
+            and plugin["version"] == version
             and plugin["author"]["name"] == MAINTAINER
             and plugin["name"] == SKILL
             and plugin["license"] == "MIT",
             f"Check {folder} metadata",
         )
-    return versions, files
+    interface = json.loads(text(".codex-plugin/plugin.json"))["interface"]
+    require(interface["displayName"] == NAME and "$" + SKILL in interface["defaultPrompt"],
+            "Check Codex plugin name and invocation")
+    return version, files
 
 
 def validate_skill(skill):
@@ -111,15 +113,14 @@ def validate_skill(skill):
     version = meta["metadata"]["version"]
     require(re.fullmatch(r"\d+\.\d+\.\d+", version), "Expected a stable semantic version")
     require(meta["metadata"]["author"] == MAINTAINER, "Author mismatch")
-    heading = version if skill.name == SKILL else f"{skill.name} {version}"
-    require(f"## {heading} " in text("CHANGELOG.md"), "Missing changelog entry")
+    require(f"## {version} " in text("CHANGELOG.md"), "Missing changelog entry")
     require(
         text("LICENSE") == text(skill / "LICENSE") and MAINTAINER in text("LICENSE"),
         "Repository and standalone licenses must match",
     )
     ui = yaml.safe_load(text(skill / "agents/openai.yaml"))["interface"]
     require(
-        "$" + skill.name in ui["default_prompt"] and 25 <= len(ui["short_description"]) <= 64,
+        ui["display_name"] == NAME and "$" + skill.name in ui["default_prompt"] and 25 <= len(ui["short_description"]) <= 64,
         "Check Codex UI metadata",
     )
     return version
@@ -127,7 +128,7 @@ def validate_skill(skill):
 
 if __name__ == "__main__":
     try:
-        versions, files = validate()
+        version, files = validate()
     except (ValueError, OSError, KeyError, TypeError, yaml.YAMLError) as exc:
         sys.exit(f"Validation failed: {exc}")
-    print(f"Validated {versions}: {len(files)} release files")
+    print(f"Validated {NAME} {version}: {len(files)} release files")

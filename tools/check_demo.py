@@ -2,17 +2,17 @@
 
 from pathlib import Path
 import json
+import re
 import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build"
-SCRIPTS = ROOT / "method-figure" / "scripts"
-EMBODIED = ROOT / "embodied-figmaster" / "scripts"
+SCRIPTS = ROOT / "embodied-figmaster" / "scripts"
 
 
 def run(*args):
@@ -22,39 +22,6 @@ def run(*args):
 def require(ok, detail):
     if not ok:
         raise ValueError(detail)
-
-
-def check_detections(src):
-    """Recompute suppression from the boxes in the actual drawing and the caption's scores."""
-    root = ET.parse(src)
-    scores = {"A": .95, "B": .90, "D": .80, "C": .65}
-    boxes = {}
-    for key in scores:
-        item = root.find(f".//*[@id='input-{key}']/{{*}}rect")
-        x, y, w, h = (float(item.get(a)) for a in ("x", "y", "width", "height"))
-        boxes[key] = (x, y, x+w, y+h, w*h)
-
-    def overlap(a, b):
-        u, v = boxes[a], boxes[b]
-        area = max(0, min(u[2], v[2]) - max(u[0], v[0])) * max(0, min(u[3], v[3]) - max(u[1], v[1]))
-        return area / (u[4] + v[4] - area)
-
-    require([round(overlap("A", k), 2) for k in "BDC"] == [.60, .80, 0], "Check hatched overlaps")
-    for mode in ("hard", "soft"):
-        queue, ordered = dict(scores), []
-        while queue:
-            best = max(queue, key=queue.get)
-            ordered.append((best, round(queue.pop(best), 2)))
-            for key in list(queue):
-                iou = overlap(best, key)
-                if iou > .50:
-                    queue[key] *= 1 - iou if mode == "soft" else 0
-                if queue[key] < .20:
-                    del queue[key]
-        expected = [("A", .95), ("C", .65)] + ([("B", .36)] if mode == "soft" else [])
-        require(ordered == expected, f"Check selection order {ordered}")
-        retained = {k for k in scores if root.find(f".//*[@id='{mode}-output-{k}']") is not None}
-        require(retained == set(dict(ordered)), f"Recheck visible output boxes in {mode}")
 
 
 def check_flow_preview(node):
@@ -82,26 +49,6 @@ def check_flow_preview(node):
             areas = ((0, 150), (150, 300), (300, 450), (450, 600), (600, 750), (750, 940))
             seen = tuple(im.convert("L").crop((a, 0, b, 170)).getextrema()[0] < 125 for a, b in areas)
             require(seen == expected, f"Wrong hidden layers for {suffix}: {seen}")
-
-    src = ROOT / "demo/nms-flow/selection.svg"
-    check_detections(src)
-    before = src.read_bytes()
-    run(node, SCRIPTS / "svg-check.cjs", src, OUT / "check", "178", "7", "1800")
-    require(before == src.read_bytes(), "Preview changed the SVG")
-    info = json.loads((OUT / "check/selection.qa.json").read_text(encoding="utf-8"))
-    require(set(info["typography"]["mainFonts"]) == {"Times New Roman"}, "NMS typeface changed")
-    require(info["detailPreview"] == "selection.detail.png" and info["flowPreview"] is None
-            and not info["reviewScoreColumns"], "Recheck the suppression mechanism")
-    with Image.open(OUT / "check/selection.png") as original, Image.open(
-        OUT / "check/selection.detail.png"
-    ) as masked:
-        require(original.size == masked.size, "Layout changed")
-        delta = ImageChops.difference(original.convert("RGB"), masked.convert("RGB"))
-        w, h = original.size
-        require(not delta.crop((int(w * .31), 0, int(w * .72), h)).getbbox(),
-                "The context mask removed part of the mechanism")
-        for region in [(0, 0, w//4, h//2), (w*3//4, 0, w, h//2), (w*3//4, h//2, w, h)]:
-            require(delta.crop(region).getbbox(), "Expected a hidden input or result")
 
 
 def check_type_roles(node):
@@ -139,63 +86,57 @@ def check_embodied_labels(node):
         encoding="utf-8",
     )
     before = probe.read_bytes()
-    run(node, EMBODIED / "svg-check.cjs", probe, OUT / "check", "178", "7", "900")
+    run(node, SCRIPTS / "svg-check.cjs", probe, OUT / "check", "178", "7", "900")
     qa = json.loads((OUT / "check/embodied-labels.qa.json").read_text(encoding="utf-8"))
     require({x["id"] for x in qa["reviewWording"]} == {"summary", "list"}, "Review label flags")
     require(probe.read_bytes() == before and qa["numberOfTexts"] == 6, "Labels were modified")
 
 
+def check_clearance(node):
+    """Compare the projected load with both openings and check the selected route."""
+    svg = OUT / "clearance.svg"
+    run(sys.executable, SCRIPTS / "illustrated.py", svg)
+    root = ET.parse(svg).getroot()
+    feasible = []
+    for route in ("A", "B"):
+        scene = root.find(f".//*[@id='{route}']")
+        rack_l, rack_r = scene.findall("./{*}rect[@fill='#d4e1ed']")
+        gap = float(rack_r.get("x")) - float(rack_l.get("x")) - float(rack_l.get("width"))
+        cart = scene.find(f"./{{*}}g[@id='load-{route}']/{{*}}g")
+        scale = float(re.search(r"scale\(([0-9.]+)\)", cart.get("transform"))[1])
+        load = float(cart.find("./{*}rect[@fill='url(#kraft)']").get("width")) * scale
+        shaded = scene.findall("./{*}rect[@fill='url(#hatch)']")
+        if load < gap:
+            feasible.append(route)
+            require(not shaded, "Blocked area drawn in an open passage")
+        else:
+            covered = sum(float(r.get("width")) for r in shaded)
+            require(len(shaded) == 2 and abs(covered - (load - gap)) < 0.01,
+                    "Collision marks do not match the overhang")
+    chosen = root.find(".//*[@id='chosen-route']/{*}text").text
+    require(feasible == [chosen] == ["B"], "Route choice does not fit the load")
+    before = svg.read_bytes()
+    run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check", "178", "7", "1800", "--paper")
+    qa = json.loads((OUT / "check/clearance.qa.json").read_text(encoding="utf-8"))
+    require(before == svg.read_bytes(), "Preview changed the SVG")
+    for key in ("reviewWording", "offCanvasText", "duplicateIds", "missingIds", "smallText"):
+        require(not qa[key], f"Review clearance demo {key}: {qa[key]}")
+    require(qa["pdfPageMm"][0] == 178, "Wrong print width")
+    require((OUT / "check/clearance.pdf").read_bytes().startswith(b"%PDF-"), "Missing PDF")
+    with Image.open(OUT / "check/clearance.png") as im:
+        require(abs(im.width * 25.4 / im.info["dpi"][0] - 178) < 0.05, "Unexpected print width")
+
+
 def main():
     node = shutil.which("node")
     require(node, "Install Node.js 22.15 or newer")
-    for f in [*SCRIPTS.glob("*.cjs"), *EMBODIED.glob("*.cjs"), ROOT / "demo/nerf/engine.cjs"]:
-        run(node, "--check", f)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for script in SCRIPTS.glob("*.cjs"):
+        run(node, "--check", script)
     check_embodied_labels(node)
-    data = OUT / "nerf"
-    if not data.exists():
-        run(sys.executable, "demo/nerf/build.py")
-    run(sys.executable, "demo/nerf/verify.py", data)
-    run(
-        sys.executable,
-        SCRIPTS / "check_sources.py",
-        data / "final.svg",
-        "--new-dir",
-        data / "images",
-        "--out",
-        OUT / "sources.json",
-    )
-    record = json.loads((OUT / "sources.json").read_text(encoding="utf-8"))[0]
-    require(
-        (record["imagePlacements"], record["uniqueRasterAssets"]) == (6, 4), "Image count changed"
-    )
+    check_clearance(node)
     check_flow_preview(node)
     check_type_roles(node)
-    for key in ("nerf", "swin", "moco", "rag", "mae"):
-        svg = ROOT / "demo/ablation" / key / "figmaster-3.5.svg"
-        run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check" / key, "178", "7", "1800")
-        report = json.loads((OUT / "check" / key / "figmaster-3.5.qa.json").read_text(encoding="utf-8"))
-        require(not report["typography"]["reviewMixedFonts"], f"Review main typefaces for {key}")
-        require(not report["reviewScoreColumns"] and not report["reviewLayers"]["table"],
-                f"Review numerical annotations for {key}")
-    layouts = {ROOT / "demo/layouts/swin-pipeline.svg": "Arial",
-               ROOT / "demo/layouts/mae-path.svg": "Arial",
-               ROOT / "demo/layouts/moco-pair.svg": "Comic Sans MS"}
-    for svg in [data / "final.svg", ROOT / "demo/decoder-mask/decoder-mask.svg",
-                ROOT / "demo/moco-flow/overview.svg", ROOT / "demo/rag-flow/evidence.svg", *layouts]:
-        run(node, SCRIPTS / "svg-check.cjs", svg, OUT / "check", "178", "7", "1800")
-        png = OUT / "check" / (svg.stem + ".png")
-        qa = json.loads(png.with_suffix(".qa.json").read_text(encoding="utf-8"))
-        require(qa["flowPreview"] is None, "Unexpected formula preview for unmarked SVG")
-        if svg in layouts:
-            require(set(qa["typography"]["mainFonts"]) == {layouts[svg]}, f"Check font in {svg.name}")
-            require(not qa["missingIds"] and not qa["duplicateIds"], f"Check references in {svg.name}")
-        with Image.open(png) as im:
-            width = im.width * 25.4 / im.info["dpi"][0]
-            require(abs(width - 178) < 0.05, f"Unexpected print width {width}")
-            if svg.name == "final.svg":
-                # Check that the novel view has rendered instead of a blank panel.
-                box = im.convert("RGB").crop((1490, 610, 1740, 800))
-                require(box.getextrema()[0][0] < 160, "Missing view C")
     run(node, "tests/browser.cjs")
 
 
